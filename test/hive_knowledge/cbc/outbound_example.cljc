@@ -1,6 +1,6 @@
-;; Verbatim copy of hive-domain v0.2.24 examples/hive_domain/examples/outbound.cljc,
-;; namespace renamed only: the hive-domain jar ships src/, not examples/.
-;; Re-copy with `git -C hive-domain show v0.2.24:examples/hive_domain/examples/outbound.cljc`.
+;; Copy of hive-domain v0.2.24 examples/hive_domain/examples/outbound.cljc, with the
+;; namespace renamed and `:terminal` declared, which hive-domain 0.5 asks for: the
+;; hive-domain jar ships src/, not examples/.
 (ns hive-knowledge.cbc.outbound-example
   "One outbound message in a bounded WhatsApp queue. Before admission it is
    a :queued candidate, not counted as live; admit sets its class. Other
@@ -204,6 +204,7 @@
                   :outbound/rejection-before-repeat :outbound/capacity
                   :outbound/admission-thresholds :outbound/fenced-start]
      :liveness [:outbound/eventually-terminal]
+     :terminal [:in status terminals]
      :transitions
      {:outbound/admit
       (transition :outbound/admit

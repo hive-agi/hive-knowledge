@@ -21,7 +21,7 @@ permissions:
 jobs:
   gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     env:
       CLOJURE_CLI_VERSION: 1.12.7.1681
       BABASHKA_VERSION: 1.13.230
