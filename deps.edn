@@ -168,7 +168,7 @@
                       ;; decide by conformance test, and
                       ;; test/hive_knowledge/cbc/trace_test.clj derives the trace
                       ;; relation from the compiled DomainSpec and evidence bundle.
-                      io.github.hive-agi/hive-domain {:mvn/version "0.4.2"}
+                      io.github.hive-agi/hive-domain {:mvn/version "0.5.3"}
                       ;; Statistical bench timeline (defbench, bench*) — required
                       ;; for hive-test.bench shim resolution.
                       io.github.hive-agi/hive-ttracking {:mvn/version "0.2.3"}
@@ -202,13 +202,13 @@
 
   ;; CBC-PILOT: the kanban claim decision of hive-mcp produced by the CbC kit
   ;; (requirements, laws, refinement tree, defrefined, evidence bundle, trace
-  ;; report). Compose AFTER :test; it lifts hive-domain to 0.4.3 (a proof
+  ;; report). Compose AFTER :test; it adds (a proof
   ;; artifact bound to its statement) and adds the kernel certificate of the
   ;; eight rules. The pilot lives in test-cbc-pilot/, off the :test paths,
-  ;; so the whole suite on hive-domain 0.4.2 never loads it.
+  ;; so the whole suite never loads it.
   ;;   clojure -M:test:cbc-pilot -m hive-knowledge.cbc.pilot.claim-decide
   :cbc-pilot {:extra-paths ["test-cbc-pilot"]
-              :override-deps {io.github.hive-agi/hive-domain {:mvn/version "0.4.3"}}
+              :override-deps {io.github.hive-agi/hive-domain {:mvn/version "0.5.3"}}
               :extra-deps {io.github.hive-agi/hive-ansatz {:mvn/version "0.1.6"}
                            org.replikativ/ansatz {:mvn/version "0.2.715"}}
               :jvm-opts ["-Xmx3g"]}
