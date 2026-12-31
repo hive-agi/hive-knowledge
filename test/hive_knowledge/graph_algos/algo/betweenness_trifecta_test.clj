@@ -33,6 +33,14 @@
         (map (fn [leaf] {:from leaf :to "hub" :relation :depends-on}))
         ["a" "b" "c" "d"]))
 
+(defn- same-scores?
+  "True when A and B score the same nodes alike up to rounding. Reversing the
+   arcs changes the order in which the path fractions are added, so the last
+   bits of a sum may differ."
+  [a b]
+  (and (= (set (keys a)) (set (keys b)))
+       (every? (fn [[k x]] (< (abs (- (double x) (double (get b k)))) 1e-9)) a)))
+
 (hst/deftrifecta-from-schema compute-law
   hive-knowledge.graph-algos.algo.betweenness/compute
   {:in  [:cat gs/Arcs gs/WeightFn gs/Opts]
@@ -51,7 +59,7 @@
                             arcs)]
               (and (= nodes (set (keys (:scores v))))
                    (every? #(<= 0.0 %) (vals (:scores v)))
-                   (= (:scores v) (get-in out2 [:ok :scores]))))
+                   (same-scores? (:scores v) (get-in out2 [:ok :scores]))))
             (contains? out :error)))
    :num-tests 20})
 
