@@ -88,7 +88,7 @@
   "A declaration that the lane is waiting on a human. `waiting for your CI` is
    not this: the reply-word after `your` is required, so the possessive alone
    never fires."
-  #"(?i)\b(?:waiting (?:on|for) (?:you|pedro|buddhi)|awaiting your (?:answer|input|call|decision|go|word))\b")
+  #"(?i)\b(?:waiting (?:on|for) (?:you|alice|pedro|buddhi)|awaiting your (?:answer|input|call|decision|go|word))\b")
 
 (def your-call-re
   "A hand-off of the decision, in the offer shape: `your call:`, `your call?`,
@@ -99,7 +99,7 @@
 (def human-name-re
   "A closing sentence that addresses the human by name and asks something:
    `Alice, merge #57-#60?`."
-  #"(?i)^(?:pedro|buddhi|human|klein)\b[^?]*\?$")
+  #"(?i)^(?:pedro|buddhi|human|alice)\b[^?]*\?$")
 
 (def decision-ask-re
   "A closing sentence that offers the human the decision: `Should I ...?`,

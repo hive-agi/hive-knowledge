@@ -12,7 +12,7 @@
      (binding [sct/*store-factory* #(my-backend/create {:dim 3})]
        (clojure.test/run-tests 'hive-knowledge.vector.store-contract-test))
 
-   See decision an earlier design decision section 6."
+   See decision memory 20260414103534-4b0c9384 section 6."
   (:require [clojure.test :refer [deftest is testing use-fixtures]]
             [hive-knowledge.vector.store :as ivs]
             [hive-dsl.result :as r]))

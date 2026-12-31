@@ -26,6 +26,7 @@
   (:require [cheshire.core :as json]
             [clojure.edn :as edn]
             [clojure.string :as str]
+            [hive-knowledge.working-memory.params :as params]
             [hive-spi.working-memory.ports :as ports]
             [malli.core :as m]))
 
@@ -140,6 +141,12 @@
 
 (defn- bad [param why] (refusal :wm/invalid-param (str param " " why) {:param param}))
 
+(defn- unknown-params
+  "nil when VERB takes every param of PS, else the refusal naming the others."
+  [verb ps]
+  (when-let [names (seq (params/unknown verb ps))]
+    (refusal :wm/unknown-param (params/unknown-message verb names) {:unknown (vec names)})))
+
 (defn- owner-of [{:keys [caller]}]
   (cond-> {:agent (or (text (:agent caller)) "coordinator")}
     (text (:session caller)) (assoc :session (text (:session caller)))))
@@ -194,12 +201,13 @@
    default working] [expected_revision: the revision read; omit to create]
    [sha] [branch] [supersedes: id of a TERMINAL entry] [run].
    Answers the store's PutResult; a conflict carries :current to reconcile."
-  [ctx {:keys [workspace key claim status expected_revision sha branch supersedes run owner]}]
+  [ctx {:keys [workspace key claim status expected_revision sha branch supersedes run owner] :as ps}]
   (let [k   (text key)
         c   (some-> claim str)
         st  (or (->status status) :working)
         exp (->long expected_revision)]
     (or (check-workspace ctx workspace)
+        (unknown-params :put ps)
         (cond
           (nil? k) (missing "key")
           (> (count k) 128) (bad "key" "is longer than 128 characters")
@@ -372,10 +380,11 @@
   "Settle KEY: put it to :settled under expected_revision (required), with an
    optional final `claim`, then fold it into the workspace's ONE long-term
    memory. Answers {:ok? true :entry .. :consolidation <receipt>}."
-  [ctx {:keys [workspace key expected_revision claim run]}]
+  [ctx {:keys [workspace key expected_revision claim run] :as ps}]
   (let [ws (text workspace) k (text key) exp (->long expected_revision)
         c (some-> claim str)]
     (or (check-workspace ctx ws)
+        (unknown-params :settle ps)
         (cond
           (nil? k) (missing "key")
           (nil? exp) (missing "expected_revision")
@@ -388,10 +397,11 @@
   "Abandon KEY: put it to :abandoned under expected_revision (required); the
    `reason` (required) becomes its claim and one line in the workspace
    memory's Abandoned section. Mints no new memory."
-  [ctx {:keys [workspace key expected_revision reason run]}]
+  [ctx {:keys [workspace key expected_revision reason run] :as ps}]
   (let [ws (text workspace) k (text key) exp (->long expected_revision)
         why (text reason)]
     (or (check-workspace ctx ws)
+        (unknown-params :abandon ps)
         (cond
           (nil? k) (missing "key")
           (nil? exp) (missing "expected_revision")

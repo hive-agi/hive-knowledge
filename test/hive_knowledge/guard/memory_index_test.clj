@@ -2,7 +2,7 @@
 ;; Copyright (C) 2026 Pedro Gomes Branquinho (BuddhiLW)
 
 (ns hive-knowledge.guard.memory-index-test
-  "Teeth for an earlier bug report: a refused MEMORY.md edit
+  "Teeth for tool-friction 20261103171320-4464edcb: a refused MEMORY.md edit
    names the offending line."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
@@ -12,7 +12,7 @@
 (def ^:private path "/home/u/.claude/projects/-p/memory/MEMORY.md")
 
 (def ^:private rule
-  "The rule as an earlier design decision states it (reason abridged)."
+  "The rule as convention 20261015170814-29ee0dd8 states it (reason abridged)."
   {:rule/id      :guard/memory-index-pointer-lines-edit
    :rule/phases  #{:pre-tool}
    :rule/match   {:match/tool ["Edit"]}

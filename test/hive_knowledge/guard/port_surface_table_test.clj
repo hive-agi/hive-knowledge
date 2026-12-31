@@ -2,7 +2,7 @@
 ;; Copyright (C) 2026 Pedro Gomes Branquinho (BuddhiLW)
 
 (ns hive-knowledge.guard.port-surface-table-test
-  "Review N1 of PR #262: a consent port's
+  "Review N1 of PR #262 (card 20261204120550-4ea3aecb): a consent port's
    `{:ok :granted :approved-via X}` grants only when X is a usable identity
    AND the hive-notify registry reports X as a human surface. hive-knowledge
    never asserts human-surface on its own.

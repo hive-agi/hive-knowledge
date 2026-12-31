@@ -36,7 +36,6 @@
    machine being checked, so a mutant's guard is what is tested."
   (:require [hive-domain.core :as domain]
             [hive-domain.expr :as expr]
-            [hive-knowledge.cbc.indexed-domain :as indexed]
             [hive-knowledge.kanban.claim-model :as model]))
 
 (def machine-id :triple/card)
@@ -163,21 +162,17 @@
 
 (def spec (triple-spec :triple/v1 {}))
 
-(defn compile-spec [] (indexed/with-indexed-domains (domain/compile-domain spec)))
+(defn compile-spec [] (domain/compile-domain spec))
 
 (defn compile-variant
   "Compile the triple machine with `options` (a mutant or a rejected variant)."
   [options]
-  (indexed/with-indexed-domains (domain/compile-domain (triple-spec :triple/variant options))))
+  (domain/compile-domain (triple-spec :triple/variant options)))
 
 (def compiled
-  "`compile-spec`, computed once and shared by every reader. One compile is
-   minutes without hive-knowledge.cbc.indexed-domain: hive-domain 0.3.2's
-   dead-end check explores the 4878 reachable states and tests each guard by a
-   linear scan of that state domain. The
-   test namespace compiled the spec afresh four times (checked,
-   card-transitions and two tests), past the staging gate's 30-minute job,
-   so nothing compiles it a second time."
+  "`compile-spec`, computed once and shared by every reader: hive-domain
+   checks 4878 states, which takes a minute or more, so nothing compiles the
+   spec a second time."
   (delay (compile-spec)))
 
 (def checked

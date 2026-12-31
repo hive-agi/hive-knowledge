@@ -7,6 +7,7 @@
             [hive-knowledge.guard.tool :as tool]
             [clojure.test.check.generators :as gen]
             [hive-test.trifecta :refer [deftrifecta]]
+            [clojure.string :as str]
             [hive-knowledge.guard.consent-stub :as stub]))
 
 (def deny
@@ -145,3 +146,40 @@
    :mutations   [["always-granted" (fn [_ _] {:granted? true :session "s" :rule "r" :expires-at 0})]
                  ["swallows-throw" (fn [rw p]
                                      (assoc (tool/waiver-answer rw p) :granted? true))]]})
+
+;;; --- Antigravity wire keys -----------------------------------------------------
+
+(def antigravity-answer
+  "A full Antigravity PreToolUse answer: every key on its wire, plus the guard's
+   own bookkeeping, which the harness must not see."
+  {:decision            "force_ask"
+   :reason              "this call reaches another project"
+   :injectSteps         [{:id "s-1" :title "re-read the scope rule"}]
+   :terminationBehavior "continue"
+   :overwrite           true
+   :permissionOverrides [{:tool "bash" :mode "allow"}]
+   :overwriteResult     {:stdout "kept"}
+   :hookSpecificOutput  {:hookEventName "PreToolUse"}
+   :systemMessage       "guard: ask"
+   :guard/verdict       :ask
+   :guard/rule-id       :guard/session-project-scope
+   :guard/enforcing?    true
+   :guard/granted       :session})
+
+(deftest antigravity-wire-keys-survive-and-guard-bookkeeping-does-not
+  (let [a (:answer (tool/read-decision antigravity-answer))]
+    (testing "every Antigravity wire key is preserved verbatim"
+      (is (= {:decision            "force_ask"
+              :reason              "this call reaches another project"
+              :injectSteps         [{:id "s-1" :title "re-read the scope rule"}]
+              :terminationBehavior "continue"
+              :overwrite           true
+              :permissionOverrides [{:tool "bash" :mode "allow"}]
+              :overwriteResult     {:stdout "kept"}
+              :hookSpecificOutput  {:hookEventName "PreToolUse"}
+              :systemMessage       "guard: ask"}
+             a)))
+    (testing "no :guard/* bookkeeping leaks to the harness"
+      (is (empty? (filter #(str/starts-with? (name %) "guard/") (keys a)))))
+    (testing "the answer stays enforcing"
+      (is (true? (:enforcing? (tool/read-decision antigravity-answer)))))))

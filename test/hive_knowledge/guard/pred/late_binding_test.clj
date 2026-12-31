@@ -5,7 +5,7 @@
   "The host predicates are registered LATE-BOUND: the registry holds each pred's
    VAR, so a hot reload of a pred namespace (which rebinds the var) reaches the
    guard without a second `register-preds!`. Mirrors hive-guard's
-   late_binding_test."
+   late_binding_test (card 20261214135850-2382ce5e)."
   (:require [clojure.test :refer [deftest is testing]]
             [hive-guard.core.match :as gm]
             [hive-knowledge.guard.agent-scope :as agent-scope]

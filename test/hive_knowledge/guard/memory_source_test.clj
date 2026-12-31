@@ -42,7 +42,7 @@
    envelope, and the source was written to match the invention: every test
    passed while the real query path returned nothing. Probing the live handler
    is what caught it — a stub proves the WIRING, only the real port proves the
-   shape."
+   shape (memory 20260729155450-34cd1a7b)."
   [entries]
   {:type "text" :text (json/write-str entries)})
 
@@ -201,7 +201,7 @@
           ex  (try (gp/load-rules src) (catch Exception ex ex))]
       (is (instance? clojure.lang.ExceptionInfo ex))
       (is (= :guard/source-unavailable (:error (ex-data ex))))))
-  (testing "nor is a truncated JSON read"
+  (testing "nor is a truncated JSON read (friction 20261022205832-4e72c7b2)"
     (let [full (json/write-str [{:id "20260704183422-5333b2fb" :content rule-block}])
           src  (ms/make-memory-source
                 {:query-fn (fn [_] {:type "text" :text (subs full 0 (quot (count full) 2))})})

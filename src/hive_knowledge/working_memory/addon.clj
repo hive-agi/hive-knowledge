@@ -31,6 +31,7 @@
             [hive-knowledge.working-memory.activation :as activation]
             [hive-knowledge.working-memory.block :as block]
             [hive-knowledge.working-memory.consolidation :as consolidation]
+            [hive-knowledge.working-memory.holder :as holder]
             [hive-knowledge.working-memory.verbs :as verbs]
             [hive-spi.memory.ports :as mem]
             [hive-spi.memory.registry :as mem-registry]
@@ -133,9 +134,11 @@
       (memory-workspace (when memory-entry (memory-entry ws))))))
 
 (defn resolve-workspace
-  "resolve-workspace* over the live kanban read port and memory store."
+  "resolve-workspace* over the live kanban read port and memory store, with
+   the workspace's :id."
   [ws]
-  (resolve-workspace* {:kanban-task kanban-task :memory-entry memory-entry} ws))
+  (some-> (resolve-workspace* {:kanban-task kanban-task :memory-entry memory-entry} ws)
+          (assoc :id ws)))
 
 (defn workspace-project
   "The project id a resolved workspace INFO belongs to: its first
@@ -152,18 +155,25 @@
   (current-project-id (query-directory (:directory params))))
 
 (defn workspace-visible?
-  "True when the workspace INFO is visible to the caller of PARAMS under the
-   rule `memory query` applies to its reads (scope auto, descendants
-   included: hive-mcp.tools.memory.crud.query/apply-auto-scope-filter over
-   the caller's project), and its project is not hidden from the session by
-   a :project/visible record hook (an enclave; hive-mcp.project.tree).
-   With no host both checks pass."
+  "True when the workspace INFO is visible to the caller of PARAMS. Two
+   grounds, either is enough:
+     - the rule `memory query` applies to its reads (scope auto, descendants
+       included: hive-mcp.tools.memory.crud.query/apply-auto-scope-filter over
+       the caller's project);
+     - INFO is a card the caller works (holder/works-card?), whatever project
+       it runs in. The caller is the request's own identity, never a param a
+       model can write.
+   Neither holds for a project hidden from the session by a :project/visible
+   record hook (an enclave; hive-mcp.project.tree). With no host the scope
+   rule and the enclave check both pass."
   [params info]
   (let [entry {:tags (vec (:tags info)) :project-id (:project-id info)}
         proj  (workspace-project info)]
     (boolean
-     (and (seq (auto-scope-filter [entry] (or (caller-project params) "global") true))
-          (or (nil? proj) (seq (visible-project-ids [proj])))))))
+     (and (or (nil? proj) (seq (visible-project-ids [proj])))
+          (or (seq (auto-scope-filter [entry] (or (caller-project params) "global") true))
+              (and (= :card (:kind info))
+                   (holder/works-card? (holder/live-ports) (current-caller-id) (:id info))))))))
 
 (defn block-visible?
   "The block's scope gate: WS resolves and is visible to the caller of the

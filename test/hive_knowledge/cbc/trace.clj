@@ -3,8 +3,8 @@
    bundle, as Datascript facts (plan CbC kit, section D4).
 
    Pure: `facts-of` turns data into transaction data; the rules are plain rule
-   vectors held in vars; every query takes the db and the CURRENT spec hash.
-   No store, no global db.
+   vectors held in vars; every query takes the db alone, which holds the
+   CURRENT spec hash of each module. No store, no global db.
 
    Facts (one entity per map, ids are the domain's own keywords):
      level        {:level/id :tested :level/rank 1}           the lattice
@@ -13,7 +13,8 @@
      transition   {:transition/id T :transition/machine M}
      requirement  {:requirement/id R}
      obligation   {:obligation/id O :obligation/subject L
-                   :obligation/transition T?}
+                   :obligation/module M :obligation/transition T?}
+     current      {:current/module M :current/hash H}      one per module
      stamp        {:stamp/id \"O@hash\" :stamp/obligation O
                    :stamp/level LV :stamp/hash H}
 
@@ -76,30 +77,22 @@
 ;; -----------------------------------------------------------------------------
 
 (def schema
-  "Datascript schema of the trace facts."
-  {:level/id             {:db/unique :db.unique/identity}
-   :law/id               {:db/unique :db.unique/identity}
-   :law/targets          {:db/valueType :db.type/ref :db/cardinality :db.cardinality/many}
-   :law/satisfies        {:db/valueType :db.type/ref :db/cardinality :db.cardinality/many}
-   :transition/id        {:db/unique :db.unique/identity}
-   :requirement/id       {:db/unique :db.unique/identity}
-   :obligation/id        {:db/unique :db.unique/identity}
-   :obligation/subject   {:db/valueType :db.type/ref}
-   :obligation/transition {:db/valueType :db.type/ref}
-   :stamp/id             {:db/unique :db.unique/identity}
-   :stamp/obligation     {:db/valueType :db.type/ref}
-   :orphan/id            {:db/unique :db.unique/identity}
-   :trace/id             {:db/unique :db.unique/identity}})
+  "Datascript schema of the trace facts. No attribute is a ref: a fact names
+   another by the value of its id."
+  {:level/id       {:db/unique :db.unique/identity}
+   :law/id         {:db/unique :db.unique/identity}
+   :law/targets    {:db/cardinality :db.cardinality/many}
+   :law/satisfies  {:db/cardinality :db.cardinality/many}
+   :transition/id  {:db/unique :db.unique/identity}
+   :requirement/id {:db/unique :db.unique/identity}
+   :obligation/id  {:db/unique :db.unique/identity}
+   :stamp/id       {:db/unique :db.unique/identity}
+   :orphan/id      {:db/unique :db.unique/identity}
+   :current/module {:db/unique :db.unique/identity}})
 
 ;; -----------------------------------------------------------------------------
 ;; Facts
 ;; -----------------------------------------------------------------------------
-
-(defn- tid
-  "A tempid for entity `kind` with domain id `id`; the same pair is the same
-   entity within one transaction, and unique identity upserts across them."
-  [kind id]
-  (str (name kind) "|" id))
 
 (defn- level-facts []
   (mapv (fn [lv] {:level/id lv :level/rank (rank lv)}) levels))
@@ -107,8 +100,7 @@
 (defn- transition-facts [artifact]
   (vec (for [[machine-id machine] (:machines artifact)
              [t-id _] (:transitions machine)]
-         {:db/id (tid :transition [machine-id t-id])
-          :transition/id [machine-id t-id]
+         {:transition/id [machine-id t-id]
           :transition/name t-id
           :transition/machine machine-id})))
 
@@ -126,15 +118,12 @@
 (defn- law-facts [artifact requirements required]
   (let [targets (targets-by-law artifact)]
     (vec (for [[law-id law] (:laws artifact)]
-           (cond-> {:db/id (tid :law law-id)
-                    :law/id law-id
+           (cond-> {:law/id law-id
                     :law/kind (:kind law)
                     :law/required (get required law-id default-required)}
-             (seq (targets law-id))
-             (assoc :law/targets (mapv #(tid :transition %) (sort-by str (targets law-id))))
+             (seq (targets law-id)) (assoc :law/targets (set (targets law-id)))
              (seq (get requirements law-id))
-             (assoc :law/satisfies (mapv #(tid :requirement %)
-                                         (sort-by str (get requirements law-id)))))))))
+             (assoc :law/satisfies (set (get requirements law-id))))))))
 
 (defn- requirement-facts
   "Every requirement id named anywhere: in `declared` and in `requirements`,
@@ -144,7 +133,7 @@
   (let [ids (into (set declared) (mapcat val) requirements)
         laws (set (keys (:laws artifact)))
         undeclared (into #{} (comp (remove (comp laws key)) (mapcat val)) requirements)]
-    (mapv (fn [r] (cond-> {:db/id (tid :requirement r) :requirement/id r}
+    (mapv (fn [r] (cond-> {:requirement/id r}
                     (undeclared r) (assoc :requirement/undeclared-law true)))
           (sort-by str ids))))
 
@@ -153,8 +142,14 @@
    equals a real hash, so such a stamp is stale."
   "none")
 
+(defn- module-of
+  "The module an artifact's facts belong to: its domain id."
+  [artifact]
+  (get-in artifact [:domain :domain/id]))
+
 (defn- current-facts [artifact]
-  [{:trace/id :current :trace/hash (ev/spec-hash (:domain artifact))}])
+  [{:current/module (module-of artifact)
+    :current/hash (ev/spec-hash (:domain artifact))}])
 
 (def ^:private liveness-kinds
   "Law kinds whose law-level obligation is a liveness obligation."
@@ -283,13 +278,10 @@
       (contains? #{:tested :unproven} status) status
       :else :unknown)))
 
-(defn- obligation-facts [obligations]
+(defn- obligation-facts [module obligations]
   (mapv (fn [{:keys [id subject transition machine]}]
-          (cond-> {:db/id (tid :obligation id)
-                   :obligation/id id
-                   :obligation/subject (tid :law subject)}
-            transition (assoc :obligation/transition
-                              (tid :transition [machine transition]))))
+          (cond-> {:obligation/id id :obligation/subject subject :obligation/module module}
+            transition (assoc :obligation/transition [machine transition])))
         obligations))
 
 (defn- stamp-facts [bundle obligations]
@@ -298,7 +290,7 @@
                :let [lv (bundle-level bundle ob)]
                :when lv]
            {:stamp/id (str (:id ob) "@" h)
-            :stamp/obligation (tid :obligation (:id ob))
+            :stamp/obligation (:id ob)
             :stamp/level lv
             :stamp/hash h}))))
 
@@ -368,145 +360,167 @@
                   (transition-facts compiled-domain)
                   (requirement-facts compiled-domain requirements (:requirements opts))
                   (law-facts compiled-domain requirements required)
-                  (obligation-facts obligations)
+                  (obligation-facts (module-of compiled-domain) obligations)
                   (stamp-facts evidence-bundle obligations)
                   (orphan-facts compiled-domain evidence-bundle requirements
                                 obligations))))))
 
+(defn shared-ids
+  "{law-id #{module}} of the laws that more than one module of `tx-datas`
+   declares. Facts join by id, so such a law would keep one module's
+   requirement and be judged by the other's stamps."
+  [tx-datas]
+  (let [declared (for [facts tx-datas
+                       :let [module (some :current/module facts)]
+                       law (keep :law/id facts)]
+                   {law #{module}})]
+    (into {} (filter #(< 1 (count (val %)))) (apply merge-with into {} declared))))
+
 (defn db-of
-  "A fresh Datascript db holding `tx-data`, or several tx-data in order."
+  "A fresh Datascript db holding `tx-data`, or several tx-data in order, of
+   one module or of several. Throws when two modules declare one law."
   [& tx-datas]
+  (when-let [ids (not-empty (shared-ids tx-datas))]
+    (throw (ex-info "Two modules declare one law" {:error ::shared-ids :ids ids})))
   (reduce #(d/db-with %1 %2) (d/empty-db schema) tx-datas))
 
 ;; -----------------------------------------------------------------------------
-;; Rules. Every rule takes ?h, the CURRENT spec hash. The queries bind it from
-;; the db's {:trace/id :current :trace/hash h} fact, which `facts-of` derives
-;; as (ev/spec-hash (:domain artifact)); no caller passes it.
+;; Rules. The CURRENT spec hash is a fact per module, {:current/module M
+;; :current/hash H}, which `facts-of` derives as (ev/spec-hash (:domain
+;; artifact)); the rules join it through the obligation's module, and no caller
+;; passes it.
 ;; -----------------------------------------------------------------------------
 
 (def rules
-  "Datascript rules of the trace relation.
+  "Datascript rules of the trace relation. ?o, ?l and ?q are the ids of an
+   obligation, a law and a requirement, never entities; ?s is a stamp entity.
 
-   (stamp-rank ?o ?h ?r)    obligation ?o has a stamp of rank ?r on hash ?h
-   (stamped ?o ?h)          ?o has some stamp on hash ?h
-   (stale ?o ?h)            ?o has a stamp, none of them on ?h
-   (ob-rank ?o ?h ?r)       effective rank: current stamp, else -1 when
-                            stale, else 0 (no stamp is :unproven)
-   (required-rank ?l ?rr)   rank law ?l requires
-   (meets ?o ?h ?rr)        ?o has a current stamp of rank >= ?rr
-   (established ?l ?h)      ?l has at least one obligation and every one
-                            meets the law's required rank on ?h
-   (traced ?q ?h)           some established law satisfies requirement ?q
-   (unsatisfied ?q ?h)      requirement ?q is not traced
-   (law-rank ?l ?h ?r)      ?r is the rank of one obligation of ?l, or 0
-                            when ?l has no obligation (min over ?r is the
-                            law's level)"
-  '[[(stamp-rank ?o ?h ?r)
-     [?s :stamp/obligation ?o] [?s :stamp/hash ?h] [?s :stamp/level ?lv]
+   (on-current ?s ?o)    stamp ?s is of obligation ?o, on the current hash of
+                         ?o's module
+   (stamp-rank ?o ?r)    ?o has a current stamp of rank ?r
+   (stale ?o)            ?o has a stamp, none of them current
+   (ob-rank ?o ?r)       effective rank: current stamp, else -1 when stale,
+                         else 0 (no stamp is :unproven)
+   (required-rank ?l ?rr) rank law ?l requires
+   (meets ?o ?rr)        ?o has a current stamp of rank >= ?rr
+   (established ?l)      ?l has at least one obligation and every one meets
+                         the law's required rank
+   (traced ?q)           every law that satisfies requirement ?q is
+                         established, and there is one
+   (unsatisfied ?q)      requirement ?q is not traced
+   (law-rank ?l ?r)      ?r is the rank of one obligation of ?l, or 0 when ?l
+                         has no obligation (min over ?r is the law's level)"
+  '[[(on-current ?s ?o)
+     [?s :stamp/obligation ?o] [?s :stamp/hash ?h]
+     [?oe :obligation/id ?o] [?oe :obligation/module ?m]
+     [?c :current/module ?m] [?c :current/hash ?h]]
+    [(stamp-rank ?o ?r)
+     (on-current ?s ?o) [?s :stamp/level ?lv]
      [?le :level/id ?lv] [?le :level/rank ?r]]
-    [(stamped ?o ?h)
-     [?s :stamp/obligation ?o] [?s :stamp/hash ?h]]
-    [(stale ?o ?h)
+    [(stale ?o)
      [?s :stamp/obligation ?o]
-     (not-join [?o ?h] (stamped ?o ?h))]
-    [(ob-rank ?o ?h ?r)
-     (stamp-rank ?o ?h ?r)]
-    [(ob-rank ?o ?h ?r)
-     (stale ?o ?h) [(ground -1) ?r]]
-    [(ob-rank ?o ?h ?r)
-     [?o :obligation/id] (not [?s :stamp/obligation ?o]) [(ground 0) ?r]]
+     (not-join [?o] (on-current ?s2 ?o))]
+    [(ob-rank ?o ?r)
+     (stamp-rank ?o ?r)]
+    [(ob-rank ?o ?r)
+     (stale ?o) [(ground -1) ?r]]
+    [(ob-rank ?o ?r)
+     [?oe :obligation/id ?o] (not [?s :stamp/obligation ?o]) [(ground 0) ?r]]
     [(required-rank ?l ?rr)
-     [?l :law/required ?lv] [?le :level/id ?lv] [?le :level/rank ?rr]]
-    [(meets ?o ?h ?rr)
-     (stamp-rank ?o ?h ?r) [(>= ?r ?rr)]]
-    [(established ?l ?h)
-     [?l :law/id] [?o :obligation/subject ?l]
+     [?e :law/id ?l] [?e :law/required ?lv] [?le :level/id ?lv] [?le :level/rank ?rr]]
+    [(meets ?o ?rr)
+     (stamp-rank ?o ?r) [(>= ?r ?rr)]]
+    [(established ?l)
+     [?e :law/id ?l] [?oe :obligation/subject ?l]
      (required-rank ?l ?rr)
-     (not-join [?l ?h ?rr]
-       [?o2 :obligation/subject ?l]
-       (not-join [?o2 ?h ?rr] (meets ?o2 ?h ?rr)))]
-    [(traced ?q ?h)
-     [?l0 :law/satisfies ?q]
-     (not [?q :requirement/undeclared-law])
-     (not-join [?q ?h]
-       [?l2 :law/satisfies ?q]
-       (not-join [?l2 ?h] (established ?l2 ?h)))]
-    [(req-rank ?q ?h ?r)
-     [?l :law/satisfies ?q] (law-rank ?l ?h ?r)]
-    [(req-rank ?q ?h ?r)
-     [?q :requirement/undeclared-law] [(ground -3) ?r]]
-    [(unsatisfied ?q ?h)
-     [?q :requirement/id] (not-join [?q ?h] (traced ?q ?h))]
-    [(law-rank ?l ?h ?r)
-     [?o :obligation/subject ?l] (ob-rank ?o ?h ?r)]
-    [(law-rank ?l ?h ?r)
-     [?l :law/id] (not [?o :obligation/subject ?l]) [(ground 0) ?r]]])
+     (not-join [?l ?rr]
+       [?oe2 :obligation/subject ?l] [?oe2 :obligation/id ?o2]
+       (not-join [?o2 ?rr] (meets ?o2 ?rr)))]
+    [(traced ?q)
+     [?e :law/satisfies ?q]
+     [?qe :requirement/id ?q]
+     (not [?qe :requirement/undeclared-law])
+     (not-join [?q]
+       [?e2 :law/satisfies ?q] [?e2 :law/id ?l2]
+       (not-join [?l2] (established ?l2)))]
+    [(req-rank ?q ?r)
+     [?e :law/satisfies ?q] [?e :law/id ?l] (law-rank ?l ?r)]
+    [(req-rank ?q ?r)
+     [?qe :requirement/undeclared-law] [?qe :requirement/id ?q] [(ground -3) ?r]]
+    [(unsatisfied ?q)
+     [?qe :requirement/id ?q] (not-join [?q] (traced ?q))]
+    [(law-rank ?l ?r)
+     [?oe :obligation/subject ?l] [?oe :obligation/id ?o] (ob-rank ?o ?r)]
+    [(law-rank ?l ?r)
+     [?e :law/id ?l] (not [?oe :obligation/subject ?l]) [(ground 0) ?r]]])
 
 ;; -----------------------------------------------------------------------------
 ;; Queries
 ;; -----------------------------------------------------------------------------
 
-(def ^:private current
-  "Where clauses binding ?h to the db's current spec hash, the one `facts-of`
-   derived from the artifact."
-  '[[?cur :trace/id :current] [?cur :trace/hash ?h]])
+(def queries
+  "The relation's views as data: name -> one query over `$` and `%` (the
+   `rules`), with no other input. The current hashes are facts of the db."
+  '{:established [:find ?id :in $ % :where (established ?id)]
+    :traced [:find ?id :in $ % :where (traced ?id)]
+    :unsatisfied [:find ?id :in $ % :where (unsatisfied ?id)]
+    :stale [:find ?id :in $ % :where (stale ?id)]
+    :law-ranks [:find ?id (min ?r) :in $ % :where (law-rank ?id ?r)]
+    :requirement-ranks [:find ?id (min ?r) :in $ % :where (req-rank ?id ?r)]})
 
 (defn- ids
-  [db find-where]
-  (let [[find where] find-where]
-    (set (map first (d/q (vec (concat [:find find :in '$ '% :where] current where))
-                         db rules)))))
+  "The ids query `view` of `queries` answers over `db`."
+  [db view]
+  (into #{} (map first) (d/q (queries view) db rules)))
 
-(defn current-hash
-  "The current spec hash of `db`: (spec-hash (:domain artifact)) of the
-   artifact its facts were made from."
+(defn current-hashes
+  "{module hash}: the current spec hash of each module of `db`, the hash of
+   the artifact its facts were made from."
   [db]
-  (d/q '[:find ?h . :where [?c :trace/id :current] [?c :trace/hash ?h]] db))
+  (into {} (d/q '[:find ?m ?h :where [?c :current/module ?m] [?c :current/hash ?h]] db)))
 
 (defn established
-  "Law ids established on the db's current hash."
+  "Law ids established on the current hash of their module."
   [db]
-  (ids db ['?id '[(established ?l ?h) [?l :law/id ?id]]]))
+  (ids db :established))
 
 (defn traced
   "Requirement ids whose every law is established (and none is undeclared)."
   [db]
-  (ids db ['?id '[(traced ?q ?h) [?q :requirement/id ?id]]]))
+  (ids db :traced))
 
 (defn unsatisfied
   "Requirement ids that are not traced."
   [db]
-  (ids db ['?id '[[?q :requirement/id ?id] (unsatisfied ?q ?h)]]))
+  (ids db :unsatisfied))
 
 (defn unrequired
   "Law ids that satisfy no requirement: the other direction of tracing, the
    code no requirement reaches. A law with no `:law/satisfies` fact."
   [db]
-  (ids db ['?id '[[?l :law/id ?id] (not [?l :law/satisfies])]]))
+  (set (d/q '[:find [?id ...] :where [?l :law/id ?id] (not [?l :law/satisfies])] db)))
 
 (defn stale
   "Obligation ids stamped only on a hash other than the current one (a
    bundle without a hash included)."
   [db]
-  (ids db ['?id '[[?o :obligation/id ?id] (stale ?o ?h)]]))
+  (ids db :stale))
 
-(defn- id-levels [db where]
-  (into {} (map (fn [[id r]] [id (level-of r)]))
-        (d/q (vec (concat '[:find ?id (min ?r) :in $ % :where] current where))
-             db rules)))
+(defn- id-levels [db view]
+  (into {} (map (fn [[id r]] [id (level-of r)])) (d/q (queries view) db rules)))
 
 (defn law-levels
   "{law-id level}: the lowest effective level among a law's obligations
    (:unproven for a law with none)."
   [db]
-  (id-levels db '[[?l :law/id ?id] (law-rank ?l ?h ?r)]))
+  (id-levels db :law-ranks))
 
 (defn weakest
   "{requirement-id level}: per requirement, the lowest level among the laws
    it maps to; :unknown when one of them is undeclared. A requirement that
    maps to no law has no entry."
   [db]
-  (id-levels db '[[?q :requirement/id ?id] (req-rank ?q ?h ?r)]))
+  (id-levels db :requirement-ranks))
 
 (defn orphans
   "{class #{subject}} of every input row naming something the artifact does
@@ -523,9 +537,8 @@
   "Obligation ids that sit on transition `transition-id` of `machine-id`: the
    stamps a change to that transition invalidates."
   [db machine-id transition-id]
-  (set (d/q '[:find [?oid ...] :in $ ?tid
-              :where [?t :transition/id ?tid] [?o :obligation/transition ?t]
-              [?o :obligation/id ?oid]]
+  (set (d/q '[:find [?o ...] :in $ ?t
+              :where [?oe :obligation/transition ?t] [?oe :obligation/id ?o]]
             db [machine-id transition-id])))
 
 (defn impact
@@ -534,15 +547,11 @@
    the obligation ids that sit on the transition (the stamps a change to it
    invalidates). A transition's identity is [machine transition]."
   [db machine-id transition-id]
-  (let [tid [machine-id transition-id]
-        laws (d/q '[:find [?lid ...] :in $ ?tid
-                    :where [?t :transition/id ?tid] [?l :law/targets ?t]
-                    [?l :law/id ?lid]]
-                  db tid)
-        reqs (d/q '[:find [?rid ...] :in $ ?tid
-                    :where [?t :transition/id ?tid] [?l :law/targets ?t]
-                    [?l :law/satisfies ?q] [?q :requirement/id ?rid]]
-                  db tid)]
-    {:laws (set laws)
-     :requirements (set reqs)
+  (let [tid [machine-id transition-id]]
+    {:laws (set (d/q '[:find [?l ...] :in $ ?t
+                       :where [?e :law/targets ?t] [?e :law/id ?l]]
+                     db tid))
+     :requirements (set (d/q '[:find [?q ...] :in $ ?t
+                               :where [?e :law/targets ?t] [?e :law/satisfies ?q]]
+                             db tid))
      :obligations (obligations-on db machine-id transition-id)}))

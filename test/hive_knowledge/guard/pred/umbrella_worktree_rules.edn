@@ -57,12 +57,14 @@
         :phases #{:pre-tool}
         :match #:match{:tool ["EnterWorktree"],
                        :pred :pred/worktree-on-multi-project-root,
-                       :input-pattern "^(?!.*:path)"}
+                       :input-pattern "^(?!.*:(path|name))"}
         :verdict :deny
         :examples
         {:fires [{:tool/name "EnterWorktree", :tool/input {}, :cwd "~/PP/bookstore"}]
          :passes [{:tool/name "EnterWorktree"
                    :tool/input {:path "~/PP/bookstore-wt/ar03/auth-service"}
+                   :cwd "~/PP/bookstore"}
+                  {:tool/name "EnterWorktree", :tool/input {:name "x"},
                    :cwd "~/PP/bookstore"}]}
         :reason
         "this EnterWorktree names neither `path` nor `name`, so it creates a worktree under a multi-project root: a repository with submodules whose own .hive-project.edn says :type :workspace (the HCR umbrella), or with two or more checked-out submodules that carry their own .hive-project.edn. Create it in the module repository instead: git -C <root>/<module> worktree add <root>/<module>-wt-<topic> -b <branch> <base>, then enter that path."}

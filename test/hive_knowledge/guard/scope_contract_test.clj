@@ -1,6 +1,7 @@
 ;; SPDX-License-Identifier: LicenseRef-MITNC-1.1
 (ns hive-knowledge.guard.scope-contract-test
-  "Pins the inputs the scope guards read that mutation round 2 showed untested: every key a path, project id or
+  "Pins the inputs the scope guards read that mutation round 2 (card
+   20261120193733-5efa8273) showed untested: every key a path, project id or
    command can arrive under, every git option that takes a value, the scope
    sentinels, and the filesystem boundary (manifest keys, scan skips, cache)."
   (:require [clojure.java.io :as io]

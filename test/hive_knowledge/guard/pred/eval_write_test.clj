@@ -3,7 +3,7 @@
 
 (ns hive-knowledge.guard.pred.eval-write-test
   "`:pred/eval-writes-path`: the write's TARGET is judged, not every path in the
-   code."
+   code (friction 20261120213554-3ac2a3ab)."
   (:require [clojure.test :refer [deftest is testing]]
             [hive-knowledge.guard.pred.eval-write :as ew]))
 

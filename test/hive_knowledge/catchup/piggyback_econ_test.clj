@@ -7,7 +7,7 @@
 
    A block injected into a transcript is not paid once: it is re-sent on every
    later API call of the session, so its true cost is `chars x turns-remaining`
-. That makes the delivery SCHEDULE, not
+   (principle 20260727233018-067f33a2). That makes the delivery SCHEDULE, not
    the volume, the thing a policy controls, and it is why a budgeted drain can
    be strictly cheaper while delivering the identical bytes.
 
@@ -172,7 +172,7 @@
 ;; =============================================================================
 
 (def ^:private pre-budget-channel-caps
-  "Per-channel caps before hive-mcp b34189c6.
+  "Per-channel caps before hive-mcp b34189c6 (card 20260915194545-38d79f13).
    Nothing read their sum: a response could carry all four full."
   {:async-result 32000 :memory 12000 :blocks 6000 :catchup 4000})
 

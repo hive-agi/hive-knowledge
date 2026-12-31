@@ -424,14 +424,14 @@
          (tj/uncapped-command? cmd)))))
 
 (deftest friction-repros-are-total-and-judged
-  (testing "a `/` token (bwrap --dev-bind / /) no longer NPEs; a wrapped capped launch passes"
+  (testing "a `/` token (bwrap --dev-bind / /) no longer NPEs; a wrapped capped launch passes (friction 20261021231058-6e2da48e)"
     (is (false? (tj/uncapped-command? "bwrap --dev-bind / / --unshare-net clojure -J-Xmx1500m -M:test-unit")))
     (is (false? (tj/uncapped-command? "timeout 600 bwrap --dev-bind / / clojure -J-Xmx 1500m -M:test-unit")))
     (is (false? (tj/uncapped-command? "env FOO=1 clojure -Xmx1500m -M:test")))
     (is (false? (tj/uncapped-command? "sh -c 'bwrap --dev-bind / / clojure -J-Xmx1g -M:test'")))
     (is (true? (tj/uncapped-command? "bwrap --dev-bind / / --unshare-net clojure -M:test-unit")))
     (is (true? (tj/uncapped-command? "timeout 600 bwrap --ro-bind / / sh -c 'clojure -M:test'"))))
-  (testing "a heredoc that only writes text naming -M:test is no launch, and does not NPE"
+  (testing "a heredoc that only writes text naming -M:test is no launch, and does not NPE (friction 20261023190103-5fb52d14)"
     (is (false? (tj/uncapped-command?
                  (str "mkdir -p /tmp/x && cat > /tmp/x/README.md <<'EOF'\n"
                       "Run the suite with `clojure -M:test` or -M:test-unit.\n"

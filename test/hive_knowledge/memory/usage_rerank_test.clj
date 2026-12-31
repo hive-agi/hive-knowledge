@@ -1,7 +1,7 @@
 (ns hive-knowledge.memory.usage-rerank-test
   "Tests for the opt-in usage / recency / usefulness rerank factor.
 
-   Facets (an earlier bug report, review round 2):
+   Facets (card 20261216190325-37d2bb8b, review round 2):
    - trifecta over `usage-rerank/usage-factor`: golden cases, property
      totality/bounds over a GENERATED config, mutations (each must die).
    - property: monotone in helpful count (strict under the default weights).

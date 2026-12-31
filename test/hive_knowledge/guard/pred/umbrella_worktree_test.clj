@@ -229,7 +229,7 @@
     (is (not (fires? (ship *umb* "ship worktree add x" {:directory *leaf*}))))))
 
 (deftest a-module-inside-the-umbrella-is-not-judged-as-the-umbrella-root
-  "THE FALSIFIER for an earlier bug report part B, kept to API that
+  "THE FALSIFIER for friction 20261116141045-692382aa part B, kept to API that
    exists with and without the fix (`multi-project-root?` and the predicate),
    so the two arms differ in ASSERTIONS, not in a missing var.
 

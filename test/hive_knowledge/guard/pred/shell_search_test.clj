@@ -36,7 +36,7 @@
 (def ^:private bash-tools ["Bash" "mcp__hive__bash" "mcp__emacs__bash"])
 
 (def ^:private current-warn
-  "The rule as an earlier design decision states it today."
+  "The rule as axiom 20260529133309-1805d6d4 states it today."
   {:rule/id      :guard/carto-first-shell-search
    :rule/phases  #{:pre-tool}
    :rule/match   {:match/tool bash-tools

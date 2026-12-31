@@ -1,6 +1,8 @@
-;; Copy of hive-domain v0.2.24 examples/hive_domain/examples/outbound.cljc, with the
-;; namespace renamed and `:terminal` declared, which hive-domain 0.5 asks for: the
-;; hive-domain jar ships src/, not examples/.
+;; Copy of hive-domain v0.2.24 examples/hive_domain/examples/outbound.cljc
+;; (`git -C hive-domain show v0.2.24:examples/hive_domain/examples/outbound.cljc`):
+;; the hive-domain jar ships src/, not examples/. Three differences: the namespace,
+;; the names of the priority classes, and the machine's :terminal, which hive-domain's own example declares since
+;; and check asks for from 0.4.11 on (an undeclared dead end is an error).
 (ns hive-knowledge.cbc.outbound-example
   "One outbound message in a bounded WhatsApp queue. Before admission it is
    a :queued candidate, not counted as live; admit sets its class. Other

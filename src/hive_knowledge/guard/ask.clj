@@ -29,8 +29,9 @@
             [taoensso.timbre :as log]))
 
 (def default-native-askers
-  "Harnesses whose own prompt answers an :ask."
-  #{:claude-code})
+  "Harnesses whose own prompt answers an :ask: Claude Code's
+   `permissionDecision \"ask\"` and Antigravity's `decision \"force_ask\"`."
+  #{:claude-code :antigravity})
 
 (def default-grant-ttl-ms
   "How long a call a native asker prompted for stays grantable elsewhere."
@@ -428,6 +429,15 @@
   "What a native prompt for a session-grant rule says when the yes is seen."
   "A yes allows that project for the rest of this session.")
 
+(def one-call-askers
+  "Native askers whose prompt says that a yes is for one call, whichever tool
+   was prompted for."
+  #{:antigravity})
+
+(def one-call-note
+  "What the prompt of a `one-call-askers` harness says for a session-grant rule."
+  "A yes here covers this one call only. It never grants the project for the session.")
+
 (defn- with-grant-note
   "Tell the operator exactly what a yes grants. Native answers to non-MCP
    tools are unseen; IConsent answers are observed directly."
@@ -438,6 +448,7 @@
               (str reason "\n\n"
                    (cond
                      (nil? grant) "A yes covers this call only: no session and project permission can be inferred."
+                     (and native? (contains? one-call-askers (:guard/harness event))) one-call-note
                      (or (not native?) (floor-seen? event)) session-note
                      :else per-call-note)
                    (when grant

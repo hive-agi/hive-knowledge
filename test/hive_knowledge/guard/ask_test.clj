@@ -329,3 +329,78 @@
     (is (empty? (ask/pending-asks)))
     (ask/resolve-ask (gd/allow) (bash :post-tool "s-g" "toolu_1" "ls baston") (assoc bash-opts :now 1))
     (is (empty? (ask/session-grants)))))
+
+;;; ---------------------------------------------------------------------------
+;;; Antigravity: `decision force_ask` is prompted in its own UI. A yes there
+;;; allows that one call; its PostToolUse is no evidence and grants nothing.
+;;; ---------------------------------------------------------------------------
+
+(deftest antigravity-is-a-native-asker
+  (is (contains? ask/default-native-askers :antigravity)
+      "Antigravity prompts in its own UI, so its ask is returned as is")
+  (is (contains? ask/default-native-askers :claude-code)
+      "and Claude Code stays one")
+  (is (= #{:claude-code :antigravity} ask/default-native-askers)))
+
+(def ^:private antigravity-event
+  (assoc claude-event :guard/harness :antigravity))
+
+(deftest an-antigravity-ask-is-returned-as-is-and-the-floor-still-asks
+  (let [asked (atom [])
+        c     (stub-consent :denied asked)
+        d     (ask/resolve-ask asked-decision antigravity-event (opts c 1000))]
+    (testing "the prompt answers the ask, not the consent channel"
+      (is (= :ask (:guard/verdict d)))
+      (is (= (:guard/rule-id asked-decision) (:guard/rule-id d)))
+      (is (str/starts-with? (:guard/reason d) (:guard/reason asked-decision)))
+      (is (empty? @asked)))
+    (testing "the record of the prompt is no proof of a yes: the floor asks the operator"
+      (let [d (ask/resolve-ask asked-decision floor-event (opts c 2000))]
+        (is (= :deny (:guard/verdict d)))
+        (is (nil? (:guard/granted d)))
+        (is (gd/valid? d))
+        (is (= 1 (count @asked)))))
+    (testing "and asks again on a second arrival"
+      (is (= :deny (:guard/verdict (ask/resolve-ask asked-decision floor-event (opts c 3000)))))
+      (is (= 2 (count @asked))))))
+
+(deftest an-antigravity-yes-is-for-one-call
+  (let [o    (assoc bash-opts :projects-of (constantly #{"baston"}))
+        call (fn [phase use-id tool]
+               {:guard/harness :antigravity :guard/phase phase :session/id "s-ag"
+                :tool/use-id use-id :tool/name tool :tool/input {"command" "ls baston"}})]
+    (doseq [tool ["mcp__hive__memory" "Bash"]]
+      (testing tool
+        (ask/clear-asks!)
+        (let [d (ask/resolve-ask asked-decision (call :pre-tool "c-1" tool) (assoc o :now 0))]
+          (is (= :ask (:guard/verdict d)))
+          (testing "the prompt says so, and promises no session"
+            (is (str/includes? (:guard/reason d) ask/one-call-note))
+            (is (not (str/includes? (:guard/reason d) ask/session-note)))
+            (is (not (str/includes? (:guard/reason d) ask/per-call-note)))))
+        (is (= 1 (count (ask/pending-asks))))
+        (testing "the call that ran spends the prompt and grants nothing"
+          (is (= (gd/allow) (ask/resolve-ask (gd/allow) (call :post-tool "c-1" tool) (assoc o :now 1))))
+          (is (empty? (ask/pending-asks)))
+          (is (empty? (ask/session-grants)))
+          (is (= [] (ask/permissions 2))))
+        (testing "the next call into the project is prompted for again"
+          (let [d (ask/resolve-ask asked-decision (call :pre-tool "c-2" tool) (assoc o :now 3))]
+            (is (= :ask (:guard/verdict d)))
+            (is (nil? (:guard/granted d)))))))))
+
+(deftest an-antigravity-post-tool-spends-only-its-own-prompt
+  (doseq [[what change] {"another tool-use id"               {:tool/use-id "c-2"}
+                         "another session"                   {:session/id "s-other"}
+                         "a harness that is no native asker" {:guard/harness :mcp}}]
+    (testing what
+      (ask/clear-asks!)
+      (ask/remember-pending! "c-1" "memory" {:session "s-ag" :projects #{"baston"}}
+                             0 ask/default-pending-ttl-ms)
+      (is (nil? (ask/observe-post-tool! (merge {:guard/harness :antigravity :guard/phase :post-tool
+                                                :session/id "s-ag" :tool/use-id "c-1"
+                                                :tool/name "mcp__hive__memory"}
+                                               change)
+                                        1 ask/default-native-askers)))
+      (is (= 1 (count (ask/pending-asks))) "the prompt still waits")
+      (is (empty? (ask/session-grants))))))

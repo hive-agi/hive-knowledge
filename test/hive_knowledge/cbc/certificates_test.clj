@@ -114,8 +114,13 @@
     (let [options (gate-options id)
           {forged :file mutant :mutant} (relabelled-certificate id)]
       (is (some? mutant) (str id ": the killed mutant is one of the view's guard mutants"))
-      (testing (str id " without counts the attested survivor is believed")
-        (is (:ok? (first (gate (-> options (dissoc :expect) (assoc :file forged)))))))
+      (testing (str id " without counts it is refused: check! asks for pinned counts")
+        (let [[result out] (gate (-> options (dissoc :expect) (assoc :file forged)))]
+          (is (= ::cert/gate-failed (:error result)))
+          (is (re-find #"expect-absent" out) out)))
+      (testing (str id " under the waiver the attested survivor is believed, so no gate waives")
+        (is (:ok? (first (gate (-> options (dissoc :expect)
+                                   (assoc :file forged :require-mutants? false)))))))
       (testing (str id " with the pinned counts it is refused")
         (let [[result out] (gate (assoc options :file forged))]
           (is (= ::cert/gate-failed (:error result)))

@@ -2,7 +2,7 @@
 ;; Copyright (C) 2026 Pedro Gomes Branquinho (BuddhiLW)
 
 (ns hive-knowledge.guard.pred.workflow-model-test
-  "The Workflow model guard, pinned.
+  "The Workflow model guard, pinned (card 20261111122155-0927c50f).
 
    `workflow_model_rules.edn` beside this file is a verbatim copy of the fenced
    guard-rule block of memory entry 20261111122128-05cb3427: the textual rule

@@ -65,14 +65,15 @@
                               'fetch-entry-preview)
         exact {:id "exact" :type "convention" :project-id "hive"
                :preview "Stratified Design"}
-        run #(merge-results [{:id "weak-vector" :type "convention"
-                              :distance 0.9}]
+        rows (mapv (fn [i] {:id (str "v" i) :type "convention" :distance (* 0.1 i)}) (range 5))
+        run #(merge-results rows
                             {"exact" #{"stratified-design"}}
                             #{}
-                            1
+                            5
                             {:type "convention" :project-ids #{"hive"}})
         result (with-redefs-fn {fetch-var (constantly exact)} run)]
-    (is (= ["exact"] (mapv :id result)))))
+    (is (= ["v0" "v1" "v2" "v3" "exact"] (mapv :id result))
+        "the weakest row makes room; the better ones keep their places")))
 
 (deftest explicit-scope-all-keeps-unscoped-opt-in
   (let [allowed? (private-fn 'candidate-allowed?)]

@@ -2,7 +2,7 @@
 ;; Copyright (C) 2026 Pedro Gomes Branquinho (BuddhiLW)
 
 (ns hive-knowledge.guard.approved-via-test
-  "Acceptance of card WAIVER-CONSENT-3: the waiver,
+  "Acceptance of card WAIVER-CONSENT-3 (20261204120550-4ea3aecb): the waiver,
    the permission and the floor :ask verdict grant only on the consent port's
    `{:ok :granted :approved-via <backend>}` (WAIVER-CONSENT-2's contract),
    store and return that backend, and every ask, granted or refused, is a row

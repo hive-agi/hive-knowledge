@@ -2,7 +2,8 @@
 ;; Copyright (C) 2026 Pedro Gomes Branquinho (BuddhiLW)
 
 (ns hive-knowledge.guard.waiver-request-route-test
-  "The waiver request a refusal names is reachable: the guard addon contributes its request verbs
+  "The waiver request a refusal names is reachable (friction
+   20261116141045-692382aa): the guard addon contributes its request verbs
    to a visible root through the hive-addon command registry, the store the
    host routes `project command=\"guard waiver\"` through, and the refusal
    footer spells exactly that call.
@@ -199,3 +200,14 @@
           (is (= w/default-ttl-ms (:ttl-ms (:ok (w/agent-request {:session "s" :rule "x/y" :reason "r"}))))))
         (is (= :guard/waiver-invalid
                (:error (w/agent-request {:session "s" :rule "x/y" :minutes -5 :reason "r"}))))))))
+
+(deftest a-yes-returns-the-waiver-for-the-canonical-session
+  (doseq [sid ["coordinator:343508da" "343508da-c714-4b2e-9f1a-0123456789ab"]]
+    (let [now (atom t0) asked (atom [])]
+      (with-addon {:consent (operator asked (constantly (r/ok :granted)))} now
+        (fn [_]
+          (let [out (ask-route "waiver" {:session sid :rule "t/deny-sed" :minutes 5 :reason "arquivo gerado"})]
+            (is (true? (:granted? out)) (pr-str out))
+            (is (= sid (:session out)))
+            (is (= :allow (verdict "coordinator:343508da" "sed -i s/a/b/ f")))
+            (is (= :allow (verdict "343508da-c714-4b2e-9f1a-0123456789ab" "sed -i s/a/b/ f")))))))))

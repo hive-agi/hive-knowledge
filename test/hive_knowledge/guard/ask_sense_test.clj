@@ -4,7 +4,8 @@
 (ns hive-knowledge.guard.ask-sense-test
   "A native ask (Claude Code's own permission dialog) is announced as ONE
    sixth-sense `ask` sense through the `:on-native-ask` port, so a pane that
-   waits on the guard is visible outside the pane. Every emitter here is a recording or throwing
+   waits on the guard is visible outside the pane (friction
+   20261120011711-62213476). Every emitter here is a recording or throwing
    stub handed in through the opts: no with-redefs, no host."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing use-fixtures]]

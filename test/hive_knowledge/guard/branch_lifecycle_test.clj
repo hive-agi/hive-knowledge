@@ -157,7 +157,7 @@
       (finally (bl/forget! sid)))))
 
 (deftest hive-wait-marks-a-branch-in-flight
-  (testing "an earlier bug report: a PR waiting on CI, or a branch a live worker holds, does not block Stop"
+  (testing "friction 20261103113456-19a9e2da: a PR waiting on CI, or a branch a live worker holds, does not block Stop"
     (let [sid (str (random-uuid))]
       (try
         (bl/enrich (pre-tool sid "git checkout -b fix/ci-wait"))

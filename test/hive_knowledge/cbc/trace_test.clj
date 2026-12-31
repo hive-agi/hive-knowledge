@@ -15,7 +15,9 @@
             [hive-domain.core :as domain]
             [hive-domain.evidence :as evidence]
             [hive-knowledge.cbc.outbound-example :as outbound]
-            [hive-knowledge.cbc.trace :as trace]))
+            [hive-knowledge.cbc.trace :as trace]
+            [hive-domain.lower.inductive :as inductive]
+            [hive-domain.lower.obligation-id :as oid]))
 
 (def artifact (outbound/compile-spec))
 
@@ -69,17 +71,22 @@
   ([] (db2 bundle2 requirements {}))
   ([b reqs opts] (trace/db-of (trace/facts-of artifact2 b reqs opts))))
 
-(def ^:private invariant-names
-  "Names of the six invariant laws of the example."
-  ["capacity" "fenced-start" "attempt-budget" "terminal-stays"
-   "admission-thresholds" "rejection-before-repeat"])
+(def ^:private invariant-ids
+  "The six invariant laws of the example."
+  [:outbound/capacity :outbound/fenced-start :outbound/attempt-budget :outbound/terminal-stays
+   :outbound/admission-thresholds :outbound/rejection-before-repeat])
 
 (defn- step-ids
-  "Literal step obligation ids of the six invariants of `machine` (a string,
-   e.g. \"outbound.message\") on transition `transition`, indexes 1..`n`."
+  "Step obligation ids of the six invariants of `machine` on `transition`,
+   inputs 1..`n`, as hive-domain names them."
   [machine transition n]
-  (set (for [law invariant-names i (range 1 (inc n))]
-         (keyword machine (str "outbound." law ".step.outbound." transition "." i)))))
+  (set (for [law invariant-ids i (range 1 (inc n))]
+         (inductive/obligation-id machine law ["step" transition i]))))
+
+(defn about?
+  "True when obligation id `o` is a claim of `law` on `machine`."
+  [machine law o]
+  (oid/owned-by? o :inductive machine law))
 
 (defn- obligation-ids
   "Obligation ids of `law` in `art`, every machine and law-level."
@@ -383,12 +390,12 @@
       (let [impact (trace/impact d :outbound/unfenced :outbound/start-send)]
         (is (= {:laws #{:outbound/capacity :outbound/eventually-terminal}
                 :requirements #{:req/no-overload :req/terminates}
-                :obligations (step-ids "outbound.unfenced" "start-send" 2)}
+                :obligations (step-ids :outbound/unfenced :outbound/start-send 2)}
                impact)
             "unfenced now declares only capacity, plus its liveness law")
         (is (= 12 (count (:obligations impact)))
             "its own obligations only: none of the message machine's")
-        (is (empty? (filter (fn [o] (re-find #"outbound\.message\." (name o)))
+        (is (empty? (filter (fn [o] (some #(about? :outbound/message % o) invariant-ids))
                             (:obligations impact)))))
       (is (contains? (:laws (trace/impact d :outbound/message :outbound/start-send))
                      :outbound/fenced-start))
@@ -398,8 +405,8 @@
 
 (deftest current-hash-comes-from-the-artifact
   (testing "the db's current hash is (spec-hash (:domain artifact))"
-    (is (= (evidence/spec-hash (:domain artifact)) (trace/current-hash (db))))
-    (is (= current (trace/current-hash (db)))))
+    (is (= {:outbound/v1 (evidence/spec-hash (:domain artifact))} (trace/current-hashes (db))))
+    (is (= {:outbound/v1 current} (trace/current-hashes (db)))))
   (testing "a bundle of a regressed spec (fence removed) is stale against the artifact"
     (let [regressed (update-in outbound/spec [:machines :outbound/message :invariants]
                                (fn [ls] (vec (remove #{:outbound/fenced-start} ls))))
@@ -524,7 +531,7 @@
   (testing "broken: a stamp on an old hash is stale"
     (let [stale (trace/stale (db (assoc bundle :spec-hash old-hash) requirements {}))]
       (is (= 85 (count stale)))
-      (is (contains? stale :outbound.message/outbound.capacity.init))))
+      (is (contains? stale (inductive/obligation-id :outbound/message :outbound/capacity ["init"])))))
   (testing "a new current stamp beside the old one clears staleness"
     (let [d (trace/db-of (trace/facts-of artifact (assoc bundle :spec-hash old-hash)
                                          requirements)
@@ -532,9 +539,12 @@
       (is (= #{} (trace/stale d))))))
 
 (deftest example-spec-hash-is-pinned
-  (testing "the example copy equals hive-domain v0.2.24 examples/hive_domain/examples/outbound.cljc (tag commit 9e67735)"
-    (is (= "sha256:ab347b6eb4f6bacb2e5b2e3ad45a19d0f89d81ec750661904f4650d6ef7971e9"
-           (evidence/spec-hash outbound/spec)))))
+  (testing "but for :terminal and the names of its priority classes the example equals hive-domain v0.2.24 examples/hive_domain/examples/outbound.cljc (tag commit 9e67735)"
+    (is (= [:in [:get [:var :state] :status] #{:sent :failed :cancelled :expired}]
+           (get-in outbound/spec [:machines :outbound/message :terminal])))
+    (is (= "sha256:224cfc540d67b46490a107bacf1031dcead2e0671442a562211ea06eadfe45ec"
+           (evidence/spec-hash (update-in outbound/spec [:machines :outbound/message]
+                                          dissoc :terminal))))))
 
 (deftest weakest-test
   (testing "positive: the lowest level among the satisfying laws"
@@ -565,7 +575,7 @@
                     :outbound/eventually-terminal}
             :requirements #{:req/no-overload :req/fenced :req/bounded-retries
                             :req/terminates}
-            :obligations (step-ids "outbound.message" "start-send" 2)}
+            :obligations (step-ids :outbound/message :outbound/start-send 2)}
            (trace/impact (db) :outbound/message :outbound/start-send)))
     (is (= 12 (count (:obligations (trace/impact (db) :outbound/message :outbound/start-send))))
         "six obligations of the machine, two indexes each, all on that transition"))

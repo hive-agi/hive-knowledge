@@ -30,9 +30,8 @@
    Findings where the code differs from the design brief are in
    `claim_model_test.clj` and on the kanban card."
   (:require [hive-domain.core :as domain]
-            [hive-domain.expr :as expr]
             [hive-domain.stateful :as stateful]
-            [hive-knowledge.cbc.indexed-domain :as indexed]))
+            [hive-knowledge.cbc.expr-closure :as closure]))
 
 (def ^:private statuses [:todo :doing :review :done])
 (def ^:private owners [:none :a :b])
@@ -282,25 +281,25 @@
      :assert [:= status :done] :targets #{:recife}}}
    :machines {:claim/card (machine options)}})
 
-(declare explore*)
-
 (defn explore
   "Breadth-first reachable states of a machine map (declared or compiled), by
    the guards and updates alone: {:states [state ...] :edges {state [next ...]}
-   :parent {state previous-state}}. It evaluates the expressions directly, so
-   it needs no finite state domain."
-  [machine]
-  (indexed/with-indexed-domains (explore* machine)))
-
-(defn- explore*
+   :parent {state previous-state}}. It evaluates the expressions directly, each
+   through one closure (hive-knowledge.cbc.expr-closure), so it needs no finite
+   state domain."
   [{:keys [initial transitions]}]
-  (let [successors (fn [state]
+  (let [moves (mapv (fn [{:keys [guard updates input-domain]}]
+                      {:enabled? (closure/closure guard)
+                       :updates (update-vals updates closure/closure)
+                       :inputs input-domain})
+                    (vals transitions))
+        successors (fn [state]
                      (vec (distinct
-                           (for [[_ {:keys [guard updates input-domain]}] transitions
-                                 input input-domain
+                           (for [{:keys [enabled? updates inputs]} moves
+                                 input inputs
                                  :let [env {:state state :input input}]
-                                 :when (expr/evaluate guard env)]
-                             (merge state (update-vals updates #(expr/evaluate % env)))))))]
+                                 :when (enabled? env)]
+                             (merge state (update-vals updates #(% env)))))))]
     (loop [pending [initial] cursor 0 seen #{initial} edges {} parent {}]
       (if (< cursor (count pending))
         (let [state (nth pending cursor)
@@ -311,8 +310,6 @@
                  (into parent (map (fn [s] [s state])) fresh)))
         {:states pending :edges edges :parent parent}))))
 
-(declare check-machine*)
-
 (defn check-machine
   "Check a compiled card machine (the model or a guard mutant of it) the way
    hive-domain.mutate's default checker does, but over hashed states: hive-domain
@@ -322,10 +319,6 @@
    reachable, or a move that leaves the state domain refutes the machine.
    Returns {:ok? :refuted? :states n :violations [{:invariant :state :path}]
    :dead-ends [state] :left-domain? bool}; a path is the states from the initial one."
-  [compiled-card]
-  (indexed/with-indexed-domains (check-machine* compiled-card)))
-
-(defn- check-machine*
   [compiled-card]
   (let [lowered (stateful/machine compiled-card)
         domain-set (set (:state-domain compiled-card))
@@ -379,8 +372,8 @@
 
 (def machine-id :claim/card)
 
-(defn compile-spec [] (indexed/with-indexed-domains (domain/compile-domain spec)))
-(defn compile-defective [] (indexed/with-indexed-domains (domain/compile-domain defective-spec)))
+(defn compile-spec [] (domain/compile-domain spec))
+(defn compile-defective [] (domain/compile-domain defective-spec))
 
 (def checked
   "check-machine of the compiled model, computed once and shared by the test

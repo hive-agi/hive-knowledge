@@ -40,14 +40,13 @@
         ids))
 
 (defn- enrich-with
-  "Run the public enrichment pipeline against `store` with the logic-rerank
-   toggle pinned to `logic?`. `logic-search-enabled?` and the stages are
-   private — redef the resolved var, as the other smart-search tests do."
+  "Run the enrichment against `store` with the logic-rerank stage switched by
+   the caller's own per-call flag."
   [store logic? query results & [include-superseded?]]
   (binding [kgmem/*kgmem* store]
-    (with-redefs-fn {#'ss/logic-search-enabled? (constantly logic?)}
-      (fn []
-        (ss/enrich-search query results 10 nil include-superseded?)))))
+    (get-in (ss/enrich {:query query :rows results :limit 10
+                        :logic-search logic? :include-superseded? include-superseded?})
+            [:ok :rows])))
 
 ;; =============================================================================
 ;; Acceptance — the superseded entry is never returned
@@ -77,7 +76,7 @@
                                                              :title (str "entry " id)
                                                              :source "enrichment"})}
         (fn []
-          (let [out (ss/enrich-search "sigsegv" (vanilla ["B"]) 10)]
+          (let [out (get-in (ss/enrich {:query "sigsegv" :rows (vanilla ["B"]) :limit 10}) [:ok :rows])]
             (is (not (contains? (set (map :id out)) "A")))
             (is (contains? (set (map :id out)) "B"))))))))
 

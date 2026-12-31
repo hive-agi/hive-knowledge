@@ -2,7 +2,7 @@
 ;; Copyright (C) 2026 Pedro Gomes Branquinho (BuddhiLW)
 
 (ns hive-knowledge.guard.consent-evidence-test
-  "an earlier bug report: `project guard waiver` answered
+  "Friction 20261121200956-65bbd899: `project guard waiver` answered
    granted? true at once, no operator yes visible, approver unnamed.
 
    A waiver or a project permission is granted only on EVIDENCE that a

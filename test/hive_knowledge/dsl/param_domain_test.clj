@@ -13,7 +13,7 @@
 
    Regression anchor: a decision memory whose :content quoted `$ref:$0...`
    compiled into a self-dependency and the whole batch was rejected
-."
+   (kanban 20260713114939-47140c2a)."
   (:require [clojure.set :as set]
             [clojure.test :refer [deftest is testing]]
             [malli.generator :as mg]

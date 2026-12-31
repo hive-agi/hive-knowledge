@@ -18,14 +18,16 @@
       and calls on-memory-accessed to populate the recall buffer.
       Replaces hive-knowledge.agent.memory-tracking/wrap-all!.
 
-   Registered via append-interceptor! at post-init time.
-   Composable, declarative, and visible via ev/get-interceptors."
+   Appended at post-init time, each behind a switch of its own that is off
+   unless the operator sets it, and visible via ev/get-interceptors."
   (:require [clojure.data.json :as json]
             [taoensso.timbre :as log]
             [hive-dsl.result :refer [rescue]]
             [hive.events :as ev]
             [malli.core :as m]
-            [hive-dsl.resolve :refer [try-resolve]]))
+            [hive-dsl.resolve :refer [try-resolve]]
+            [hive-knowledge.memory.config :as memcfg]
+            [hive-knowledge.memory.event-step :as event-step]))
 
 ;; =============================================================================
 ;; Carto-Filter Interceptor
@@ -186,24 +188,26 @@
 ;; =============================================================================
 
 (defn register-interceptors!
-  "Append carto-filter and memory-tracking interceptors to memory read events.
-   Uses hive.events/append-interceptor!, which is idempotent by :id.
+  "Append carto-filter and memory-tracking to the memory read events, each
+   behind its own switch, read for every event and off unless the operator sets
+   it (`hive-knowledge.memory.config`). A missing event is a warning.
    Called as a post-init hook from hive-knowledge.init.
 
    Order matters: :after runs in REVERSE of :before, so memory-tracking is
    appended BEFORE carto-filter. carto-filter's :after then post-filters the
    response first and the recall buffer never records dropped snippet ids."
-  []
-  (let [carto (carto-filter-interceptor)
-        track (memory-tracking-interceptor)]
-    ;; Tracking on all three (appended first: its :after must run last)
-    (ev/append-interceptor! :memory/query track)
-    (ev/append-interceptor! :memory/search track)
-    (ev/append-interceptor! :memory/get track)
-    ;; Carto filter on query and search (not get, a single-entry fetch has no tags filter)
-    (ev/append-interceptor! :memory/query carto)
-    (ev/append-interceptor! :memory/search carto)
-    (log/info "memory-interceptors: registered carto-filter + memory-tracking on :memory/query :memory/search :memory/get")))
+  ([] (register-interceptors! {:carto-filter? memcfg/carto-filter-enabled?
+                               :tracking?     memcfg/access-tracking-enabled?}))
+  ([{:keys [carto-filter? tracking?]}]
+   (let [carto (event-step/switched carto-filter? (carto-filter-interceptor))
+         track (event-step/switched tracking? (memory-tracking-interceptor))]
+     ;; Carto filter on query and search only: a get reads one entry by id.
+     (doseq [[event-id step] [[:memory/query track]
+                              [:memory/search track]
+                              [:memory/get track]
+                              [:memory/query carto]
+                              [:memory/search carto]]]
+       (event-step/append! event-id step)))))
 
 (defn interceptors-applied?
   "Check which memory interceptors are registered. For verification."
@@ -226,7 +230,9 @@
 (m/=> drop-snippet-rows [:=> [:cat [:maybe :string] [:maybe [:int {:min 1}]]] [:maybe :string]])
 (m/=> carto-filter-interceptor [:=> [:cat] Interceptor])
 (m/=> memory-tracking-interceptor [:=> [:cat] Interceptor])
-(m/=> register-interceptors! [:=> [:cat] :nil])
+(m/=> register-interceptors! [:function
+                              [:=> [:cat] :nil]
+                              [:=> [:cat [:map [:carto-filter? ifn?] [:tracking? ifn?]]] :nil]])
 (m/=> interceptors-applied?
       [:=> [:cat]
        [:map

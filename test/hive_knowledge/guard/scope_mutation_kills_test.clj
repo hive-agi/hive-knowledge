@@ -1,7 +1,8 @@
 ;; SPDX-License-Identifier: LicenseRef-MITNC-1.1
 (ns hive-knowledge.guard.scope-mutation-kills-test
   "Pins the shell-command readings of the scope guards that mutation testing
-   showed untested (hive-assay mutation run 2026-11-20, an earlier bug report): a git invoked by full path, the -C operand, and
+   showed untested (hive-assay mutation run 2026-11-20, card
+   20261120182441-1bbe7dc2): a git invoked by full path, the -C operand, and
    the main-checkout switch predicate itself."
   (:require [clojure.java.io :as io]
             [clojure.test :refer [deftest is testing]]

@@ -57,7 +57,7 @@
     (let [base  (resource-edn "hive_guard/model_matrix.edn")
           now   (+ (inst-ms (:matrix/updated-at base)) 86400000)
           _     ((sm 'set-ports!) {:matrix (constantly {:matrix base})
-                                   :config (constantly {:ling-default {:provider "anthropic" :model "claude-opus-5-5"}})
+                                   :config (constantly {:ling-default {:provider "anthropic" :model "claude-opus-5-6"}})
                                    :now    (constantly now)})
           _     ((sm 'install!) requiring-resolve)
           batch {:command "batch-spawn" :operations [{:model "claude-haiku-5-5"} {:model "claude-haiku-5-5"}]}]
@@ -65,7 +65,7 @@
         (let [asked (atom 0) addon (mount! (r/ok :granted) asked now)]
           (try
             (is (= 1 (ga/rule-count)))
-            (is (= :allow (:guard/verdict (call {:command "spawn" :model "claude-opus-5-5"}))))
+            (is (= :allow (:guard/verdict (call {:command "spawn" :model "claude-opus-5-6"}))))
             (is (zero? @asked) "no ask for the frontier")
             (is (= :allow (:guard/verdict (call batch))))
             (is (= 1 @asked) "two lings, one ask")
@@ -80,6 +80,6 @@
               (is (= :deny (:guard/verdict d)))
               (is (= 1 @asked))
               (doseq [s ["provider kimi" "model kimi-k2.6" "billing usage" "role work"
-                         "anthropic:claude-opus-5-5" "did not allow it: timeout"]]
+                         "anthropic:claude-opus-5-6" "did not allow it: timeout"]]
                 (is (str/includes? (:guard/reason d) s) s)))
             (finally (proto/shutdown! addon))))))))

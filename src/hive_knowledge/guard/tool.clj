@@ -35,7 +35,7 @@
 (def answer-keys
   "The hook-JSON keys a harness reads from an encoded decision. The rest is
    the guard's own bookkeeping."
-  [:hookSpecificOutput :decision :reason :systemMessage])
+  [:hookSpecificOutput :decision :reason :systemMessage :injectSteps :terminationBehavior :overwrite :permissionOverrides :overwriteResult])
 
 (def default-deadline-ms
   "How long `decide` may take before the moment is allowed unjudged. The
@@ -248,7 +248,7 @@
    `request-waiver` ((fn [params] -> Result<waiver>)), injected so this
    namespace needs no addon and a test needs no guard."
   [{:keys [decide status request-waiver request-permission permissions revoke-permission native-harness?]
-    :or   {native-harness? #{:claude-code}}}]
+    :or   {native-harness? #{:claude-code :antigravity}}}]
   {:name        "guard"
    :description (str "The hive guard seam for hook harnesses. "
                      "decide: judge one hook payload ({harness, payload, deadline_ms?}) and answer "

@@ -3,7 +3,8 @@
 
 (ns hive-knowledge.guard.pred.shell-history-test
   "`:pred/shell-git-history`, `:pred/shell-listing-grep` and
-   `:pred/carto-history-loaded`, then the two denies an earlier design decision states over them, through engine/decide.
+   `:pred/carto-history-loaded`, then the two denies axiom
+   20260529133309-1805d6d4 states over them, through engine/decide.
 
    The command that motivated them, 2026-11-26 (workspace root elided):
      cd <workspace>; ls hive-mcp-wiki | grep -i -e meas -e bench;

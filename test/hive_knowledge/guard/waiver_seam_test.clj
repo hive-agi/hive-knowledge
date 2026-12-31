@@ -2,7 +2,7 @@
 ;; Copyright (C) 2026 Pedro Gomes Branquinho (BuddhiLW)
 
 (ns hive-knowledge.guard.waiver-seam-test
-  "The waiver wired into `guard.addon/decide`.
+  "The waiver wired into `guard.addon/decide` (card 20260924165826-114cc6bd).
    The operator is a stub IConsent port injected through `:ask :consent`, so
    no test redefines a concretion. An agent can only ASK; a request that says
    who granted it is refused before the operator is even asked."

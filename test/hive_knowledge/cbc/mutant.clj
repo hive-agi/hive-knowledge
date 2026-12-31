@@ -1,6 +1,6 @@
 (ns hive-knowledge.cbc.mutant
   "Classify a surviving guard mutant as :equivalent or :unprotected (decision
-   D10, an earlier design decision), by the reachable-state form.
+   D10, memory 20261203203425-61637a9c), by the reachable-state form.
 
    `classify-survivor` is a pure function of data: the reachable states, the
    transition (guard and updates as hive-domain Expr ASTs, input domain), the

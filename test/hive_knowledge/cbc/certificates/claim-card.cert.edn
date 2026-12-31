@@ -1,5 +1,5 @@
 {:certificate/format 1
- :hive-domain/version "0.4.2"
+ :hive-domain/version "0.4.11"
  :machine :claim/card
  :machine-hash "sha256:809b8ca1a9930a112071c41eb85deff25a152c2f6555110cbf6a374071d35a83"
  :source {:spec hive-knowledge.kanban.claim-model/spec, :machine :claim/card, :out "test/hive_knowledge/cbc/certificates/claim-card.cert.edn"}

@@ -5,7 +5,7 @@
   "`:guard/question-at-stop-use-ask` through its port: the ending turn is a
    stub `ITurnSource`, the predicate is registered with the real engine, and
    the rule is judged by `engine/evaluate-all`. No with-redefs.
-   Acceptance is tagged A1..A5 below."
+   Acceptance (card 20261122162337-6fd3761d) is tagged A1..A5 below."
   (:require [cheshire.core :as json]
             [clojure.edn :as edn]
             [clojure.string :as str]

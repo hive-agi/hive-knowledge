@@ -7,7 +7,6 @@
  ;; never in a KG slot; nothing is opened at namespace load.
  :paths ["src"]
 
-
  :deps {org.clojure/clojure {:mvn/version "1.12.6"}
 
         ;; The contract: ports, entry helpers, lifecycle table, conformance

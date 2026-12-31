@@ -1,0 +1,24 @@
+;; The handwritten `hive-mcp.tools.kanban.claim/decide` of hive-mcp 1.19.1, the
+;; round-trip target. From 1.21 that function is generated from the refinement
+;; tree in hive-knowledge.cbc.pilot.claim-decide, so its live source no longer
+;; shows the extractor a handwritten form. Frozen text: never loaded, only read.
+
+(defn decide
+  "Pure: what a claim attempt by `owner` does to the card's current `claim`.
+
+     :skip    no owner known: nothing recorded, nothing checked
+     :take    no claim yet
+     :keep    the owner (or its lineage) already holds it: since unchanged
+     :steal   held by a live foreign owner, and steal? was asked
+     :reclaim held by an owner that is dead
+     {:refused true :holder :since}  held by a live foreign owner"
+  [{:keys [claim owner steal? holder-live? same-lineage?]}]
+  (let [owner (owner-key owner)
+        holder (owner-key (:owner claim))]
+    (cond
+      (nil? owner)                         :skip
+      (nil? holder)                        :take
+      (or (= owner holder) same-lineage?)  :keep
+      steal?                               :steal
+      (false? holder-live?)                :reclaim
+      :else {:refused true :holder (:owner claim) :since (:since claim)})))

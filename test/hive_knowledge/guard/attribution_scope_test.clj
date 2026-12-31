@@ -5,7 +5,7 @@
   "What the attribution guard judges: commit messages, tag messages and PR or
    issue bodies, never an arbitrary file a shell command writes.
 
-   an earlier bug report: a heredoc writing a ling brief that said
+   Friction 20261017201418-2cf74907: a heredoc writing a ling brief that said
    `the claude session that spawned you` was refused as AI attribution, and
    the refusal named neither the phrase nor the commit it thought it judged.
 
@@ -89,7 +89,7 @@
   (let [cmd (str "mkdir -p ~/.local/share/hive/briefs && "
                  "cat > ~/.local/share/hive/briefs/fx-w3.md <<'EOF'\n"
                  "# Brief fx-w3\n\n" brief-line "\n\nDo the work.\nEOF")]
-    (testing "the line is plain prose to the grammar since an earlier bug report"
+    (testing "the line is plain prose to the grammar since friction 20261214104800-1cd90866"
       (is (nil? (at/attribution brief-line))))
     (testing "and no commit or PR body carries it, so the guard does not judge it either"
       (is (not (judged? (bash cmd))))

@@ -92,8 +92,13 @@
                 (refresh! [_] {}))]
         (reset! (var-get (ns-resolve 'hive-knowledge.guard.addon 'guard*)) g)
         (let [d (ga/evaluate-event {:tool/name "Bash" :guard/phase :pre-tool})
-              record (last (:gap-records (ga/status)))]
-          (is (= :evaluation-failed (:guard/gap d)))
+              {:keys [gaps gap-records]} (ga/status)
+              record (last gap-records)]
+          (is (= :deny (:guard/verdict d)) "a guard that threw refuses the call")
+          (is (= :guard/error (:guard/rule-id d)))
+          (is (true? (:guard/fail-closed? d)))
+          (is (= {:evaluation-failed 1} gaps) "the failure is counted")
+          (is (= :evaluation-failed (:kind record)))
           (is (= :test/broken (:rule-id record)))
           (is (= "Bash" (:tool record)))
           (is (= "predicate failed" (:ex-message record)))

@@ -11,7 +11,7 @@
      - 3 sweep iterations × 5 queries = 15 samples.
      - Median + max reported per query; max < 100ms is the gate.
 
-   Run via the hot-REPL recipe:
+   Run via the hot-REPL recipe (`20260429134742-13f1247a`):
      (load-file \"/abs/path/logic_search_bench.clj\")
      (in-ns 'hive-knowledge.memory.logic-search-bench)
      (run-bench)"

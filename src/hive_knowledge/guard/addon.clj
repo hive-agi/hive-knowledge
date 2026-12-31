@@ -393,17 +393,15 @@
         decision))))
 
 (defn- grant-waiver!
-  "Install a waiver the operator granted: `req` is guard.waiver's request
-   ({:session-id :rule :ttl-ms :granted-by}). Anything not granted by :human
-   is refused (:guard/waiver-self-grant). Result<waiver>. PRIVATE: the only
-   caller is `request-waiver!`, after the operator's yes."
+  "Install the waiver only after request-waiver! validated consent Evidence.
+   Return the same canonical session key that waiver/grant stores under."
   [req]
   (let [now (now-ms)
         res (waiver/grant (:store @waivers*) req now)]
     (if (r/ok? res)
       (let [store (waiver/prune (:ok res) now)]
         (swap! waivers* assoc :store store)
-        (r/ok (get store [(:session-id req) (:rule req)])))
+        (r/ok (get store [(waiver/session-key (:session-id req)) (:rule req)])))
       res)))
 
 (defn revoke-waiver!
@@ -919,8 +917,10 @@
   "Judge an already-decoded GuardEvent against the live guard.
 
    Returns a GuardDecision, ALWAYS. An event no rule matches folds to a bare
-   `:allow` stamped `:guard/enforcing? true`; an absent or throwing guard folds
-   to an allow stamped `:guard/enforcing? false` and is counted in `status`."
+   `:allow` stamped `:guard/enforcing? true`; an absent guard folds to an allow
+   stamped `:guard/enforcing? false`. A guard that throws answers the
+   fail-closed `:deny` stamped `:guard/fail-closed? true`. Both are counted in
+   `status`."
   [event]
   (let [g (live-guard!)]
     (if (and g (disarmed-enforcing?))

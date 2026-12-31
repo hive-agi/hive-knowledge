@@ -8,7 +8,7 @@
 
    The table is the design's (20261127183850-50fc5bca, section 6): 7 `:fires`
    and 7 `:passes`. The two acceptance cases from the card
- are tagged A1 / A2."
+   (20261127182538-66ca2ea2) are tagged A1 / A2."
   (:require [clojure.edn :as edn]
             [clojure.string :as str]
             [clojure.test :refer [deftest is testing use-fixtures]]
@@ -71,7 +71,7 @@
 
 (def a1-turn-end
   "The real 2026-11-27 turn end of %3 (coordinator:0f380d2a), pasted into the
-   convention and into the design."
+   convention (20261127182530-7a9a9276) and into the design."
   (str "Landed #57, #58 and #59 on staging; each is one commit and CI is green "
        "on all four lanes.\n\n"
        "needs input: Alice, autonomous #57, #58, #59 and #60 are all green and "

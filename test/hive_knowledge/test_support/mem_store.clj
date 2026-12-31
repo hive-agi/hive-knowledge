@@ -1,7 +1,7 @@
 (ns hive-knowledge.test-support.mem-store
   "In-memory store stub for the done-archive and metadata-store tests.
 
-   NO-VENDOR-IN-TESTS: this is the ONE test
+   NO-VENDOR-IN-TESTS (kanban 20260728115103-222a54fc): this is the ONE test
    ns that names the storage engine. done-archive and metadata-store are
    themselves the engine's adapters, so their tests still need a real
    in-memory store, but they reach it only through this surface and treat

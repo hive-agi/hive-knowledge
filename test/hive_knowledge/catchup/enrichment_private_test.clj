@@ -1,7 +1,7 @@
 (ns hive-knowledge.catchup.enrichment-private-test
   "A PRIVATE catchup enrichment memoizes nothing and enqueues with :private?
    true, so no later shared caller is served a private caller's blocks and no
-   buffer is adoptable. an earlier bug report item 3.
+   buffer is adoptable. Card 20261125140846-11b9a3f1 item 3.
 
    No with-redefs: the collaborators are injected through catchup-enrich*'s
    `deps` (:fast-blocks-fn, :synthesize-fn, :enqueue-fn, :gate) — the seams the

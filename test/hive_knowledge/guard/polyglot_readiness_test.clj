@@ -5,7 +5,7 @@
   "The first shipped rules that declare `:rule/requires`: the carto-first read
    denies for Rust, Go and Zig sources, whose prescribed alternative (carto
    over that language's tier) needs the tier and its toolchain. The block is
-   the copy proposed for an earlier design decision, read through the
+   the copy proposed for memory 20260529133309-1805d6d4, read through the
    same parser the memory source uses. Readiness is driven through the
    shipped checkers with their ports stubbed (tier port, PATH), registered
    through the addon's open registry."

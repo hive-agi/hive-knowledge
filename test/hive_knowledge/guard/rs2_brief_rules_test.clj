@@ -166,7 +166,7 @@
           "(content/text-result data)" "(content/error-result msg detail)" "{:is-error? true}")
     (says :guard/cq8-nih-private-expand-tilde
           "hive-system.path/expand-tilde" "(:require [hive-system.path :as path])"
-          "20261206185436-671f4b26" "an earlier bug report" "hive-knowledge/src/hive_knowledge/guard")
+          "20261206185436-671f4b26" "card 20261206175447-3ea1f221" "hive-knowledge/src/hive_knowledge/guard")
     (says :guard/cq8-nih-private-read-edn
           "hive-di.file/read-edn (hive-di 0.5.3)" "(:require [hive-di.file :as di-file])" "(err :io/edn-read")
     (says :guard/cq8-nih-private-backoff

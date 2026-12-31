@@ -9,22 +9,23 @@
    1. Concept/tag extraction from query text
    2. Tag-based Datahike queries (AND-intersection, zero embedding cost)
    3. KG neighbor traversal from top hits (structural edges only)
-   4. Merge, deduplicate, re-rank
+   4. Merge: the store's rows keep their order (memory.search-ranking)
 
    Follows the Super-Powering Basic Tools axiom:
    'Agents don't need new tools — they need existing tools enriched
     with structural context.'
 
-   Hook: append-interceptor! on :memory/search event.
+   Hook: a step on the :memory/search event, off unless the operator sets
+   services.smart-search.enabled? (memory.config). The answer says under
+   :enrichment whether the step ran, was late or failed (memory.search-answer).
    OCP: hive-mcp unchanged — enrichment injected from hive-knowledge addon.
 
    SOLID-S: Single Responsibility — search enrichment only.
    SOLID-O: Open for extension via additional enrichment strategies."
-  (:require [clojure.string :as str]
-            [clojure.set :as cset]
+  (:require [clojure.set :as cset]
             [hive-weave.parallel :as wp]
             [taoensso.timbre :as log]
-            [hive-dsl.result :as r :refer [rescue]]
+            [hive-dsl.result :as r]
             [hive-help.core :as help]
             [hive-knowledge.memory.kgmem :as kgmem]
             [hive-knowledge.memory.logic-search :as ls]
@@ -33,8 +34,12 @@
             [hive-knowledge.memory.suppression :as sup]
             [hive-knowledge.memory.search-tags :as search-tags]
             [hive-knowledge.memory.usage-rerank :as usage-rerank]
-            [hive.events :as ev]
-            [hive-dsl.resolve :refer [try-resolve]]))
+            [hive-dsl.resolve :refer [try-resolve]]
+            [clojure.data.json :as json]
+            [hive-weave.safe :as safe]
+            [hive-knowledge.memory.event-step :as event-step]
+            [hive-knowledge.memory.search-answer :as search-answer]
+            [hive-knowledge.memory.search-ranking :as ranking]))
 
 ;; =============================================================================
 ;; Lazy Resolution (avoid circular deps)
@@ -60,44 +65,31 @@
 ;; =============================================================================
 
 (defn- query-by-single-tag
-  "Query Datahike metadata store for entries matching a single tag.
-   Returns seq of entry ID strings."
-  ([tag]
-   (query-by-single-tag tag nil))
-  ([tag project-ids]
-   (cond
-     (nil? project-ids)
-     (try-invoke 'hive-knowledge.vector.metadata-store/find-by-tags
-                 [] [tag])
-
-     (empty? project-ids)
-     []
-
-     :else
-     (->> project-ids
-          (mapcat #(try-invoke 'hive-knowledge.vector.metadata-store/find-by-tags
-                               [] [tag] {:project-id %}))
-          distinct
-          vec))))
+  "Entry ids the Datahike metadata store has for TAG, in PROJECT-IDS (nil = all
+   projects). Empty when that store is not on the classpath; throws when it
+   fails."
+  [tag project-ids]
+  (if-let [find-by-tags (try-resolve 'hive-knowledge.vector.metadata-store/find-by-tags)]
+    (if (nil? project-ids)
+      (find-by-tags [tag])
+      (into [] (comp (mapcat #(find-by-tags [tag] {:project-id %})) (distinct)) project-ids))
+    []))
 
 (defn- query-entries-by-tags
-  "Query for entries matching ANY of the candidate tags (OR-union).
-   Parallel: each tag query runs bounded via wp/bounded-pmap.
-   Returns map of {entry-id #{matched-tags}} for scoring."
+  "Entries matching ANY of TAGS, as {entry-id #{matched-tag}}. FIND-IDS answers
+   the ids of one tag in the visible projects. Throws when a tag could not be
+   looked up, so that a failed search does not read as one without hits."
   ([tags]
    (query-entries-by-tags tags nil))
   ([tags project-ids]
-   (when (seq tags)
-     (let [;; Parallel tag queries — each returns [tag [ids...]]
-           tag-results (wp/bounded-pmap {:concurrency 4 :timeout-ms 5000}
-                                        (fn [tag]
-                                          [tag (query-by-single-tag tag project-ids)])
-                                        tags)]
-       (reduce
-        (fn [acc [tag ids]]
-          (reduce (fn [a id] (update a id (fnil conj #{}) tag))
-                  acc ids))
-        {} tag-results)))))
+   (query-entries-by-tags tags project-ids query-by-single-tag))
+  ([tags project-ids find-ids]
+   (reduce (fn [acc [tag ids]]
+             (reduce #(update %1 %2 (fnil conj #{}) tag) acc ids))
+           {}
+           (wp/bounded-pmap-strict {:concurrency 4 :timeout-ms 5000}
+                                   (fn [tag] [tag (find-ids tag project-ids)])
+                                   tags))))
 
 ;; =============================================================================
 ;; KG Neighbor Expansion
@@ -109,41 +101,29 @@
     :contradicts :derived-from :applies-to})
 
 (defn- kg-neighbors
-  "Get structurally-connected neighbor IDs for a node.
-   Filters to meaningful relations only."
+  "Ids linked to NODE-ID by a meaningful relation, either way. Empty without a
+   graph on the classpath; throws when the graph fails."
   [node-id]
   (let [get-from (try-resolve 'hive-mcp.knowledge-graph.edges/get-edges-from)
-        get-to   (try-resolve 'hive-mcp.knowledge-graph.edges/get-edges-to)]
-    (when (and get-from get-to)
-      (try
-        (let [outgoing (->> (get-from node-id)
-                            (filter #(structural-relations (:kg-edge/relation %)))
-                            (map :kg-edge/to))
-              incoming (->> (get-to node-id)
-                            (filter #(structural-relations (:kg-edge/relation %)))
-                            (map :kg-edge/from))]
-          (vec (distinct (concat outgoing incoming))))
-        (catch Exception e
-          (log/debug "kg-neighbors failed for" node-id (ex-message e))
-          [])))))
+        get-to   (try-resolve 'hive-mcp.knowledge-graph.edges/get-edges-to)
+        linked   (fn [edges end]
+                   (keep #(when (structural-relations (:kg-edge/relation %)) (end %)) edges))]
+    (if (and get-from get-to)
+      (vec (distinct (concat (linked (get-from node-id) :kg-edge/to)
+                             (linked (get-to node-id) :kg-edge/from))))
+      [])))
 
 (defn- expand-via-kg
-  "Expand a set of entry IDs via KG structural edges.
-   Parallel: each seed node's neighbor lookup runs bounded via wp/bounded-pmap.
-   Returns set of neighbor IDs not already in the input set."
-  [entry-ids]
-  (when (seq entry-ids)
-    (let [seed-set (set entry-ids)
-          seeds (vec (take 5 entry-ids))
-          ;; Parallel neighbor lookups — independent I/O per node
-          neighbor-batches (wp/bounded-pmap {:concurrency 4 :timeout-ms 5000}
-                                            kg-neighbors seeds)
-          neighbors (->> (mapcat identity neighbor-batches)
-                         (remove seed-set)
-                         (distinct)
-                         (take 10)
-                         set)]
-      neighbors)))
+  "At most ten ids the graph links to the first five of ENTRY-IDS and that are
+   not among them. NEIGHBORS answers the links of one id. Throws when one could
+   not be read."
+  ([entry-ids] (expand-via-kg entry-ids kg-neighbors))
+  ([entry-ids neighbors]
+   (into #{}
+         (comp cat (remove (set entry-ids)) (distinct) (take 10))
+         (wp/bounded-pmap-strict {:concurrency 4 :timeout-ms 5000}
+                                 neighbors
+                                 (vec (take 5 entry-ids))))))
 
 ;; =============================================================================
 ;; Result Fetching & Formatting
@@ -176,104 +156,6 @@
 ;; Search Result Deduplication
 ;; =============================================================================
 
-(defn- content-hash-prefix
-  "First 16 chars of content as a cheap identity hash."
-  [content]
-  (when (and (string? content) (pos? (count content)))
-    (subs content 0 (min 16 (count content)))))
-
-(defn- title-words
-  "Extract lowercase word set from first line of content."
-  [text]
-  (when (and (string? text) (seq text))
-    (let [first-line (first (str/split-lines text))]
-      (when first-line
-        (set (str/split (str/lower-case first-line) #"\s+"))))))
-
-(defn- title-jaccard
-  "Jaccard similarity between word sets of two texts' first lines."
-  [a b]
-  (let [wa (title-words a)
-        wb (title-words b)]
-    (if (or (nil? wa) (nil? wb) (and (empty? wa) (empty? wb)))
-      0.0
-      (let [intersection (count (cset/intersection wa wb))
-            union        (count (cset/union wa wb))]
-        (if (zero? union) 0.0 (double (/ intersection union)))))))
-
-(defn- edge-count-for
-  "Get edge count for a result entry. Uses KG edges if available.
-   Falls back to 0 instead of querying KG (avoids hang during dedup)."
-  [result]
-  (or (:edge-count result) 0))
-
-(defn- result-text
-  "Extract the best available text content from a search result.
-
-   Order of preference:
-   1. :preview      — explicit short preview (set by enrichment fetchers)
-   2. :document     — full document text
-   3. :content      — alternative document key
-   4. :title        — one-line title (THIS IS THE PRODUCTION FALLBACK —
-                      vanilla MCP results carry only :title; without it
-                      every result hashed to nil and exact-dedup collapsed
-                      everything into a single cluster)
-   5. \"\"             — last-resort empty string (caller must guard)"
-  [result]
-  (or (:preview result)
-      (:document result)
-      (:content result)
-      (:title result)
-      ""))
-
-(defn- pick-richest
-  "From a group of duplicate results, keep the one with most KG edges."
-  [group]
-  (if (= 1 (count group))
-    (first group)
-    (->> group (sort-by edge-count-for >) first)))
-
-(defn- exact-dedup
-  "Phase 1 dedup: group by content-hash prefix, keep richest per group.
-
-   Group key falls back to (:id result) when content-hash-prefix is nil
-   (e.g. when result-text returns \"\" for a result missing all text fields).
-   Without the :id fallback every text-less result hashed to a single nil
-   key and the whole vanilla list collapsed into one cluster."
-  [results]
-  (->> results
-       (group-by (fn [r]
-                   (or (content-hash-prefix (result-text r))
-                       (:id r)
-                       (gensym "no-id-"))))
-       vals
-       (mapv pick-richest)))
-
-(defn- near-duplicate-of-any?
-  "True when result's title is > 0.85 Jaccard similar to any kept result."
-  [kept result]
-  (let [text (result-text result)]
-    (some #(> (title-jaccard text (result-text %)) 0.85) kept)))
-
-(defn- near-dedup
-  "Phase 2: Collapse results with title Jaccard > 0.85."
-  [results]
-  (reduce (fn [acc result]
-            (if (near-duplicate-of-any? acc result)
-              acc
-              (conj acc result)))
-          []
-          results))
-
-(defn deduplicate-by-concept
-  "Cluster search results by content similarity. Return one per cluster.
-   Phase 1: exact dedup via content-hash prefix (first 16 chars).
-   Phase 2: near-dedup via title Jaccard > 0.85."
-  [results]
-  (if (<= (count results) 1)
-    (vec results)
-    (vec (near-dedup (exact-dedup results)))))
-
 ;; =============================================================================
 ;; Merge & Re-rank
 ;; =============================================================================
@@ -286,12 +168,6 @@
            (= (name type) (some-> (:type entry) name)))
        (or (nil? project-ids)
            (contains? project-ids (:project-id entry)))))
-
-(defn- compound-tag-hit?
-  "Hyphenated matched tags encode a multi-token concept and outrank a weak
-   vector-only hit. Single generic words remain lower-priority enrichment."
-  [entry]
-  (boolean (some #(str/includes? % "-") (:matched-tags entry))))
 
 (defn- usage-attrs-for
   "Fetch the usage attributes (:helpful-count :unhelpful-count :access-count
@@ -334,8 +210,7 @@
     (if-not (:enabled? opts)
       merged
       ;; Total: any failure here answers the merged input unchanged. A throw
-      ;; would reach enrich-search's outer catch and discard the WHOLE
-      ;; enrichment (tag hits, KG expansion, suppression), not just the factor.
+      ;; would fail the WHOLE enrichment, not just the factor.
       (try
         (let [attrs (or (:attrs-by-id opts)
                         (usage-attrs-for (map :id merged) (:fetch-fn opts)))]
@@ -348,64 +223,40 @@
                     (ex-message e))
           merged)))))
 
+(defn- previews
+  "The rows of IDS the caller may see, in the order of IDS."
+  [constraints ids]
+  (->> (wp/bounded-pmap {:concurrency 4 :timeout-ms 10000} fetch-entry-preview ids)
+       (remove nil?)
+       (filterv #(candidate-allowed? constraints %))))
+
 (defn- merge-results
-  "Merge vanilla vector results with tag-based and KG-expansion results.
-   Deduplicates by ID. Enrichment hits that overlap with vanilla get a boost.
+  "The answer: the store's rows, then the rows the enrichment adds, in the
+   order of `search-ranking/arrange`, at most MAX-RESULTS.
 
-   Scoring:
-   - Vanilla results keep their vector distance ranking
-   - Tag hits: boosted proportional to number of matching tags
-   - KG hits: included at end (structural relevance)
-   - Entries appearing in multiple sources get priority
-
-   `rerank-opts` is the opt-in usage/recency/usefulness policy
-   (hive-knowledge.memory.usage-rerank). Absent or :enabled? false leaves the
-   merged order untouched; enabled multiplies each candidate's rank-relevance
-   by its usage factor before dedup, so the factor can reorder but never add
-   or drop a candidate."
+   TAG-HITS-MAP is {id #{matched-tag}}, KG-IDS the ids the graph added. A store
+   row that also matched tags names them in :matched-tags and keeps its place.
+   RERANK-OPTS is the opt-in usage policy (`usage-rerank`); absent or switched
+   off it changes nothing."
   ([vanilla-results tag-hits-map kg-ids max-results]
    (merge-results vanilla-results tag-hits-map kg-ids max-results nil nil))
   ([vanilla-results tag-hits-map kg-ids max-results constraints]
    (merge-results vanilla-results tag-hits-map kg-ids max-results constraints nil))
   ([vanilla-results tag-hits-map kg-ids max-results constraints rerank-opts]
-   (let [vanilla-ids (set (map :id vanilla-results))
-        ;; Tag results not already in vanilla
-        tag-only-ids (remove vanilla-ids (keys tag-hits-map))
-        tag-results (->> (wp/bounded-pmap {:concurrency 4 :timeout-ms 10000}
-                                          fetch-entry-preview tag-only-ids)
-                         (remove nil?)
-                         (filter #(candidate-allowed? constraints %))
-                         (mapv #(assoc % :matched-tags
-                                       (vec (get tag-hits-map (:id %) #{})))))
-        ;; KG results not in vanilla or tag sets
-        all-seen (cset/union vanilla-ids (set tag-only-ids))
-        kg-only-ids (remove all-seen kg-ids)
-        kg-results (->> (wp/bounded-pmap {:concurrency 4 :timeout-ms 10000}
-                                         fetch-entry-preview kg-only-ids)
-                        (remove nil?)
-                        (filter #(candidate-allowed? constraints %))
-                        vec)
-        ;; Boost vanilla results that also have tag matches
-        boosted-vanilla (mapv (fn [r]
-                                (if-let [matched-tags (get tag-hits-map (:id r))]
-                                  (assoc r :tag-boost (count matched-tags)
-                                         :matched-tags (vec matched-tags))
-                                  r))
-                              vanilla-results)
-        ;; Compound tag-only hits are exact multi-token concept matches. Let
-        ;; them displace weak vector-only tail rows while keeping generic
-        ;; single-word tags and KG expansion below vanilla results.
-        sorted-vanilla (sort-by #(- (or (:tag-boost %) 0)) boosted-vanilla)
-        sorted-tags (sort-by #(- (count (:matched-tags %))) tag-results)
-        compound-tags (filter compound-tag-hit? sorted-tags)
-        generic-tags (remove compound-tag-hit? sorted-tags)
-        ;; The relevance-only ordering every candidate is ranked within. The
-        ;; opt-in usage factor reads positions in THIS list, so with the flag
-        ;; off (the default) `apply-usage-rerank` hands it straight back.
-        merged (vec (concat compound-tags sorted-vanilla generic-tags kg-results))]
-     (vec (take max-results
-                (deduplicate-by-concept
-                 (apply-usage-rerank merged rerank-opts)))))))
+   (let [with-tags  (fn [row]
+                      (if-let [tags (get tag-hits-map (:id row))]
+                        (assoc row :matched-tags (vec (sort tags)))
+                        row))
+         store-ids  (set (map :id vanilla-results))
+         tag-ids    (into [] (comp (map first) (remove store-ids))
+                          (ranking/rank-tag-hits tag-hits-map))
+         linked-ids (into [] (remove (into store-ids tag-ids))
+                          (ranking/newest-first kg-ids))]
+     (ranking/arrange {:store  (mapv with-tags vanilla-results)
+                       :tagged (mapv with-tags (previews constraints tag-ids))
+                       :linked (previews constraints linked-ids)
+                       :limit  max-results}
+                      #(apply-usage-rerank % rerank-opts)))))
 
 ;; =============================================================================
 ;; Core Enrichment Logic
@@ -416,41 +267,58 @@
   [{:keys [query] :as state}]
   (r/ok (assoc state :candidate-tags (search-tags/extract-search-tags query))))
 
+(def ^:private live-lookups
+  "Where the added rows come from.
+     :tag-hits  fn of tags and the visible project ids -> {id #{matched-tag}}
+     :linked    fn of ids -> set of the ids the graph links to them"
+  {:tag-hits query-entries-by-tags
+   :linked   expand-via-kg})
+
 (defn- stage-fan-out
-  "Stage 2: launch tag query + KG-from-vanilla concurrently. Returns ok
-   with futures attached. Failures inside futures get clamped to {}/#{}
-   when deref'd in stage-collect, so this stage cannot return err."
-  [{:keys [vanilla-results candidate-tags constraints] :as state}]
-  (let [vanilla-ids (mapv :id vanilla-results)
-        tag-future       (future (if (seq candidate-tags)
-                                   (query-entries-by-tags candidate-tags
-                                                          (:project-ids constraints))
-                                   {}))
-        kg-vanilla-future (future (if (seq vanilla-ids)
-                                    (expand-via-kg (take 5 vanilla-ids))
-                                    #{}))]
+  "Stage 2: start the tag lookup and the graph lookup of the best rows. Returns
+   ok with the futures attached and the one deadline all lookups share;
+   stage-collect reads them."
+  [{:keys [vanilla-results candidate-tags constraints lookups lookup-ms] :as state}]
+  (let [{:keys [tag-hits linked]} lookups
+        best (into [] (comp (map :id) (take 5)) vanilla-results)]
     (r/ok (assoc state
-                 :tag-future tag-future
-                 :kg-vanilla-future kg-vanilla-future))))
+                 :deadline          (+ (System/nanoTime) (* 1000000 lookup-ms))
+                 :tag-future        (future (if (seq candidate-tags)
+                                              (tag-hits candidate-tags (:project-ids constraints))
+                                              {}))
+                 :kg-vanilla-future (future (if (seq best) (linked best) #{}))))))
+
+(defn- in-time
+  "[value late] of the future REF: its value and nil, or FALLBACK and [SOURCE]
+   when it failed or did not answer by DEADLINE (System/nanoTime). A late one
+   is cancelled."
+  [deadline ref fallback source]
+  (let [left-ms (max 0 (quot (- deadline (System/nanoTime)) 1000000))
+        v (try (deref ref left-ms ::late)
+               (catch java.util.concurrent.ExecutionException e
+                 (log/warn "smart-search:" source "failed:" (ex-message (ex-cause e)))
+                 ::late))]
+    (if (= ::late v)
+      (do (future-cancel ref)
+          [fallback [source]])
+      [(or v fallback) nil])))
 
 (defn- stage-collect
-  "Stage 3: deref tag + KG futures with timeouts and run the second KG
-   pass seeded from top tag hits. Pure clamping — no err path."
-  [{:keys [tag-future kg-vanilla-future] :as state}]
-  (let [tag-hits-map    (deref tag-future       10000 {})
-        kg-from-vanilla (deref kg-vanilla-future 10000 #{})
-        top-tag-ids     (take 3 (sort-by #(- (count (val %))) tag-hits-map))
-        kg-from-tags    (deref (future (if (seq top-tag-ids)
-                                         (expand-via-kg (map key top-tag-ids))
-                                         #{}))
-                               10000 #{})
-        kg-ids          (cset/union (or kg-from-vanilla #{})
-                                    (or kg-from-tags    #{}))]
-    (log/debug "smart-search collect:"
-               {:tag-hits (count tag-hits-map) :kg-ids (count kg-ids)})
+  "Stage 3: collect the tag and graph lookups and run the second graph pass
+   from the best tag hits, all by the deadline of stage-fan-out. A lookup that
+   is late counts as empty and is named under :late."
+  [{:keys [tag-future kg-vanilla-future lookups deadline] :as state}]
+  (let [[tag-hits-map tags-late] (in-time deadline tag-future {} "tag search")
+        [from-rows rows-late]    (in-time deadline kg-vanilla-future #{} "graph links of the results")
+        seeds                    (mapv first (take 3 (ranking/rank-tag-hits tag-hits-map)))
+        [from-tags seeds-late]   (if (seq seeds)
+                                   (in-time deadline (future ((:linked lookups) seeds)) #{}
+                                            "graph links of the tag hits")
+                                   [#{} nil])]
     (r/ok (assoc state
                  :tag-hits-map tag-hits-map
-                 :kg-ids kg-ids))))
+                 :kg-ids (cset/union from-rows from-tags)
+                 :late (into [] cat [tags-late rows-late seeds-late])))))
 
 (defn- logic-search-enabled?
   "Resolve the logic-search feature flag.
@@ -468,21 +336,6 @@
    `override?` is a boolean (when present) or nil (defer to config)."
   ([]          (logic-search-enabled? nil))
   ([override?] (memcfg/logic-search-enabled? override?)))
-
-(def ^:dynamic *enrichment-warnings*
-  "Atom (vector of message-strings) bound by the smart-search interceptor
-   for the duration of one enrichment pass. Stages append diagnostics
-   here when they degrade gracefully — interceptor reads after and
-   splices into the MCP response under :warnings so the user sees a
-   recovery hint without losing vanilla results."
-  nil)
-
-(defn- record-warning!
-  "Append `msg` to `*enrichment-warnings*` when bound. No-op outside
-   the interceptor (e.g. direct enrich-search calls in tests)."
-  [msg]
-  (when-let [a *enrichment-warnings*]
-    (swap! a conj msg)))
 
 (defn- logic-failure-message
   "Build a hive-help-shaped warning explaining the logic-stage degradation
@@ -512,17 +365,13 @@
      - No IKGMem default registered (kgmem/get-default returns nil)
      - Vanilla seed list is empty
 
-   On failure (logic search throws or returns err) the stage passes
-   `state` through unchanged AND records a hive-help-shaped warning
-   into `*enrichment-warnings*` (when bound) so the interceptor can
-   surface it to the user under :warnings. Graceful degradation —
-   failures must NEVER demote the result set the user already has
-   from the vanilla path.
+   On failure (logic search throws or returns err) the stage passes the
+   results through and adds a hive-help-shaped message to :warnings, which the
+   answer shows. A failure never demotes the rows the store answered.
 
    Successful runs splice logic-discovered ids into `:tag-hits-map`
-   (each id mapped to a sentinel #{\"logic\"} tag) so the existing
-   `merge-results` promotes them alongside tag/KG hits — no rewrite
-   of merge required."
+   (each id mapped to a sentinel #{\"logic\"} tag) so `merge-results` adds
+   them beside the tag hits."
   [{:keys [vanilla-results tag-hits-map query logic-search-override
            include-superseded?]
     :as state}]
@@ -535,68 +384,44 @@
                      include-superseded? (assoc :include-superseded? true))
           outcome  (try (ls/search spec {:seed-ids seed-ids :depth 1 :limit 50})
                         (catch Throwable t t))]
-      (cond
-        (instance? Throwable outcome)
-        (do (log/debug "smart-search logic-stage threw, pass-through:"
-                       (.getMessage ^Throwable outcome))
-            (record-warning! (logic-failure-message outcome))
-            (r/ok state))
-
-        (r/ok? outcome)
-        (let [logic-ids (set (:ok outcome))
-              new-ids   (clojure.set/difference logic-ids (set seed-ids))
-              spliced   (reduce (fn [m id]
-                                  (update m id (fnil into #{}) #{"logic"}))
-                                tag-hits-map
-                                new-ids)]
-          (log/debug "smart-search logic-stage:"
-                     {:seeds (count seed-ids)
-                      :logic-hits (count logic-ids)
-                      :new (count new-ids)})
-          (r/ok (assoc state :tag-hits-map spliced)))
-
-        :else
-        (do (log/debug "smart-search logic-stage err, pass-through:"
-                       (:error outcome))
-            (record-warning! (logic-failure-message outcome))
-            (r/ok state))))))
+      (if (and (not (instance? Throwable outcome)) (r/ok? outcome))
+        (r/ok (assoc state :tag-hits-map
+                     (reduce (fn [m id] (update m id (fnil into #{}) #{"logic"}))
+                             tag-hits-map
+                             (remove (set seed-ids) (:ok outcome)))))
+        (r/ok (update state :warnings (fnil conj []) (logic-failure-message outcome)))))))
 
 (defn- stage-suppress
   "Stage 3.9 — the CORRECTNESS boundary. Drops every id a newer entry
-   `:supersedes` from ALL THREE inflows to the merge:
+   `:supersedes` from all three inflows to the merge: the store's rows, the tag
+   hits and the graph neighbours. `expand-via-kg` walks :supersedes by design,
+   because that is how a correction is found from the entry it corrects; the
+   edge stays and the loser goes.
 
-     :vanilla-results  — the direct vector hits. THIS is the one that leaked:
-                         a superseded entry is semantically adjacent to its own
-                         correction, so it lands as a vanilla hit, becomes a
-                         logic-search SEED, and `stage-logic-rerank` is
-                         additive-only (it splices NEW ids in and never
-                         subtracts) — so `not-suppressed*` inside the logic
-                         goal could never delete it.
-     :tag-hits-map     — tag OR-union hits, never suppression-aware.
-     :kg-ids           — `expand-via-kg` walks :supersedes/:contradicts by
-                         design (that is how a correction is FOUND from the
-                         entry it corrects); we keep the edge and drop the loser.
+   With :superseded-checked? the search handler has already left superseded
+   entries out of the store's rows, by a rule that also knows whether the newer
+   entry is still live and visible. Those rows are not checked a second time;
+   the added ones are.
 
    MUST NOT consult `logic-search-enabled?`. Correctness is not a rerank
-   preference, and a search that returns a retracted memory is wrong whatever
-   the toggle says. Guarded only on the audit opt-in.
+   preference. Guarded only on the audit opt-in.
 
    With no IKGMem registered, `suppression/suppressed-ids` falls back to the
    hive-mcp KG edge reader directly; with neither available there is no KG, so
    there are no edges and nothing to suppress — vacuously safe."
-  [{:keys [vanilla-results tag-hits-map kg-ids include-superseded?] :as state}]
+  [{:keys [vanilla-results tag-hits-map kg-ids include-superseded? superseded-checked?]
+    :as state}]
   (if include-superseded?
     (r/ok state)
-    (let [ids (concat (map :id vanilla-results) (keys tag-hits-map) kg-ids)
-          bad (sup/suppressed-ids (kgmem/get-default) ids nil)]
-      (if (empty? bad)
-        (r/ok state)
-        (do
-          (log/debug "smart-search suppress:" {:suppressed (count bad)})
-          (r/ok (assoc state
-                       :vanilla-results (into [] (remove #(bad (:id %))) vanilla-results)
-                       :tag-hits-map    (apply dissoc tag-hits-map bad)
-                       :kg-ids          (into #{} (remove bad) kg-ids))))))))
+    (let [store-ids (map :id vanilla-results)
+          added     (remove (set store-ids) (concat (keys tag-hits-map) kg-ids))
+          bad       (sup/suppressed-ids (kgmem/get-default)
+                                        (if superseded-checked? added (concat store-ids added))
+                                        nil)]
+      (r/ok (cond-> state
+              (seq bad) (assoc :vanilla-results (into [] (remove #(bad (:id %))) vanilla-results)
+                               :tag-hits-map    (reduce dissoc tag-hits-map bad)
+                               :kg-ids          (into #{} (remove bad) kg-ids)))))))
 
 (defn- stage-merge-rerank
   "Stage 4: merge vanilla + tag-only + kg-only into a single ranked vec,
@@ -611,95 +436,45 @@
                (merge-results vanilla-results tag-hits-map kg-ids max-results
                               constraints rerank-opts))))
 
-(defn- enrich-pipeline
-  "Railway pipeline for smart-search enrichment. Each stage returns a
-   Result; first err short-circuits the chain. Falls back to the input
-   vanilla list if the chain ever errs (graceful degradation).
+(defn enrich
+  "The Result of enriching the rows of one search: {:rows [row ..] :late
+   [source ..] :warnings [message ..]}, or the first error of a stage.
 
-   Stages (in order):
-     stage-extract-tags  — pure tag extraction from query
-     stage-fan-out       — launch tag + KG futures in parallel
-     stage-collect       — deref futures, run second-pass KG expansion
-     stage-logic-rerank  — IKGMem-backed core.logic enrichment
-                           (default ON post-W3; per-call override
-                            wins, then config.edn, then HIVE_LOGIC_SEARCH)
-     stage-suppress      — negative-edge suppression. NOT toggleable.
-                           Runs after logic-rerank (which only ADDS) and
-                           before the merge, so every inflow is scrubbed
-                           exactly once.
-     stage-merge-rerank  — final merge + dedup + truncate to max-results
+     :query                what was searched for
+     :rows                 the store's rows, best first
+     :limit                most rows to answer
+     :constraints          `candidate-allowed?` for rows the enrichment adds
+     :logic-search         per-call switch of the logic stage, nil = config
+     :include-superseded?  the audit opt-in: keep entries a newer one supersedes
+     :superseded-checked?  the store's rows were already checked for that
+     :lookup-ms            how long all tag and graph lookups together may take
 
-   `logic-search-override` is the optional per-call boolean (e.g. from
-   the MCP tool args). Pass nil to defer to config.
-   `include-superseded?` is the per-call audit opt-in that disables
-   stage-suppress (and the logic goal's own supersession filter)."
-  [query vanilla-results max-results logic-search-override include-superseded? constraints]
-  (r/let-ok [s0 (r/ok {:query query
-                       :vanilla-results vanilla-results
-                       :max-results max-results
-                       :constraints constraints
-                       :logic-search-override logic-search-override
-                       :include-superseded? include-superseded?
-                       ;; Opt-in usage/recency/usefulness factor. OFF unless
-                       ;; the host config (or HIVE_RERANK_USAGE) enables it;
-                       ;; false is the default and changes nothing.
-                       :rerank-opts (usage-rerank/rerank-opts)})
-             s1 (stage-extract-tags s0)
-             s2 (stage-fan-out s1)
-             s3 (stage-collect s2)
-             s4 (stage-logic-rerank s3)
-             s5 (stage-suppress s4)
-             s6 (stage-merge-rerank s5)]
-    (r/ok (:enriched s6))))
+   LOOKUPS are the ports of `live-lookups`.
 
-(defn enrich-search
-  "Enrich vanilla memory search results with tag + KG awareness.
-
-   Pipeline (railway):
-     extract-tags → fan-out → collect → merge-rerank
-   Each stage returns hive-dsl.result; the chain short-circuits on err
-   and the outer rescue lowers err → vanilla (graceful degradation).
-
-   Arguments:
-     query           - Original search query string
-     vanilla-results - Vector of vanilla search result maps
-     max-results     - Maximum total results to return
-     logic-search-override - Optional boolean: per-call flag override.
-                             nil → defer to config (env + config.edn).
-     include-superseded?   - Optional boolean: audit opt-in. true → keep
-                             entries a newer entry supersedes. Default
-                             (nil/false) → they are suppressed, always.
-
-   Returns:
-     Enriched results vector. Never throws — on any internal failure
-     returns vanilla-results unchanged."
-  ([query vanilla-results max-results]
-   (enrich-search query vanilla-results max-results nil nil nil))
-  ([query vanilla-results max-results logic-search-override]
-   (enrich-search query vanilla-results max-results logic-search-override nil nil))
-  ([query vanilla-results max-results logic-search-override include-superseded?]
-   (enrich-search query vanilla-results max-results logic-search-override
-                  include-superseded? nil))
-  ([query vanilla-results max-results logic-search-override include-superseded?
-    constraints]
-   (try
-    (let [outcome (enrich-pipeline query vanilla-results max-results
-                                   logic-search-override include-superseded?
-                                   constraints)]
-      (if (r/ok? outcome)
-        (let [enriched (:ok outcome)]
-          (log/info "smart-search enrichment:"
-                    {:query query
-                     :vanilla (count vanilla-results)
-                     :final (count enriched)})
-          enriched)
-        (do (log/warn "smart-search pipeline err, vanilla pass-through:"
-                      (:error outcome))
-            vanilla-results)))
-    (catch Exception e
-      (log/warn "smart-search enrichment threw, vanilla pass-through:"
-                (ex-message e))
-      vanilla-results))))
+   Stages: extract-tags, fan-out (tag and graph lookups), collect,
+   logic-rerank, suppress (after every stage that adds), merge-rerank."
+  ([request] (enrich live-lookups request))
+  ([lookups {:keys [query rows limit constraints logic-search include-superseded?
+                    superseded-checked? lookup-ms]
+             :or   {lookup-ms 7500}}]
+   (r/let-ok [s1 (stage-extract-tags {:query                 query
+                                      :vanilla-results       (vec rows)
+                                      :max-results           limit
+                                      :constraints           constraints
+                                      :lookups               lookups
+                                      :lookup-ms             lookup-ms
+                                      :logic-search-override logic-search
+                                      :include-superseded?   include-superseded?
+                                      :superseded-checked?   superseded-checked?
+                                      :rerank-opts           (usage-rerank/rerank-opts)})
+              s2 (stage-fan-out s1)
+              s3 (stage-collect s2)
+              s4 (stage-logic-rerank s3)
+              s5 (stage-suppress s4)
+              s6 (stage-merge-rerank s5)]
+     (r/ok {:rows     (:enriched s6)
+            :late     (vec (:late s6))
+            :warnings (vec (:warnings s6))}))))
 
 ;; =============================================================================
 ;; Event Interceptor
@@ -751,104 +526,83 @@
     {:type (param-value params [:type "type"])
      :project-ids (when-not (= scope-name "all") (set visible))}))
 
-(defn- build-timed-interceptor
-  "Build the smart-search interceptor using ->timed-interceptor if available,
-   falling back to a plain map with internal try/catch if not.
-   Runtime resolution avoids compile-time coupling to hive-events version."
-  []
-  (let [timed-ctor (try-resolve 'hive.events.interceptor/->timed-interceptor)
-        after-fn (fn [context]
-                   (try
-                     (let [effects (:effects context)
-                           mcp-resp (:mcp-response effects)]
-                       (if (or (nil? mcp-resp) (:isError mcp-resp))
-                         context
-                         (let [json-text (:text mcp-resp)
-                               data (rescue nil
-                                      ((requiring-resolve 'clojure.data.json/read-str)
-                                                                             json-text :key-fn keyword))]
-                           (if (and data (:results data) (:query data))
-                             (let [query (:query data)
-                                   raw-vanilla (:results data)
-                                   ;; Per-call override via MCP tool args:
-                                   ;; event = [:memory/search params]; params
-                                   ;; can carry :logic_search (boolean) — wins
-                                   ;; over env + config.edn. The schema is
-                                   ;; contributed by hive-knowledge IAddon
-                                   ;; (init/schema-extensions "memory") so
-                                   ;; hive-mcp core never imports the param.
-                                   ;; Keyed `:logic_search` to match MCP JSON
-                                   ;; convention (cf. :include_kg).
-                                   event (get-in context [:coeffects :event])
-                                   params (when (vector? event) (second event))
-                                   ;; Relevance floor BEFORE enrichment: weak
-                                   ;; vector hits must not seed tag/KG expansion
-                                   ;; nor fill the caller's limit. The limit is
-                                   ;; still the caller's; fewer rows is fine.
-                                   {vanilla :kept
-                                    fl-dropped :dropped
-                                    fl :floor} (floor/floor-vanilla params raw-vanilla)
-                                   max-results (requested-limit params)
-                                   constraints (enrichment-constraints data params)
-                                   override? (param-flag params [:logic_search
-                                                                 :logic-search])
-                                   ;; Audit opt-in: `include_superseded` keeps
-                                   ;; entries a newer entry supersedes. Absent
-                                   ;; ⇒ they are suppressed — the default is
-                                   ;; correctness, not history.
-                                   incl-sup? (param-flag params [:include_superseded
-                                                                 :include-superseded])
-                                   warnings (atom [])
-                                   enriched (binding [*enrichment-warnings* warnings]
-                                              (->> (enrich-search query vanilla max-results
-                                                                  override? incl-sup?
-                                                                  constraints)
-                                                   (take max-results)
-                                                   vec))
-                                   ws @warnings
-                                   new-data (cond-> (assoc data
-                                                           :results enriched
-                                                           :count (count enriched)
-                                                           :enriched? true
-                                                           :vanilla-count (count raw-vanilla))
-                                              fl (assoc :relevance-floor fl
-                                                        :floor-dropped (count fl-dropped))
-                                              (seq ws) (assoc :warnings ws))
-                                   new-json ((requiring-resolve 'clojure.data.json/write-str)
-                                             new-data)
-                                   new-resp (assoc mcp-resp :text new-json)]
-                               (assoc-in context [:effects :mcp-response] new-resp))
-                             context))))
-                     (catch Exception e
-                       (log/warn "smart-search interceptor failed, passing through:"
-                                 (ex-message e))
-                       context)))]
-    (if timed-ctor
-      (timed-ctor :id :hk/smart-search-enrichment
-                  :timeout-ms 15000
-                  :after after-fn)
-      ;; Fallback: plain interceptor (no timeout safety net)
-      {:id :hk/smart-search-enrichment :after after-fn})))
+(defn- enrich-request
+  "What `enrich` is asked for ANSWER, the parsed search answer, with ROWS left
+   of it, and PARAMS, the caller's own."
+  [answer rows params]
+  {:query               (:query answer)
+   :rows                rows
+   :limit               (requested-limit params)
+   :constraints         (enrichment-constraints answer params)
+   :logic-search        (param-flag params [:logic_search :logic-search])
+   :include-superseded? (param-flag params [:include_superseded :include-superseded])
+   :superseded-checked? (search-answer/superseded-checked? answer)})
 
-(def smart-search-interceptor
-  "After-phase interceptor that enriches :memory/search results.
-   Uses ->timed-interceptor (15s budget) when available — if enrichment
-   exceeds the budget, context passes through unchanged (graceful degradation).
+(defn- bounded
+  "The Result of F, itself a Result, or an error when F throws or needs more
+   than TIMEOUT-MS."
+  [timeout-ms f]
+  (let [outcome (safe/safe-future-call {:timeout-ms timeout-ms :name "smart-search"} f)]
+    (if (r/ok? outcome) (:ok outcome) outcome)))
 
-   Appended to the :memory/search event handler chain via register!."
-  (build-timed-interceptor))
+(defn- enriched-response
+  "RESPONSE, whose parsed answer is ANSWER, enriched within TIMEOUT-MS. The
+   lookups get half of it, so a slow one leaves time for the rest. When the
+   enrichment is late or fails, the store's rows stay and the answer says why.
+   The relevance floor comes first: weak hits must not seed the lookups."
+  [response answer params {:keys [enrich timeout-ms]}]
+  (let [found                        (:results answer)
+        {:keys [kept dropped floor]} (floor/floor-vanilla params found)
+        request                      (assoc (enrich-request answer kept params)
+                                            :lookup-ms (quot timeout-ms 2))
+        outcome                      (bounded timeout-ms #(enrich request))
+        {:keys [rows warnings]}      (:ok outcome)]
+    (assoc response :text
+           (json/write-str
+            (search-answer/render
+             answer
+             {:rows       (if (r/ok? outcome)
+                            rows
+                            (into [] (take (requested-limit params)) kept))
+              :found      (count found)
+              :enrichment (search-answer/enrichment outcome timeout-ms)
+              :warnings   warnings
+              :floor      floor
+              :dropped    (count dropped)})))))
+
+(defn step
+  "The interceptor that enriches the answer of :memory/search.
+
+     :enabled?    fn of no arguments, asked for every search
+     :enrich      `enrich`, or a fake of it
+     :timeout-ms  the longest the enrichment may take"
+  [{:keys [enabled?] :as ports}]
+  (event-step/switched
+   enabled?
+   {:id    :hk/smart-search-enrichment
+    :after (fn [ctx]
+             (let [response (get-in ctx [:effects :mcp-response])]
+               (if-let [answer (search-answer/parse response)]
+                 (assoc-in ctx [:effects :mcp-response]
+                           (enriched-response response answer
+                                              (second (get-in ctx [:coeffects :event]))
+                                              ports))
+                 ctx)))}))
 
 ;; =============================================================================
 ;; Registration
 ;; =============================================================================
 
+(def ^:private time-limit-ms 15000)
+
 (defn register!
-  "Append the smart-search interceptor to the :memory/search event chain.
-   Idempotent, skips if already registered.
-   Called from hive-knowledge.init during addon initialization."
-  []
-  (let [appended? (ev/append-interceptor! :memory/search smart-search-interceptor)]
-    (if appended?
-      (log/info "smart-search: interceptor registered on :memory/search")
-      (log/debug "smart-search: interceptor already registered, skipping"))
-    appended?))
+  "Append the step to the :memory/search chain. True when the chain has it,
+   false, with a warning, when the host never registered the event. ENABLED?
+   defaults to the operator's switch, which is off unless set."
+  ([] (register! memcfg/smart-search-enabled?))
+  ([enabled?]
+   (not= :missing
+         (event-step/append! :memory/search
+                             (step {:enabled?   enabled?
+                                    :enrich     enrich
+                                    :timeout-ms time-limit-ms})))))

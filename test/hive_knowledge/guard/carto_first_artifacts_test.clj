@@ -4,14 +4,14 @@
 (ns hive-knowledge.guard.carto-first-artifacts-test
   "The carto-first read rules and the `.artifacts/` run scripts.
 
-   an earlier bug report: a `.bb` run script under `.artifacts/` is a
+   Friction 20261125100116-582e7e0b: a `.bb` run script under `.artifacts/` is a
    disposable script, not tracked source, yet the shell read rule and the native
    Read rule both refused reading it. The shell rule was narrowed with a negative
    lookahead on `.artifacts/`; this pins the same lookahead for the native Read
    rule, with existing predicates only, through the real engine.
 
    The rule maps below are the EDN the operator applies to the guard-rule block
-   of an earlier design decision; the test holds them to their examples."
+   of axiom 20260529133309-1805d6d4; the test holds them to their examples."
   (:require [clojure.test :refer [deftest is testing]]
             [hive-guard.core.match :as gm]
             [hive-knowledge.guard.pred.session-tools :as session-tools]))

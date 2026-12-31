@@ -76,11 +76,11 @@
   :rule/reason "this spawns a ling with no kanban_task_id. The card is the brief: `kanban create` with the task as the card description, then spawn with kanban_task_id=<card id> and a one-line task that names the card. The card carries the claim, the run and the report (`append_description REPORT: <memory id>`). This is a warning; for a throwaway probe, say so in one line."
   :rule/examples {:fires [{:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/home/alice/PP/hive" :task "review PR 12"}}
                           {:tool/name "mcp__hive__agent" :tool/input {:command "spawn" :type "ling" :cwd "/x" :task "t" :kanban_task_id ""}}]
-                  :passes [{:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "an earlier bug report" :kanban_task_id "20261206143625-065fdc7c"}}
+                  :passes [{:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "card 20261206143625-065fdc7c" :kanban_task_id "20261206143625-065fdc7c"}}
                            {:tool/name "mcp__hive__swarm" :tool/input {:command "agent status"}}
-                           {:tool/name "swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "an earlier bug report" :extra_params {:kanban_task_id "20261206143625-065fdc7c"}}}
+                           {:tool/name "swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "card 20261206143625-065fdc7c" :extra_params {:kanban_task_id "20261206143625-065fdc7c"}}}
                            {:tool/name "mcp__hive__memory" :tool/input {:command "add" :content "agent spawn"}}
-                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :kanban_task_id "20261206143627-770d6fae" :task "Your whole brief is kanban an earlier bug report. Read it first: project command=\"kanban get\" task_id=20261206143627-770d6fae. No md brief, report or hand-off file; no kanban create."}}]}}
+                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :kanban_task_id "20261206143627-770d6fae" :task "Your whole brief is kanban card 20261206143627-770d6fae. Read it first: project command=\"kanban get\" task_id=20261206143627-770d6fae. No md brief, report or hand-off file; no kanban create."}}]}}
  {:rule/id :guard/rs2-batch-spawn-without-card
   :rule/phases #{:pre-tool}
   :rule/match {:match/tool ["mcp__hive__swarm" "mcp__hive__agent"]
@@ -137,18 +137,18 @@
                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent dispatch" :agent_id "rv-2" :prompt "notes are in ~/.claude/jobs/abcd1234/tmp/notes.md"}}
                           {:tool/name "mcp__hive__agent" :tool/input {:command "spawn" :type "ling" :cwd "/x" :task "Pick up where HANDOFF-wave2.md stops"}}
                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "Read $CLAUDE_JOB_DIR/context.md first"}}]
-                  :passes [{:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "Read an earlier bug report and do it. No md files."}}
-                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "Read README.md for the layout, then an earlier bug report"}}
-                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "Read AGENTS.md and CLAUDE.md first, then an earlier bug report" :kanban_task_id "20261206153636-4d82f8f6"}}
+                  :passes [{:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "Read card 20261206143625-065fdc7c and do it. No md files."}}
+                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "Read README.md for the layout, then card 20261206143625-065fdc7c"}}
+                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "Read AGENTS.md and CLAUDE.md first, then card 20261206153636-4d82f8f6" :kanban_task_id "20261206153636-4d82f8f6"}}
                            {:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "follow CONTRIBUTING.md"}}
                            {:tool/name "mcp__hive__swarm" :tool/input {:command "agent dispatch" :agent_id "w-1" :prompt "Read docs/architecture.md and update it"}}
-                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "Rewrite resources/presets/ling.md as an earlier bug report says" :kanban_task_id "20261206153636-4d82f8f6"}}
+                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "Rewrite resources/presets/ling.md as card 20261206153636-4d82f8f6 says" :kanban_task_id "20261206153636-4d82f8f6"}}
                            {:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "Never write /tmp/notes.txt; the card is the brief." :kanban_task_id "20261206153636-4d82f8f6"}}
                            {:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :task "Edit hive-mcp/tmp/fixtures/sample.md and the debrief.md template" :kanban_task_id "20261206153636-4d82f8f6"}}
                            {:tool/name "mcp__hive__memory" :tool/input {:command "add" :content "First read /tmp/briefs/x.md"}}
                            {:tool/name "mcp__hive__memory" :tool/input {:command "add" :type "note" :content "The old brief lived at /tmp/briefs/x.md; it is now the card."}}
-                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :kanban_task_id "20261206143627-770d6fae" :task "Your whole brief is kanban an earlier bug report. Read it first: project command=\"kanban get\" task_id=20261206143627-770d6fae. No md brief, report or hand-off file; no kanban create."}}
-                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent dispatch" :agent_id "rs2-i3" :prompt "Read an earlier bug report again, then report REPORT: <memory id>. No md files."}}]}}
+                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent spawn" :type "ling" :cwd "/x" :kanban_task_id "20261206143627-770d6fae" :task "Your whole brief is kanban card 20261206143627-770d6fae. Read it first: project command=\"kanban get\" task_id=20261206143627-770d6fae. No md brief, report or hand-off file; no kanban create."}}
+                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent dispatch" :agent_id "rs2-i3" :prompt "Read card 20261206143627-770d6fae again, then report REPORT: <memory id>. No md files."}}]}}
  {:rule/id :guard/rs2-batch-text-points-at-md-brief
   :rule/phases #{:pre-tool}
   :rule/match {:match/tool ["mcp__hive__swarm" "mcp__hive__agent" "ling-wave"]
@@ -161,13 +161,13 @@
   :rule/reason "a batch or wave task points its lings at an md brief, hand-off or scratch file (a briefs/ path, brief*.md, *-brief.md, handoff*.md, or an .md under /tmp/ or a job tmp directory). The card is the brief: one `kanban create` per ling (or one epic card), spawn with kanban_task_id, and make each task one line that names its card. This is a warning; if the file is a real repository document, say so in one line."
   :rule/examples {:fires [{:tool/name "mcp__hive__swarm" :tool/input {:command "agent batch-spawn" :operations [{:type "ling" :cwd "/x" :task "First read /home/alice/.claude/jobs/8ea42467/tmp/review-brief.md and follow it"}]}}
                           {:tool/name "ling-wave" :tool/input {:command "dispatch" :task "Follow /tmp/briefs/wave.md" :providers [{:model "opus"}]}}
-                          {:tool/name "mcp__hive__swarm" :tool/input {:command "agent batch-spawn" :operations [{:type "ling" :cwd "/x" :task "an earlier bug report" :kanban_task_id "20261206143625-065fdc7c"} {:type "ling" :cwd "/x" :task "Your brief is /tmp/briefs/wave.md" :kanban_task_id "20261206143627-770d6fae"}]}}
+                          {:tool/name "mcp__hive__swarm" :tool/input {:command "agent batch-spawn" :operations [{:type "ling" :cwd "/x" :task "card 20261206143625-065fdc7c" :kanban_task_id "20261206143625-065fdc7c"} {:type "ling" :cwd "/x" :task "Your brief is /tmp/briefs/wave.md" :kanban_task_id "20261206143627-770d6fae"}]}}
                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent batch-spawn" :operations [{:type "ling" :cwd "/x" :task "Follow /tmp/plan.md"}]}}
-                          {:tool/name "mcp__hive__swarm" :tool/input {:command "agent batch-spawn" :operations [{:type "ling" :cwd "/x" :task "an earlier bug report\n/tmp/plan.md has the steps" :kanban_task_id "20261206143625-065fdc7c"}]}}]
-                  :passes [{:tool/name "mcp__hive__swarm" :tool/input {:command "agent batch-spawn" :operations [{:type "ling" :cwd "/x" :task "an earlier bug report" :kanban_task_id "20261206143625-065fdc7c"}]}}
+                          {:tool/name "mcp__hive__swarm" :tool/input {:command "agent batch-spawn" :operations [{:type "ling" :cwd "/x" :task "card 20261206143625-065fdc7c\n/tmp/plan.md has the steps" :kanban_task_id "20261206143625-065fdc7c"}]}}]
+                  :passes [{:tool/name "mcp__hive__swarm" :tool/input {:command "agent batch-spawn" :operations [{:type "ling" :cwd "/x" :task "card 20261206143625-065fdc7c" :kanban_task_id "20261206143625-065fdc7c"}]}}
                            {:tool/name "ling-wave" :tool/input {:command "status" :wave_id "w1"}}
-                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent batch-spawn" :operations [{:type "ling" :cwd "/x" :task "Read AGENTS.md and CLAUDE.md first, then an earlier bug report" :kanban_task_id "20261206143625-065fdc7c"} {:type "ling" :cwd "/x" :task "follow CONTRIBUTING.md, then an earlier bug report" :kanban_task_id "20261206143627-770d6fae"}]}}
+                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent batch-spawn" :operations [{:type "ling" :cwd "/x" :task "Read AGENTS.md and CLAUDE.md first, then card 20261206143625-065fdc7c" :kanban_task_id "20261206143625-065fdc7c"} {:type "ling" :cwd "/x" :task "follow CONTRIBUTING.md, then card 20261206143627-770d6fae" :kanban_task_id "20261206143627-770d6fae"}]}}
                            {:tool/name "ling-wave" :tool/input {:command "dispatch" :task "Read docs/architecture.md and update it. Never write /tmp/notes.txt." :providers [{:model "opus"}]}}
-                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent batch-spawn" :operations [{:type "ling" :cwd "/x" :task "Rewrite resources/presets/ling.md as an earlier bug report says" :kanban_task_id "20261206143625-065fdc7c"}]}}
+                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent batch-spawn" :operations [{:type "ling" :cwd "/x" :task "Rewrite resources/presets/ling.md as card 20261206143625-065fdc7c says" :kanban_task_id "20261206143625-065fdc7c"}]}}
                            {:tool/name "mcp__hive__memory" :tool/input {:command "add" :content "First read /tmp/briefs/x.md"}}
-                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent dispatch" :agent_id "rs2-i3" :prompt "Read an earlier bug report again, then report REPORT: <memory id>. No md files."}}]}}]
+                           {:tool/name "mcp__hive__swarm" :tool/input {:command "agent dispatch" :agent_id "rs2-i3" :prompt "Read card 20261206143627-770d6fae again, then report REPORT: <memory id>. No md files."}}]}}]

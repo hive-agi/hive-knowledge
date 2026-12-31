@@ -1,7 +1,7 @@
 ;; SPDX-License-Identifier: LicenseRef-MITNC-1.1
 (ns hive-knowledge.guard.mutation-kills-test
   "Pins guard contracts that mutation testing showed untested (hive-assay
-   mutation run 2026-11-20, an earlier bug report): rule parsing that
+   mutation run 2026-11-20, card 20261120182441-1bbe7dc2): rule parsing that
    decides a waiver's scope, the operator's consent text, expiry boundaries,
    revoke, and the permission consent path."
   (:require [clojure.test :refer [deftest is testing use-fixtures]]

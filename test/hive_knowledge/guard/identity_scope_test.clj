@@ -5,8 +5,8 @@
   "`:pred/git-identity-pattern`: the commit-identity regex judges the command a
    shell runs, never the message a heredoc or `-m` carries.
 
-   an earlier bug report: `git commit -F -` with a heredoc body that
-   quoted identity-like text was refused. an earlier bug report: a
+   Friction 20261127232833-628d6341: `git commit -F -` with a heredoc body that
+   quoted identity-like text was refused. Friction 20261128015750-22efe0aa: a
    read-only `git config user.name` was refused.
 
    `identity-regex` is the regex of guard-rule entry 20261112151238-371614ae as
@@ -74,7 +74,7 @@
     (is (not (fires? c)) c)))
 
 (deftest a-read-only-check-passes
-  (testing "an earlier bug report"
+  (testing "friction 20261128015750-22efe0aa"
     (is (not (fires? "git config user.name; git config user.email")))
     (is (not (fires? "git config user.name && git config user.email")))
     (is (not (fires? "git config user.name\ngit config user.email")))
@@ -83,7 +83,7 @@
     (is (not (fires? "echo \"$(git config user.name) <$(git config user.email)>\"")))))
 
 (deftest a-message-quoting-an-identity-passes
-  (testing "an earlier bug report: the regex alone fires on each of these"
+  (testing "friction 20261127232833-628d6341: the regex alone fires on each of these"
     (let [heredoc  "git commit -q -F - <<'EOF'\nfeat: guard\n\nrefuses git config user.name Kevin in a clone\nEOF"
           author   "git commit -q -F - <<'EOF'\nfix: guard\n\nrefuses git commit --author=Kevin\nEOF"
           env-body "git commit -F - <<'EOF'\nfix: x\n\nrefuses GIT_AUTHOR_NAME=Kevin\nEOF"

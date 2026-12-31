@@ -1,6 +1,6 @@
 (ns hive-knowledge.crystal.summarize-title-only-test
   "A completed task harvested from DataScript has :title and no :content. The
-   mechanical session summary must keep it."
+   mechanical session summary must keep it (kanban 20260901163920-1c0f7cf1)."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [clojure.test.check.generators :as gen]

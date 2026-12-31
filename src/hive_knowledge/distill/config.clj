@@ -17,13 +17,13 @@
 (def config-path "Where the distill knobs live in config.edn." [:kg-lifecycle :distill])
 
 (def default-model
-  "The shipped crystallizer model (operator decision 2026-12-06): DeepSeek
+  "The shipped crystallizer model (operator decision 2026-12-25): DeepSeek
    v4.1 flash on Venice, provider-qualified the way
    crystal.synthesis/provider-model reads it (`:venice` is in its provider
-   set; Venice lists the id `deepseek-v4-1-flash-1017`). The key is the
+   set; Venice lists the id `deepseek-v4-1-flash-1214`). The key is the
    host's :venice-api-key secret; with no key or no reachable provider the
    stage skips without spending a cap slot (see distill.core)."
-  "venice:deepseek-v4-1-flash-1017")
+  "venice:deepseek-v4-1-flash-1214")
 
 (def defaults
   "Every knob; the stage is off by default."

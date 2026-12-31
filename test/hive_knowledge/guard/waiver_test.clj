@@ -2,7 +2,8 @@
 ;; Copyright (C) 2026 Pedro Gomes Branquinho (BuddhiLW)
 
 (ns hive-knowledge.guard.waiver-test
-  "The guard waiver: session-scoped, expiring, human-granted. Pure, so no clock, fixture or atom is needed:
+  "The guard waiver: session-scoped, expiring, human-granted (card
+   20260924165826-114cc6bd). Pure, so no clock, fixture or atom is needed:
    every test passes the store and `now` explicitly."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]

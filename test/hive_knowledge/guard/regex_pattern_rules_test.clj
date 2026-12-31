@@ -4,7 +4,7 @@
 (ns hive-knowledge.guard.regex-pattern-rules-test
   "The regex-via-hive-system.pattern guard, pinned.
 
-   The rules are STATED in hive memory an earlier design decision; that
+   The rules are STATED in hive memory convention 20261017004103-0625214c; that
    entry is what the guard loads and enforces. `regex_pattern_rules.edn` beside
    this file is a verbatim copy of its fenced guard-rule block, so this test
    proves the block parses through the same path the memory source uses and

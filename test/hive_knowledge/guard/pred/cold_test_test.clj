@@ -4,7 +4,8 @@
 (ns hive-knowledge.guard.pred.cold-test-test
   "Teeth for `:pred/cold-test-launch`: one sanctioned heap-capped gate, and
    the ruling holds through wrappers and script files
-   (frictions 20261103170204-5e04f7e6, 20261103174427-580cd4cd)."
+   (frictions 20261103170204-5e04f7e6, 20261103174427-580cd4cd,
+   20261106161118-40d97dac)."
   (:require [clojure.test :refer [deftest is testing]]
             [hive-knowledge.guard.pred.cold-test :as ct]))
 

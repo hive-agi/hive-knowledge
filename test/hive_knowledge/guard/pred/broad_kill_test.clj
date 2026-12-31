@@ -2,7 +2,7 @@
 ;; Copyright (C) 2026 Pedro Gomes Branquinho (BuddhiLW)
 
 (ns hive-knowledge.guard.pred.broad-kill-test
-  "Teeth for `:pred/broad-process-kill`: a
+  "Teeth for `:pred/broad-process-kill` (friction 20261121182435-22d1d90a): a
    kill by a pattern that reads the JVM / REPL stack is refused, a kill of one
    pid, one port or one unique pattern passes."
   (:require [clojure.test :refer [deftest is testing]]
@@ -23,9 +23,9 @@
                "pkill -f clojure"
                "pkill -fi NREPL"
                "pkill -f 'clojure.main -m nrepl'"
-               "pkill -u klein"
+               "pkill -u alice"
                "killall java"
-               "killall -u klein"
+               "killall -u alice"
                "killall -r 'java.*'"
                "sudo pkill -f nrepl"
                "timeout 5 pkill -f cider"

@@ -1,6 +1,6 @@
 ;; SPDX-License-Identifier: LicenseRef-MITNC-1.1
 (ns hive-knowledge.guard.mutation-kills-r4-test
-  "Round 4 of the guard mutation run. These
+  "Round 4 of the guard mutation run (card 20261120182441-1bbe7dc2). These
    tests pin the waiver and ask contracts that survived rounds 1-3
    (hive-results/mutation/guards-20261120/after2-hk):
    - the self-grant rule's phase and tool list. Dropping either is a bypass:

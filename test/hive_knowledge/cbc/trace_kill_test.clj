@@ -16,7 +16,8 @@
             [hive-domain.evidence :as evidence]
             [hive-knowledge.cbc.outbound-example :as outbound]
             [hive-knowledge.cbc.trace :as trace]
-            [hive-knowledge.cbc.trace-test :as tt]))
+            [hive-knowledge.cbc.trace-test :as tt]
+            [hive-domain.lower.inductive :as inductive]))
 
 ;; -----------------------------------------------------------------------------
 ;; Inputs
@@ -488,6 +489,12 @@
 ;; Checks: [id thunk expected]
 ;; -----------------------------------------------------------------------------
 
+(defn- capacity-steps
+  "The capacity step ids of `machine` on `transition`, inputs 1..`n`, sorted."
+  [machine transition n]
+  (sort (map #(inductive/obligation-id machine :outbound/capacity ["step" transition %])
+             (range 1 (inc n)))))
+
 (def checks
   [[:established/base
     #(trace/established (@#'tt/db)) #{:outbound/capacity :outbound/fenced-start}]
@@ -593,11 +600,17 @@
                           :outbound/unfenced :outbound/start-send))
     #{:outbound/capacity :outbound/eventually-terminal}]
    [:facts/obligation-transition-machine
-    #(set (d/q '[:find ?m ?tm
-                 :where [?o :obligation/transition ?t] [?t :transition/machine ?tm]
-                 [?o :obligation/id ?oid] [(namespace ?oid) ?m]]
-               (@#'tt/db2)))
-    #{["outbound.message" :outbound/message] ["outbound.unfenced" :outbound/unfenced]}]
+    ;; the machine an obligation id is made for is the machine of its transition
+    #(set (for [[oid law tm] (d/q '[:find ?oid ?law ?tm
+                                    :where [?o :obligation/transition ?tid]
+                                    [?t :transition/id ?tid] [?t :transition/machine ?tm]
+                                    [?o :obligation/subject ?law]
+                                    [?o :obligation/id ?oid]]
+                                  (@#'tt/db2))
+                m [:outbound/message :outbound/unfenced]
+                :when (tt/about? m law oid)]
+            [m tm]))
+    #{[:outbound/message :outbound/message] [:outbound/unfenced :outbound/unfenced]}]
    [:levels/run-must-list-the-law
     #(get (trace/law-levels (db-of tt/artifact run-misses-capacity tt/requirements {}))
           :outbound/capacity)
@@ -688,8 +701,8 @@
     ;; same run refutes; the stamp of the law-level obligation itself is read.
     #(assoc (live-bounded-view bundle-invariant-declarer-violated)
             :law-level-stamp
-            (d/q '[:find ?lv . :where [?o :obligation/id :outbound/live-bounded]
-                   [?s :stamp/obligation ?o] [?s :stamp/level ?lv]]
+            (d/q '[:find ?lv . :where [?s :stamp/obligation :outbound/live-bounded]
+                   [?s :stamp/level ?lv]]
                  (db-of artifact-message-declares-live-bounded
                         bundle-invariant-declarer-violated {} {})))
     {:level :refuted :established? false :orphans {} :law-level-stamp :refuted}]
@@ -826,25 +839,21 @@
    [:impact/obligations-on-a-transition
     (fn []
       (let [d (@#'tt/db)
-            cap-on (fn [t] (sort (filter (fn [o] (re-find #"outbound\.capacity\." (name o)))
+            cap-on (fn [t] (sort (filter (fn [o] (tt/about? :outbound/message :outbound/capacity o))
                                          (:obligations (trace/impact d :outbound/message t)))))
             admit (cap-on :outbound/admit)
             start (cap-on :outbound/start-send)]
         {:start start :admit admit
          :disjoint? (empty? (keep (set admit) start))}))
-    {:start [:outbound.message/outbound.capacity.step.outbound.start-send.1
-             :outbound.message/outbound.capacity.step.outbound.start-send.2]
-     :admit [:outbound.message/outbound.capacity.step.outbound.admit.1
-             :outbound.message/outbound.capacity.step.outbound.admit.2
-             :outbound.message/outbound.capacity.step.outbound.admit.3
-             :outbound.message/outbound.capacity.step.outbound.admit.4]
+    {:start (capacity-steps :outbound/message :outbound/start-send 2)
+     :admit (capacity-steps :outbound/message :outbound/admit 4)
      :disjoint? true}]
    [:impact/obligations-on-a-transition-of-another-machine
-    #(sort (filter (fn [o] (re-find #"outbound\.capacity\." (name o)))
+    #(sort (filter (fn [o] (some (fn [m] (tt/about? m :outbound/capacity o))
+                                 [:outbound/message :outbound/unfenced]))
                    (:obligations (trace/impact (@#'tt/db2) :outbound/unfenced
                                                :outbound/start-send))))
-    [:outbound.unfenced/outbound.capacity.step.outbound.start-send.1
-     :outbound.unfenced/outbound.capacity.step.outbound.start-send.2]]
+    (capacity-steps :outbound/unfenced :outbound/start-send 2)]
    ;; T-d (design 20261205203359-5d213765): unfenced declares only capacity,
    ;; so a law it does not declare has no obligation on its transition, and
    ;; capacity has only the two on that transition.
@@ -854,12 +863,11 @@
            on (trace/obligations-on d :outbound/unfenced :outbound/start-send)]
        {:unknown-transition (:obligations (trace/impact (@#'tt/db) :outbound/message
                                                         :outbound/teleport))
-        :undeclared-law (set (filter (fn [o] (re-find #"outbound\.fenced-start\." (name o))) on))
+        :undeclared-law (set (filter (fn [o] (tt/about? :outbound/unfenced :outbound/fenced-start o)) on))
         :on-transition (sort on)})
     {:unknown-transition #{}
      :undeclared-law #{}
-     :on-transition [:outbound.unfenced/outbound.capacity.step.outbound.start-send.1
-                     :outbound.unfenced/outbound.capacity.step.outbound.start-send.2]}]
+     :on-transition (capacity-steps :outbound/unfenced :outbound/start-send 2)}]
    ;; Card point 2, row :liveness-evidence. L-a: the entry is NOT read from
    ;; [:machines M :invariants L] (a liveness law has none there).
    [:law-level/liveness-entry-supports
@@ -931,20 +939,20 @@
    one or more per rule or amendment added since, up to c4, c5 and c8 of
    review round 4."
   [["ignores the hash"
-    {#'trace/current '[[?s :stamp/hash ?h]]}]
+    {#'trace/rules (replace-rule 'on-current '[(on-current ?s ?o) [?s :stamp/obligation ?o]])}]
    ["drops the declared orphan requirement"
     {#'trace/requirement-facts
      (let [f @#'trace/requirement-facts] (fn [a r _] (f a r nil)))}]
    ["established = every law"
-    {#'trace/rules (replace-rule 'established '[(established ?l ?h) [?l :law/id] [(some? ?h)]])}]
+    {#'trace/rules (replace-rule 'established '[(established ?l) [?e :law/id ?l]])}]
    ["traced = every requirement"
-    {#'trace/rules (replace-rule 'traced '[(traced ?q ?h) [?q :requirement/id] [(some? ?h)]])}]
+    {#'trace/rules (replace-rule 'traced '[(traced ?q) [?e :requirement/id ?q]])}]
    ["stale despite a current stamp"
-    {#'trace/rules (replace-rule 'stale '[(stale ?o ?h) [?s :stamp/obligation ?o] [(some? ?h)]])}]
+    {#'trace/rules (replace-rule 'stale '[(stale ?o) [?s :stamp/obligation ?o]])}]
    ["traced without established"
-    {#'trace/rules (replace-rule 'traced '[(traced ?q ?h) [?l :law/satisfies ?q] [(some? ?h)]])}]
+    {#'trace/rules (replace-rule 'traced '[(traced ?q) [?l :law/satisfies ?q]])}]
    ["meets ignores the rank"
-    {#'trace/rules (replace-rule 'meets '[(meets ?o ?h ?rr) (stamped ?o ?h) [(some? ?rr)]])}]
+    {#'trace/rules (replace-rule 'meets '[(meets ?o ?rr) (on-current ?s ?o) [(some? ?rr)]])}]
    [":proven without certificate counts as proven"
     {#'trace/bundle-level
      (fn [b ob] (if (= :proven (:status (entry-of b ob))) :proven (bundle-level b ob)))}]
@@ -958,9 +966,9 @@
     {#'trace/bundle-level (fn [b ob] (bundle-level b (dissoc ob :machine)))}]
    ["one obligation meeting is enough"
     {#'trace/rules (replace-rule 'established
-                                 '[(established ?l ?h)
-                                   [?l :law/id] [?o :obligation/subject ?l]
-                                   (required-rank ?l ?rr) (meets ?o ?h ?rr)])}]
+                                 '[(established ?l)
+                                   [?e :law/id ?l] [?oe :obligation/subject ?l] [?oe :obligation/id ?o]
+                                   (required-rank ?l ?rr) (meets ?o ?rr)])}]
    ["certificates ignored"
     {#'trace/bundle-level (fn [b ob] (bundle-level (dissoc b :certificates) ob))}]
    ["any certificate proves all"
@@ -968,9 +976,9 @@
      (fn [b ob] (if (and (seq (:certificates b)) (entry-of b ob)) :proven (bundle-level b ob)))}]
    ["an unstamped obligation is :proven"
     {#'trace/rules (replace-rule 'ob-rank
-                                 '[(ob-rank ?o ?h ?r) (stamp-rank ?o ?h ?r)]
-                                 '[(ob-rank ?o ?h ?r) (stale ?o ?h) [(ground -1) ?r]]
-                                 '[(ob-rank ?o ?h ?r) [?o :obligation/id]
+                                 '[(ob-rank ?o ?r) (stamp-rank ?o ?r)]
+                                 '[(ob-rank ?o ?r) (stale ?o) [(ground -1) ?r]]
+                                 '[(ob-rank ?o ?r) [?oe :obligation/id ?o]
                                    (not [?s :stamp/obligation ?o]) [(ground 3) ?r]])}]
    ["every law targets every transition"
     {#'trace/targets-by-law
@@ -982,7 +990,7 @@
    ["T-a: :obligation/transition dropped"
     {#'trace/obligation-facts
      (let [f @#'trace/obligation-facts]
-       (fn [obs] (mapv #(dissoc % :obligation/transition) (f obs))))}]
+       (fn [module obs] (mapv #(dissoc % :obligation/transition) (f module obs))))}]
    ["extra: model-check status read without its machine or run"
     {#'trace/bundle-level
      (fn [b ob] (if (= :model-checked (:status (entry-of b ob)))
@@ -1259,28 +1267,30 @@
     {#'trace/bundle-level
      (fn [b ob] (if (contains? (:certificates b) (:id ob)) :proven (bundle-level b ob)))}]
    ["M17: a :refuted stamp counts on any hash"
-    {#'trace/rules (conj trace/rules '[(ob-rank ?o ?h ?r) [?s :stamp/obligation ?o]
+    {#'trace/rules (conj trace/rules '[(ob-rank ?o ?r) [?s :stamp/obligation ?o]
                                        [?s :stamp/level :refuted] [(ground -2) ?r]])}]
    ;; Card point 3, the cells of row :obligation-on-transition.
    ["T-b: obligations-on returns every obligation of the law, not only those on the transition"
     {#'trace/obligations-on
      (fn [db m t]
        (set (d/q '[:find [?oid ...] :in $ ?tid
-                   :where [?tr :transition/id ?tid] [?l :law/targets ?tr]
+                   :where [?e :law/targets ?tid] [?e :law/id ?l]
                    [?o :obligation/subject ?l] [?o :obligation/id ?oid]]
                  db [m t])))}]
    ["T-c: obligations-on ignores the machine"
     {#'trace/obligations-on
      (fn [db _m t]
        (set (d/q '[:find [?oid ...] :in $ ?t
-                   :where [?tr :transition/name ?t] [?o :obligation/transition ?tr]
+                   :where [?tr :transition/name ?t] [?tr :transition/id ?tid]
+                   [?o :obligation/transition ?tid]
                    [?o :obligation/id ?oid]]
                  db t)))}]
    ["T-d: obligations-on ignores the transition"
     {#'trace/obligations-on
      (fn [db m _t]
        (set (d/q '[:find [?oid ...] :in $ ?m
-                   :where [?tr :transition/machine ?m] [?o :obligation/transition ?tr]
+                   :where [?tr :transition/machine ?m] [?tr :transition/id ?tid]
+                   [?o :obligation/transition ?tid]
                    [?o :obligation/id ?oid]]
                  db m)))}]
    ;; Card point 2, the cells of row :liveness-evidence.
@@ -1346,8 +1356,8 @@
          (if (and crossed? (= :tested lv)) :unproven lv)))}]
    ["M18: a :refuted stamp is never current"
     {#'trace/rules (replace-rule 'stamp-rank
-                                 '[(stamp-rank ?o ?h ?r)
-                                   [?s :stamp/obligation ?o] [?s :stamp/hash ?h] [?s :stamp/level ?lv]
+                                 '[(stamp-rank ?o ?r)
+                                   (on-current ?s ?o) [?s :stamp/level ?lv]
                                    [(not= ?lv :refuted)] [?le :level/id ?lv] [?le :level/rank ?r]])}]])
 
 (defn- cell [checks wrong] {:checks checks :wrong wrong})

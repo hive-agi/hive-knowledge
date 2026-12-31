@@ -9,7 +9,8 @@
    group-clusters hands it MapEntries (from `group-by val` over a label map);
    the property tests and any hand-built caller hand it plain vectors. The
    descriptor once read members with `key`, which only accepts a MapEntry, so
-   every vector member threw ClassCastException."
+   every vector member threw ClassCastException (kanban
+   20260908193229-00a6cf2f)."
   (:require [clojure.test :refer [is]]
             [clojure.test.check.generators :as gen]
             [hive-knowledge.graph.activation :as act]

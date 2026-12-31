@@ -73,13 +73,17 @@
     (is (= [[:openrouter "a/b"]] (:models (sut/with-model d "openrouter:a/b"))))))
 
 (deftest shipped-default-model-is-venice-deepseek
-  (is (= "venice:deepseek-v4-1-flash-1017" (:model (cfg/normalize nil))))
-  (is (false? (:enabled? (cfg/normalize nil))) "the stage still ships off")
-  (is (= "venice:deepseek-v4-1-flash-1017" (:model (cfg/normalize {:model "  "})))
-      "a blank :model falls back to the default")
-  (is (= [[:venice "deepseek-v4-1-flash-1017"]]
-         (:models (sut/with-model {:btype nil :models [[:venice "x"]]} cfg/default-model)))
-      "provider-qualified: resolves to the :venice backend whatever :synthesis-backend says"))
+  ;; The dated id stands only in cfg/default-model; the provider and the model
+  ;; family are what this test holds.
+  (let [[_ model] (re-matches #"venice:(deepseek-.+)" cfg/default-model)]
+    (is (some? model) "the shipped default is a DeepSeek model on Venice")
+    (is (= cfg/default-model (:model (cfg/normalize nil))))
+    (is (false? (:enabled? (cfg/normalize nil))) "the stage still ships off")
+    (is (= cfg/default-model (:model (cfg/normalize {:model "  "})))
+        "a blank :model falls back to the default")
+    (is (= [[:venice model]]
+           (:models (sut/with-model {:btype nil :models [[:venice "x"]]} cfg/default-model)))
+        "provider-qualified: resolves to the :venice backend whatever :synthesis-backend says")))
 
 (deftest missing-key-or-unreachable-provider-is-unavailable-never-a-throw
   (testing "no backend (no :venice-api-key: the factory answers nil)"

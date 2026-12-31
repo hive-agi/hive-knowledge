@@ -1,5 +1,5 @@
 (ns hive-knowledge.cbc.roundtrip-test
-  "Round trip of the decision fragment.
+  "Round trip of the decision fragment (card 20261204125430-41ffa963).
 
    Two real targets, each with its tree checked in as EDN, each conformance
    test green: `hive-test.evidence/verdict-of` called as it stands, and the
@@ -52,7 +52,10 @@
   @#'evidence/verdict-of)
 
 (def ^:private evidence-src "hive_test/evidence.cljc")
-(def ^:private claim-src "hive_mcp/tools/kanban/claim.clj")
+(def ^:private claim-src
+  "The handwritten `decide`, frozen: hive-mcp generates the live one since 1.21.
+   `decide-conforms` still runs the tree against the live function."
+  "hive_knowledge/cbc/fixtures/claim_decide_handwritten.txt")
 
 (defn- target [k] (get targets k))
 

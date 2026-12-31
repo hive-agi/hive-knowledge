@@ -4,7 +4,7 @@
   "The write chain the memory supertool runs: guard-rule duration pin, then
    seal prepare. Exercised through the pure prepare chain with stubs behind
    the deps ports (:get-entry, :cipher) — never through core, never with
-   with-redefs. an earlier bug report."
+   with-redefs. Card 20260929170637-55e471de."
   (:require [clojure.test :refer [deftest is testing]]
             [hive-dsl.result :as r]
             [hive-knowledge.memory.guard-pin :as gpin]

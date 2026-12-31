@@ -16,10 +16,11 @@
    :refusals []
    :holes []}
 
-  ;; hive-mcp.tools.kanban.claim/decide: the two owner-key calls become the
-  ;; inputs :owner and :holder. The final `:else` returns a map, the one hole.
+  ;; The handwritten hive-mcp.tools.kanban.claim/decide, frozen beside this
+  ;; file: the live one is generated from hive-mcp 1.21 on. The two owner-key
+  ;; calls become the inputs :owner and :holder. The final `:else` returns a map, the one hole.
   :decide
-  {:source "hive_mcp/tools/kanban/claim.clj"
+  {:source "hive_knowledge/cbc/fixtures/claim_decide_handwritten.txt"
    :function "decide"
    :inputs [:owner :holder :steal? :same-lineage? :holder-live?]
    :domain {:owner [nil :a :b]

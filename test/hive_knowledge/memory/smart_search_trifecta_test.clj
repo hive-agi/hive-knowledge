@@ -1,15 +1,7 @@
 (ns hive-knowledge.memory.smart-search-trifecta-test
-  "Trifecta tests for smart-search dedup + enrichment pipeline.
-
-   Pins down the production behavior the bug-fix had to restore:
-   - Vanilla MCP results carry only :title (no :preview / :document /
-     :content). Without the :title fallback in `result-text` and the :id
-     fallback in `exact-dedup`'s group-key, ten distinct results all
-     hashed to nil and collapsed into a single cluster — search returned
-     1 hit for every query.
-   - Trifecta layout: golden cases pin exact behavior; defspec property
-     asserts dedup is a subset operator; mutation-style assertions
-     prove the fix is load-bearing (remove :title fallback → fail).
+  "Tests for the smart-search enrichment pipeline on rows in the shape
+   production answers: only :id :type :tags :distance :title. The order of the
+   rows and what counts as a duplicate: search-ranking-test.
 
    These tests exercise the pure pipeline only — no Datahike, no KG,
    no embedding round-trips. The enrichment futures are covered by
@@ -23,7 +15,8 @@
             [hive-knowledge.memory.smart-search :as ss]
             [hive-knowledge.memory.search-adt :as hit]
             [hive-test.trifecta :refer [deftrifecta]]
-            [hive-knowledge.memory.kgmem]))
+            [hive-knowledge.memory.kgmem]
+            [hive-knowledge.memory.search-ranking]))
 
 ;; =============================================================================
 ;; Generators — production shape (only :id :type :tags :distance :title)
@@ -49,7 +42,7 @@
 ;; =============================================================================
 
 (deftrifecta dedup-prod-shape-preserves-distinct
-  hive-knowledge.memory.smart-search/deduplicate-by-concept
+  hive-knowledge.memory.search-ranking/distinct-entries
   {:cases {[(prod-result "a" "Stratified Design layered architecture")
             (prod-result "b" "CPPB collect promote pipeline boundary")
             (prod-result "c" "Onion architecture concentric layers")
@@ -66,50 +59,6 @@
    :gen   gen-distinct-titles
    :pred  vector?
    :num-tests 100})
-
-;; =============================================================================
-;; Golden facet — duplicates still collapse as designed
-;; =============================================================================
-
-(deftest dedup-collapses-true-duplicates
-  (testing "Same first-line title → single representative"
-    (let [results [(prod-result "a" "Same Title Here")
-                   (prod-result "b" "Same Title Here")
-                   (prod-result "c" "Different Title")]
-          deduped (ss/deduplicate-by-concept results)]
-      (is (<= (count deduped) (count results)))
-      (is (some #(= "c" (:id %)) deduped)))))
-
-;; =============================================================================
-;; Property — dedup is a subset operator (never grows, preserves IDs)
-;; =============================================================================
-
-(defspec dedup-prod-shape-never-grows 200
-  (prop/for-all [results gen-distinct-titles]
-    (let [deduped (ss/deduplicate-by-concept results)]
-      (and (<= (count deduped) (count results))
-           (every? (set (map :id results)) (map :id deduped))))))
-
-(defspec dedup-prod-shape-distinct-titles-preserved 100
-  (prop/for-all [results gen-distinct-titles]
-    ;; Distinct first-line titles + distinct IDs ⇒ no collapse.
-    (= (count results)
-       (count (ss/deduplicate-by-concept results)))))
-
-;; =============================================================================
-;; Property — group-key fallback to :id is load-bearing (mutation facet)
-;; =============================================================================
-
-(defspec text-less-results-each-keep-own-row 100
-  (prop/for-all [n (gen/choose 1 10)]
-    (let [;; Force every result to look text-less to result-text by
-          ;; using empty :title. Only :id distinguishes them.
-          ids     (mapv str (range n))
-          results (mapv #(assoc (prod-result % "") :title nil) ids)
-          deduped (ss/deduplicate-by-concept results)]
-      ;; Without the :id fallback in exact-dedup these would all collapse.
-      ;; With it, distinct :id ⇒ distinct group ⇒ count preserved.
-      (= n (count deduped)))))
 
 ;; =============================================================================
 ;; ADT facet — SearchHit closed-set + lift/lower round-trip
@@ -152,7 +101,7 @@
 
 (deftest enrich-search-graceful-on-empty
   (testing "Empty vanilla → empty enriched (no enrichment to do)"
-    (is (= [] (ss/enrich-search "anything" [] 15)))))
+    (is (= [] (get-in (ss/enrich {:query "anything" :rows [] :limit 15}) [:ok :rows])))))
 
 ;; =============================================================================
 ;; W3 — logic-search stage integration via IKGMem fixture
@@ -218,15 +167,12 @@
                 "No kgmem must NEVER demote results or err — pass through")))))))
 
 (deftest enrich-search-passthrough-on-prod-shape
-  (testing "Distinct vanilla titles survive enrichment"
+  (testing "Distinct vanilla titles survive enrichment, in their order"
     (let [vanilla [(prod-result "a" "Stratified design")
                    (prod-result "b" "CPPB pipeline")
                    (prod-result "c" "Onion architecture")
                    (prod-result "d" "DDD bounded context")
                    (prod-result "e" "Railway-oriented")]
-          enriched (ss/enrich-search "design" vanilla 15)]
-      ;; Enrichment may add tag/KG hits or pass through, but it must
-      ;; never collapse the five distinct vanilla rows into one.
-      (is (>= (count enriched) (count vanilla)))
-      (is (every? (set (map :id vanilla))
-                  (->> enriched (map :id) (filter (set (map :id vanilla)))))))))
+          enriched (get-in (ss/enrich {:query "design" :rows vanilla :limit 15}) [:ok :rows])]
+      (is (= (mapv :id vanilla)
+             (filterv (set (map :id vanilla)) (map :id enriched)))))))
