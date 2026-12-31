@@ -209,7 +209,18 @@
                (locking reports
                  (.put reports domain (conj (or (.get reports domain) []) [table answer])))
                answer)))
-       (original domain table)))))
+       (original domain table)))
+    ;; `premises` is read from `domain` alone, so the domain and the table name the report.
+    ([domain table premises]
+     (if-let [^java.util.IdentityHashMap reports *reports*]
+       (let [known (some (fn [[t r]] (when (= t table) r))
+                         (locking reports (.get reports domain)))]
+         (or known
+             (let [answer (original domain table premises)]
+               (locking reports
+                 (.put reports domain (conj (or (.get reports domain) []) [table answer])))
+               answer)))
+       (original domain table premises)))))
 
 (def ^:dynamic ^:private *validators*
   "Inside `with-indexed-domains`, a java.util.IdentityHashMap of Malli
