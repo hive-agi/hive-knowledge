@@ -77,6 +77,17 @@ clojure -M:test
 
 The JVM needs `--add-modules=jdk.incubator.vector`; the `:test` alias sets it.
 
+<!-- addon-links:start -->
+## Connected addons
+
+These addons build on it:
+
+- [hive-agent](https://github.com/hive-agi/hive-agent): The agent loop runtime of hive-mcp: any model provider, headless, with sandboxed tools and per-run transcripts.
+- [hive-carto](https://github.com/hive-agi/hive-carto): Code as data for Clojure: an index of a code base as a graph of forms, structural search, and edits one form at a time. An addon of hive-mcp.
+
+The [whole graph](https://github.com/hive-agi/.github/blob/main/skills/hive-addons/references/graph.md) shows how all hive addons connect.
+<!-- addon-links:end -->
+
 ## License
 
 [MIT + No Capture License 1.1](LICENSE) (`LicenseRef-MITNC-1.1`). Source-available,
