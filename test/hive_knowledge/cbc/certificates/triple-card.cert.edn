@@ -1,5 +1,5 @@
 {:certificate/format 1
- :hive-domain/version "0.4.11"
+ :hive-domain/version "0.5.3"
  :machine :triple/card
  :machine-hash "sha256:25ea502f58458f33f9ea2918357f2c6974cd161acb8bbd885b3ba2b0eab85b23"
  :source {:spec hive-knowledge.cbc.card-triple/spec, :machine :triple/card, :out "test/hive_knowledge/cbc/certificates/triple-card.cert.edn"}
