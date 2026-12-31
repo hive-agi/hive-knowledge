@@ -1,3 +1,5 @@
+<img src="doc/art/knowledge-banner.png" width="100%" alt="hive-knowledge: a bee in amber, in the middle of a graph of memories">
+
 # hive-knowledge
 
 The knowledge layer of [hive-mcp](https://github.com/hive-agi/hive-mcp): it
