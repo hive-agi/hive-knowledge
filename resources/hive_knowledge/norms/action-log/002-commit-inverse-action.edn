@@ -1,0 +1,5 @@
+{:tx-data
+ [{:db/ident       :commit/inverse-action-edn
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "pr-str of the semantic inverse Action (reverse-rename) re-lowered against the live territory at undo time; \"nil\" when the verb has no action-level inverse (AAMCP-F2c)"}]}

@@ -1,0 +1,9 @@
+{:result
+ {:ok
+  {:loop :gaps,
+   :gaps-count 1,
+   :gaps
+   [{:community "C1", :size 3, :members ["a" "b" "c"], :anchor "b"}]}},
+ :current
+ [{:community "C1", :size 3, :members ["a" "b" "c"], :anchor "b"}],
+ :name :gaps}

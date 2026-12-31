@@ -1,0 +1,23 @@
+;; Golden fixture: known-good qn -> file resolutions for
+;; hive-knowledge.protocols.locator-contract-test.
+;;
+;; Each key is a logical case-id; each value is the expected ok-payload of
+;; `ILocator/resolve-form-location` for that qn under scope "hive-knowledge".
+;;
+;; We snapshot only the fields that are impl-agnostic (file, entry-id
+;; presence class) — :line is asserted separately via a tolerance check
+;; (line numbers drift when source files are edited). See contract test.
+{:fallback-resolve
+ {:file "/home/charlie/PP/hive/hive-knowledge/src/hive_knowledge/structural/file_ops.clj"}
+
+ :parse-qn
+ {:file "/home/charlie/PP/hive/hive-knowledge/src/hive_knowledge/structural/file_ops.clj"}
+
+ :resolve-ns-to-file
+ {:file "/home/charlie/PP/hive/hive-knowledge/src/hive_knowledge/structural/file_ops.clj"}
+
+ :chain-resolve-form-location
+ {:file "/home/charlie/PP/hive/hive-knowledge/src/hive_knowledge/carto_editing/interceptors/chain.clj"}
+
+ :isnippet-resolver
+ {:file "/home/charlie/PP/hive/hive-knowledge/src/hive_knowledge/carto_editing/protocols.clj"}}

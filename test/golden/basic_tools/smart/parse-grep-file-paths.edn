@@ -1,0 +1,12 @@
+{:case-0 {:out [], :in ""},
+ :case-1 {:out ["src/a.clj"], :in "src/a.clj:7:w\nsrc/a.clj:3:x\n"},
+ :case-2
+ {:out ["src/a.clj"],
+  :in "noslash:1:z\nsrc/a.clj:3:x\n\n\nnoslash:1:z\nsrc/a.clj:7:w"},
+ :case-3
+ {:out ["src/a.clj" "src/b.clj"],
+  :in "src/a.clj:3:x\nsrc/a.clj:3:x\nnoslash:1:z\nsrc/b.clj:9:y"},
+ :case-4 {:out ["src/a.clj"], :in "src/a.clj:7:w\nsrc/a.clj:7:w"},
+ :case-5 {:out ["src/a.clj"], :in "src/a.clj:7:w\nnoslash:1:z"},
+ :case-6 {:out ["src/b.clj"], :in "src/b.clj:9:y\n\nnoslash:1:z"},
+ :case-7 {:out [], :in "\nnoslash:1:z"}}

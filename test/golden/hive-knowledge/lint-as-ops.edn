@@ -1,0 +1,18 @@
+{:empty {:count 0, :ops [], :all-edn-assoc? true},
+ :one
+ {:count 1,
+  :ops
+  [{:op :edn-assoc-in,
+    :key-path [":lint-as" "b/x"],
+    :new-body "clojure.core/let"}],
+  :all-edn-assoc? true},
+ :sorted
+ {:count 2,
+  :ops
+  [{:op :edn-assoc-in,
+    :key-path [":lint-as" "a/b"],
+    :new-body "clojure.core/def"}
+   {:op :edn-assoc-in,
+    :key-path [":lint-as" "z/b"],
+    :new-body "clojure.core/let"}],
+  :all-edn-assoc? true}}

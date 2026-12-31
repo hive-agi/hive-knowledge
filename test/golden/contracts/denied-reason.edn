@@ -1,0 +1,130 @@
+{:case-0
+ {:out nil,
+  :in
+  [{:role :coordinator,
+    :phases [{:id :., :allowed-tools #{"c"}}],
+    :budget {:max-turns 1},
+    :description nil}
+   :.
+   "c"]},
+ :case-1
+ {:out "Tool 'zz_unknown' is not in allowed-tools for phase :Jg",
+  :in
+  [{:role :child-ling,
+    :phases
+    [{:id :b,
+      :allowed-tools #{"Bu" "h8" "9u"},
+      :denied-tools #{"E" "C" "1" "N" "sF"}}
+     {:id :Jg, :allowed-tools #{"J" "k" "i2"}}
+     {:id :d?,
+      :allowed-tools #{"4" "7" "r" "0" "o4" "ZN"},
+      :description nil}
+     {:id :-,
+      :allowed-tools #{"n" "51" "4" "8" "6" "m6"},
+      :denied-tools #{}}],
+    :budget {:max-turns 2},
+    :immutable-prohibitions #{"d" "9B" "VA" "62" "0" "1L"}}
+   :Jg
+   "zz_unknown"]},
+ :case-2
+ {:out nil,
+  :in
+  [{:role :ling,
+    :phases
+    [{:id :R!,
+      :allowed-tools #{"q" "LE1" "49g" "OB3" "6lm"},
+      :denied-tools #{"8j" "4q4" "2" "4c"}}
+     {:id :E,
+      :allowed-tools #{"w" "3k" "V" "1" "sh"},
+      :denied-tools #{"Ga" "w9c" "Jf6"},
+      :description nil}
+     {:id :Y0,
+      :allowed-tools #{"d" "1Q6"},
+      :denied-tools #{"1" "l"},
+      :description ""}],
+    :budget {:max-turns 2, :max-budget-usd 1.5},
+    :immutable-prohibitions #{"J" "Y" "O" "ox"},
+    :description "Y"}
+   :E
+   "3k"]},
+ :case-3
+ {:out nil,
+  :in
+  [{:role :coordinator,
+    :phases
+    [{:id :p,
+      :allowed-tools #{"SUJT"},
+      :denied-tools #{"4pO" "Y" "h73a" "Pd"},
+      :description "j"}
+     {:id :wD, :allowed-tools #{}, :denied-tools #{"VXm8" "g"}}
+     {:id :_,
+      :allowed-tools #{"8U" "QYS" "Yl" "lVk"},
+      :description nil}
+     {:id :?, :allowed-tools #{"9" "24"}, :description nil}],
+    :budget {:max-turns 2, :max-budget-usd 0.5},
+    :immutable-prohibitions #{"B0t6"},
+    :description nil}
+   :_
+   "Yl"]},
+ :case-4
+ {:out nil,
+  :in
+  [{:role :child-ling,
+    :phases
+    [{:id :NXu,
+      :allowed-tools #{"hUSn" "9G0Ju" "6l" "77" "5iE4"},
+      :denied-tools #{},
+      :description nil}
+     {:id :l,
+      :allowed-tools #{"f" "y7L"},
+      :denied-tools #{"b3" "W7s" "rEM" "i" "FJ4"}}],
+    :budget {:max-turns 2, :max-budget-usd 2.5},
+    :immutable-prohibitions #{"j2hOx" "3g" "J7"}}
+   :NXu
+   "9G0Ju"]},
+ :case-5
+ {:out nil,
+  :in
+  [{:role :child-ling,
+    :phases
+    [{:id :z6+, :allowed-tools #{"s"}, :description ""}
+     {:id :Q3, :allowed-tools #{"K" "41i2" "79RyQ" "R91" "J" "6HC"}}
+     {:id :-, :allowed-tools #{"hX" "S9wn" "fSg188" "Oz31R9"}}
+     {:id :L,
+      :allowed-tools #{"R85Wk5" "HwP" "07qr6" "bS0" "V7V" "Y251Q"},
+      :denied-tools #{},
+      :description nil}],
+    :budget {:max-turns 1, :max-budget-usd nil},
+    :description nil}
+   :Q3
+   "41i2"]},
+ :case-6
+ {:out
+  "Phase :absent-phase not found in contract for role :coordinator",
+  :in
+  [{:role :coordinator,
+    :phases
+    [{:id :?G+,
+      :allowed-tools #{"1l6" "3Ck" "zb5q3y"},
+      :denied-tools #{"iOM5j71" "dzazlj" "CkeX0q" "8ZkNIc1"}}
+     {:id :_e?,
+      :allowed-tools #{"mA" "33A5p" "8lH1" "vMp0UDw" "48o1181"}}],
+    :budget {:max-turns 3},
+    :immutable-prohibitions #{},
+    :description nil}
+   :absent-phase
+   "zz_unknown"]},
+ :case-7
+ {:out nil,
+  :in
+  [{:role :ling,
+    :phases
+    [{:id :ns,
+      :allowed-tools #{"O" "5wp"},
+      :denied-tools #{"QOcSB" "qha7864" "Ay4z5" "t7k"}}
+     {:id :S_M-,
+      :allowed-tools #{"w" "elsU" "NlulFGj" "ok0bPY"},
+      :description "G3FM"}],
+    :budget {:max-turns 20, :max-budget-usd nil}}
+   :ns
+   "5wp"]}}

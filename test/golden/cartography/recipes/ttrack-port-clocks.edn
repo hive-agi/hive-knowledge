@@ -1,0 +1,18 @@
+{:fq-instant
+ [{:old "(java.time.Instant/now)",
+   :new "(hive-ttracking.clock/now-instant)"}],
+ :fq-millis
+ [{:old "(java.lang.System/currentTimeMillis)",
+   :new "(hive-ttracking.clock/now-millis)"}],
+ :guard-skip-self-clock [],
+ :instant
+ [{:old "(Instant/now)", :new "(hive-ttracking.clock/now-instant)"}],
+ :local-date
+ [{:old "(LocalDate/now)",
+   :new "(hive-ttracking.clock/now-local-date)"}],
+ :millis
+ [{:old "(System/currentTimeMillis)",
+   :new "(hive-ttracking.clock/now-millis)"}],
+ :zoned-date-time
+ [{:old "(ZonedDateTime/now)",
+   :new "(hive-ttracking.clock/now-zoned-date-time)"}]}

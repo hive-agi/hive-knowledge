@@ -1,0 +1,7 @@
+{:checkout-b {:names #{"x" "feat/x" "checkout"}, :any? false},
+ :enter-blank {:names #{}, :any? true},
+ :enter-named {:names #{"fix" "worktree-fix"}, :any? false},
+ :nil-input {:names #{}, :any? false},
+ :no-create {:names #{}, :any? false},
+ :plain-branch {:names #{"q" "branch" "feat/q"}, :any? false},
+ :worktree {:names #{"z" "worktree" "wt" "../wt" "add"}, :any? false}}

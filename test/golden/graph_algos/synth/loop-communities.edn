@@ -1,0 +1,7 @@
+{:status :ok,
+ :node-count 6,
+ :writes 6,
+ :sizes [3 3],
+ :partition [["a" "b" "c"] ["d" "e" "f"]],
+ :same-a-b true,
+ :unseen []}

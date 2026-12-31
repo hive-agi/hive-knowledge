@@ -1,0 +1,24 @@
+{:compact
+ {:results
+  [{:id "e1",
+    :type "note",
+    :content "spreading activation over the KG",
+    :tags ["kg"],
+    :created "2026-11-08"}],
+  :count 1},
+ :minimal
+ {:rs
+  [{:id "e1",
+    :T "note",
+    :pv "spreading activation over the KG",
+    :t ["kg"],
+    :cr "2026-11-08"}],
+  :n 1},
+ :text
+ {:type "text",
+  :text
+  "{\"rs\":[{\"id\":\"e1\",\"T\":\"note\",\"pv\":\"spreading activation over the KG\",\"t\":[\"kg\"],\"cr\":\"2026-11-08\"}],\"n\":1}"},
+ :envelope
+ {:s {:n 2, :ok 1, :f 1, :w 1},
+  :ws {"wave_1" [{:id "a", :r "r"} {:id "b", :ok false, :e "boom"}]}},
+ :single {:id "a", :r "r"}}

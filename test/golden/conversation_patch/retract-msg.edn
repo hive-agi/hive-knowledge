@@ -1,0 +1,48 @@
+{:case-0
+ {:out
+  {:adt/variant :conv-patch/retract-msg,
+   :adt/type :ConvPatch,
+   :msg-id ""},
+  :in ("")},
+ :case-1
+ {:out
+  {:adt/variant :conv-patch/retract-msg,
+   :adt/type :ConvPatch,
+   :msg-id "W"},
+  :in ("W")},
+ :case-2
+ {:out
+  {:adt/variant :conv-patch/retract-msg,
+   :adt/type :ConvPatch,
+   :msg-id "pC"},
+  :in ("pC")},
+ :case-3
+ {:out
+  {:adt/variant :conv-patch/retract-msg,
+   :adt/type :ConvPatch,
+   :msg-id "4C"},
+  :in ("4C")},
+ :case-4
+ {:out
+  {:adt/variant :conv-patch/retract-msg,
+   :adt/type :ConvPatch,
+   :msg-id "x"},
+  :in ("x")},
+ :case-5
+ {:out
+  {:adt/variant :conv-patch/retract-msg,
+   :adt/type :ConvPatch,
+   :msg-id "61"},
+  :in ("61")},
+ :case-6
+ {:out
+  {:adt/variant :conv-patch/retract-msg,
+   :adt/type :ConvPatch,
+   :msg-id "8K8"},
+  :in ("8K8")},
+ :case-7
+ {:out
+  {:adt/variant :conv-patch/retract-msg,
+   :adt/type :ConvPatch,
+   :msg-id "X5"},
+  :in ("X5")}}

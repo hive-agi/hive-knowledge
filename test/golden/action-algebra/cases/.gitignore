@@ -1,0 +1,4 @@
+# Scratch dumps of actual transform output on a golden mismatch.
+# `after/` is the blessed answer; `out/` is the latest actual, regenerated
+# on every failing run — never committed.
+out/

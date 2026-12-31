@@ -1,0 +1,20 @@
+{:case-0
+ {:out 1.8204784532536746,
+  :in ({:access-count 1, :duration "ephemeral"})},
+ :case-1
+ {:out 0.9102392266268373,
+  :in ({:access-count 1, :duration "medium"})},
+ :case-2
+ {:out 0.9102392266268373,
+  :in ({:access-count 0, :duration "permanent"})},
+ :case-3
+ {:out 0.45511961331341866, :in ({:access-count 1, :duration "long"})},
+ :case-4
+ {:out 1.365358839940256, :in ({:access-count 1, :duration "short"})},
+ :case-5
+ {:out 1.365358839940256, :in ({:access-count 0, :duration "short"})},
+ :case-6
+ {:out 0.36067376022224085,
+  :in ({:access-count 14, :duration "medium"})},
+ :case-7
+ {:out 1.0820212806667224, :in ({:access-count 2, :duration "short"})}}

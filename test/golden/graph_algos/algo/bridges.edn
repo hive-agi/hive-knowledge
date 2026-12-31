@@ -1,0 +1,9 @@
+{:line
+ {:bridges
+  [{:from "C", :to "D", :weight 1.0}
+   {:from "B", :to "C", :weight 1.0}
+   {:from "A", :to "B", :weight 1.0}],
+  :cut-vertices ["C" "B"],
+  :components 1},
+ :triangle {:bridges [], :cut-vertices [], :components 1},
+ :empty {:bridges [], :cut-vertices [], :components 0}}

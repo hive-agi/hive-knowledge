@@ -1,0 +1,34 @@
+{:tx-data
+ ;; HEAP-4-NOHISTORY: stop datahike history accumulation from synthetic-cluster
+ ;; churn. graph.synthetic repeatedly OVERWRITES :kg-synthetic/confidence
+ ;; (reinforce!), :kg-synthetic/last-reinforced, and adds/retracts
+ ;; :kg-synthetic/members — each overwrite/retract pins a historical datom on
+ ;; the in-heap datahike index. Synthetics are emergence-derived and fully
+ ;; regenerable; NO reader queries their history/as-of (grep-verified across
+ ;; both repos), so dropping history is non-destructive.
+ ;;
+ ;; This is a NEW norm file, NOT an edit of 101/104, because datahike norms are
+ ;; keyed by FILENAME (datahike.norm/transact-norms runs a norm's tx-data only
+ ;; once per filename, ever) — editing an already-installed norm is a no-op on
+ ;; existing DBs. Sorts after 104 so the attrs already exist when this alters
+ ;; them.
+ ;;
+ ;; MINIMAL ALTER FORM ({:db/ident X :db/noHistory true} only): datahike lists
+ ;; :db/noHistory in the always-allow branch of schema/find-invalid-schema-updates,
+ ;; and merges the property into each attr's existing schema, so this PRESERVES
+ ;; each attr's valueType/cardinality and the :db/unique :db.unique/identity on
+ ;; :kg-synthetic/id. Verified at runtime: alter-existing-attr is accepted and
+ ;; :db/noHistory is honored under :schema-flexibility :read.
+ ;;
+ ;; FORWARD-ONLY: does not reclaim history accumulated before this norm — that
+ ;; needs a one-time datahike compaction/export-reimport, out of scope here.
+ [{:db/ident :kg-synthetic/id              :db/noHistory true}
+  {:db/ident :kg-synthetic/type            :db/noHistory true}
+  {:db/ident :kg-synthetic/members         :db/noHistory true}
+  {:db/ident :kg-synthetic/confidence      :db/noHistory true}
+  {:db/ident :kg-synthetic/created-at      :db/noHistory true}
+  {:db/ident :kg-synthetic/last-reinforced :db/noHistory true}
+  {:db/ident :kg-synthetic/centroid        :db/noHistory true}
+  {:db/ident :kg-synthetic/label           :db/noHistory true}
+  {:db/ident :kg-synthetic/scope           :db/noHistory true}
+  {:db/ident :kg-synthetic/conductance     :db/noHistory true}]}

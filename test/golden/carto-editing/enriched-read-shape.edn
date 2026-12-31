@@ -1,0 +1,8 @@
+{:top-level-keys #{},
+ :file-type :nil,
+ :stale-type :nil,
+ :form-count-type :nil,
+ :form-count nil,
+ :forms-type :nil,
+ :first-form-shape nil,
+ :all-form-keys nil}

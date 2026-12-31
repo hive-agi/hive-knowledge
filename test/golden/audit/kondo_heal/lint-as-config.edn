@@ -1,0 +1,34 @@
+{:case-0 {:out {}, :in {:lint-as {}}},
+ :case-1
+ {:out {:lint-as #:a{m1 clojure.core/defn}},
+  :in {:lint-as {"a/m1" "clojure.core/defn"}}},
+ :case-2
+ {:out {:lint-as {a/m1 clojure.core/let, b/m2 clojure.core/defn}},
+  :in
+  {:lint-as {"b/m2" "clojure.core/defn", "a/m1" "clojure.core/let"}}},
+ :case-3
+ {:out {:lint-as {a/m1 clojure.core/defn, c/m3 clojure.core/let}},
+  :in
+  {:lint-as {"c/m3" "clojure.core/let", "a/m1" "clojure.core/defn"}}},
+ :case-4
+ {:out {:lint-as #:b{m2 clojure.core/let}},
+  :in {:lint-as {"b/m2" "clojure.core/let"}}},
+ :case-5
+ {:out {:lint-as {a/m1 clojure.core/let, b/m2 clojure.core/defn}},
+  :in
+  {:lint-as {"b/m2" "clojure.core/defn", "a/m1" "clojure.core/let"}}},
+ :case-6
+ {:out
+  {:lint-as
+   {a/m1 clojure.core/defn,
+    b/m2 clojure.core/let,
+    c/m3 clojure.core/defn}},
+  :in
+  {:lint-as
+   {"b/m2" "clojure.core/let",
+    "a/m1" "clojure.core/defn",
+    "c/m3" "clojure.core/defn"}}},
+ :case-7
+ {:out {:lint-as {a/m1 clojure.core/let, b/m2 clojure.core/let}},
+  :in
+  {:lint-as {"a/m1" "clojure.core/let", "b/m2" "clojure.core/let"}}}}

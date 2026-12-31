@@ -1,0 +1,8 @@
+{:case-0 {:out nil, :in (t)},
+ :case-1 {:out nil, :in (nil)},
+ :case-2 {:out nil, :in (0)},
+ :case-3 {:out nil, :in (nil)},
+ :case-4 {:out nil, :in ("24b7")},
+ :case-5 {:out nil, :in ("Uo")},
+ :case-6 {:out nil, :in ("8")},
+ :case-7 {:out nil, :in ("z5b")}}

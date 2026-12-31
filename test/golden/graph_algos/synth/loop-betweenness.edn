@@ -1,0 +1,6 @@
+{:result
+ {:ok {:loop :betweenness, :nodes 5, :samples 5, :exact? true}},
+ :writes 5,
+ :top ["c" "d"],
+ :c>e true,
+ :unseen 0.0}

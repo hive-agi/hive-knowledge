@@ -1,0 +1,36 @@
+{:chunk-fail
+ {:retracted 1500,
+  :reason nil,
+  :query-count 1,
+  :tx-call-count 3,
+  :all-retract-ops? true},
+ :files-2
+ {:retracted 2,
+  :reason nil,
+  :query-count 1,
+  :tx-call-count 1,
+  :all-retract-ops? true},
+ :files-noop
+ {:retracted 0,
+  :reason nil,
+  :query-count 0,
+  :tx-call-count 0,
+  :all-retract-ops? true},
+ :full-2500
+ {:retracted 2500,
+  :reason nil,
+  :query-count 1,
+  :tx-call-count 3,
+  :all-retract-ops? true},
+ :full-5
+ {:retracted 5,
+  :reason nil,
+  :query-count 1,
+  :tx-call-count 1,
+  :all-retract-ops? true},
+ :full-empty
+ {:retracted 0,
+  :reason nil,
+  :query-count 1,
+  :tx-call-count 0,
+  :all-retract-ops? true}}

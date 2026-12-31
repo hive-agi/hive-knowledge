@@ -1,0 +1,16 @@
+{:tx-data
+ [{:db/ident       :carto.scan-state/project-id
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/unique      :db.unique/identity
+   :db/doc         "Project scope identifier — one scan-state entity per project."}
+
+  {:db/ident       :carto.scan-state/content
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "EDN-encoded scan-state map ({:status :started-at :result :error})."}
+
+  {:db/ident       :carto.scan-state/updated-at
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Last write timestamp — used for staleness checks and catchup ordering."}]}

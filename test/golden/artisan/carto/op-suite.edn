@@ -1,0 +1,212 @@
+{:baseline
+ {:empty
+  {:name :empty,
+   :ok? true,
+   :failures [],
+   :projection
+   {:ops [],
+    :tx-data [],
+    :variants [],
+    :count 0,
+    :files #{},
+    :summary
+    {:files-created 0,
+     :ops 0,
+     :requires-added 0,
+     :alias-defs 0,
+     :replaces 0,
+     :inserts 0,
+     :requires-removed 0,
+     :files-affected #{},
+     :deletes 0}}},
+  :file-bootstrap
+  {:name :file-bootstrap,
+   :ok? true,
+   :failures [],
+   :projection
+   {:ops
+    [{:file "src/demo/new.clj",
+      :ns-form "(ns demo.new)",
+      :adt/variant :patch/create-file}
+     {:file "src/demo/new.clj",
+      :name "legacy-name",
+      :target-qn "demo.impl/new-name",
+      :adt/variant :patch/alias-def}
+     {:file "src/demo/new.clj",
+      :names ["soon" "later"],
+      :adt/variant :patch/insert-declare}],
+    :tx-data
+    [{:db/id [:carto.patch/op :carto.patch/anonymous 0],
+      :carto.patch/id :carto.patch/anonymous,
+      :carto.op/index 0,
+      :carto.op/variant :patch/create-file,
+      :carto.op/file "src/demo/new.clj",
+      :carto.op/ns-form "(ns demo.new)"}
+     {:db/id [:carto.patch/op :carto.patch/anonymous 1],
+      :carto.patch/id :carto.patch/anonymous,
+      :carto.op/index 1,
+      :carto.op/variant :patch/alias-def,
+      :carto.op/file "src/demo/new.clj",
+      :carto.op/name "legacy-name",
+      :carto.op/target-qn "demo.impl/new-name"}
+     {:db/id [:carto.patch/op :carto.patch/anonymous 2],
+      :carto.patch/id :carto.patch/anonymous,
+      :carto.op/index 2,
+      :carto.op/variant :patch/insert-declare,
+      :carto.op/file "src/demo/new.clj",
+      :carto.op/names ["soon" "later"]}],
+    :variants
+    [:patch/create-file :patch/alias-def :patch/insert-declare],
+    :count 3,
+    :files #{"src/demo/new.clj"},
+    :summary
+    {:files-created 1,
+     :ops 3,
+     :requires-added 0,
+     :alias-defs 1,
+     :replaces 0,
+     :inserts 0,
+     :requires-removed 0,
+     :files-affected #{"src/demo/new.clj"},
+     :deletes 0}}},
+  :file-replace
+  {:name :file-replace,
+   :ok? true,
+   :failures [],
+   :projection
+   {:ops
+    [{:file "src/demo/core.clj",
+      :new-body "(defn f [] :new)",
+      :qn "demo.core/f",
+      :adt/variant :patch/replace-form}],
+    :tx-data
+    [{:db/id [:carto.patch/op :carto.patch/anonymous 0],
+      :carto.patch/id :carto.patch/anonymous,
+      :carto.op/index 0,
+      :carto.op/variant :patch/replace-form,
+      :carto.op/qn "demo.core/f",
+      :carto.op/file "src/demo/core.clj",
+      :carto.op/new-body "(defn f [] :new)"}],
+    :variants [:patch/replace-form],
+    :count 1,
+    :files #{"src/demo/core.clj"},
+    :summary
+    {:files-created 0,
+     :ops 1,
+     :requires-added 0,
+     :alias-defs 0,
+     :replaces 1,
+     :inserts 0,
+     :requires-removed 0,
+     :files-affected #{"src/demo/core.clj"},
+     :deletes 0}}},
+  :insert-and-require
+  {:name :insert-and-require,
+   :ok? true,
+   :failures [],
+   :projection
+   {:ops
+    [{:body "(defn added [] :ok)",
+      :file "src/demo/core.clj",
+      :adt/variant :patch/insert-form}
+     {:as "str",
+      :file "src/demo/core.clj",
+      :ns "clojure.string",
+      :adt/variant :patch/add-require}],
+    :tx-data
+    [{:db/id [:carto.patch/op :carto.patch/anonymous 0],
+      :carto.patch/id :carto.patch/anonymous,
+      :carto.op/index 0,
+      :carto.op/variant :patch/insert-form,
+      :carto.op/file "src/demo/core.clj",
+      :carto.op/body "(defn added [] :ok)"}
+     {:db/id [:carto.patch/op :carto.patch/anonymous 1],
+      :carto.patch/id :carto.patch/anonymous,
+      :carto.op/index 1,
+      :carto.op/variant :patch/add-require,
+      :carto.op/file "src/demo/core.clj",
+      :carto.op/ns "clojure.string",
+      :carto.op/as "str"}],
+    :variants [:patch/insert-form :patch/add-require],
+    :count 2,
+    :files #{"src/demo/core.clj"},
+    :summary
+    {:files-created 0,
+     :ops 2,
+     :requires-added 1,
+     :alias-defs 0,
+     :replaces 0,
+     :inserts 1,
+     :requires-removed 0,
+     :files-affected #{"src/demo/core.clj"},
+     :deletes 0}}},
+  :mixed-refactor
+  {:name :mixed-refactor,
+   :ok? true,
+   :failures [],
+   :projection
+   {:ops
+    [{:qn "demo.core/dead", :adt/variant :patch/delete-form}
+     {:new-body "(defn live [] :ok)",
+      :qn "demo.core/live",
+      :adt/variant :patch/replace-form}
+     {:file "src/demo/core.clj",
+      :ns "demo.dead",
+      :adt/variant :patch/remove-require}],
+    :tx-data
+    [{:db/id [:carto.patch/op :carto.patch/anonymous 0],
+      :carto.patch/id :carto.patch/anonymous,
+      :carto.op/index 0,
+      :carto.op/variant :patch/delete-form,
+      :carto.op/qn "demo.core/dead"}
+     {:db/id [:carto.patch/op :carto.patch/anonymous 1],
+      :carto.patch/id :carto.patch/anonymous,
+      :carto.op/index 1,
+      :carto.op/variant :patch/replace-form,
+      :carto.op/qn "demo.core/live",
+      :carto.op/new-body "(defn live [] :ok)"}
+     {:db/id [:carto.patch/op :carto.patch/anonymous 2],
+      :carto.patch/id :carto.patch/anonymous,
+      :carto.op/index 2,
+      :carto.op/variant :patch/remove-require,
+      :carto.op/file "src/demo/core.clj",
+      :carto.op/ns "demo.dead"}],
+    :variants
+    [:patch/delete-form :patch/replace-form :patch/remove-require],
+    :count 3,
+    :files #{"demo.core" "src/demo/core.clj"},
+    :summary
+    {:files-created 0,
+     :ops 3,
+     :requires-added 0,
+     :alias-defs 0,
+     :replaces 1,
+     :inserts 0,
+     :requires-removed 1,
+     :files-affected #{"demo.core" "src/demo/core.clj"},
+     :deletes 1}}},
+  :qn-delete
+  {:name :qn-delete,
+   :ok? true,
+   :failures [],
+   :projection
+   {:ops [{:qn "demo.core/old-fn", :adt/variant :patch/delete-form}],
+    :tx-data
+    [{:db/id [:carto.patch/op :carto.patch/anonymous 0],
+      :carto.patch/id :carto.patch/anonymous,
+      :carto.op/index 0,
+      :carto.op/variant :patch/delete-form,
+      :carto.op/qn "demo.core/old-fn"}],
+    :variants [:patch/delete-form],
+    :count 1,
+    :files #{"demo.core"},
+    :summary
+    {:files-created 0,
+     :ops 1,
+     :requires-added 0,
+     :alias-defs 0,
+     :replaces 0,
+     :inserts 0,
+     :requires-removed 0,
+     :files-affected #{"demo.core"},
+     :deletes 1}}}}}

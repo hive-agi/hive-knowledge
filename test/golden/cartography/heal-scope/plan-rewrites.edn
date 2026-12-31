@@ -1,0 +1,5 @@
+{:all-canonical [],
+ :blank-canon [],
+ :empty [],
+ :nil-canon [],
+ :path-rewrite [{:edge-id "e2", :from-scope "a/b", :to-pid "PID"}]}

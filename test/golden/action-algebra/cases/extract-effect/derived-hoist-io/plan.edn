@@ -1,0 +1,15 @@
+;; DERIVED extract-effect — no :proposed bodies are supplied. The harness
+;; COMPUTES both the pure source body and the hoisted boundary form from
+;; before/ source-as-data via action-algebra.derive (the production homoiconic
+;; lowering): read the defn as data, hoist the non-tail (value-discarded)
+;; statement-position forms into a new boundary defn, leave the pure tail.
+;; :effects gates that an extraction is intended; selection is syntactic.
+;; This pins DERIVATION; its after/ + patch.edn match the supplied hoist-io case.
+{:action {:adt/type    :Action
+          :adt/variant :action/extract-effect-to-boundary
+          :qn          "shop.orders/charge"
+          :effects     #{:io}
+          :boundary-ns "shop.boundary"}
+ :derive :extract-effect
+ :ctx {:file-of {"shop.orders/charge" "src/shop/orders.clj"
+                 "shop.boundary"      "src/shop/boundary.clj"}}}

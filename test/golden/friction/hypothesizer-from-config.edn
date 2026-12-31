@@ -1,0 +1,11 @@
+{:default "ClaudeCliHypothesizer",
+ :no-backend nil,
+ :cli-string "ClaudeCliHypothesizer",
+ :cli-model "opus",
+ :unknown nil,
+ :cli-ok ["t"],
+ :cli-exit-1 "claude cli exited 1",
+ :identity {:model "opus", :provider "claude-cli"},
+ :llm-non-text :non-text-reply,
+ :llm-empty :empty-answer,
+ :cli-empty :empty-answer}

@@ -1,0 +1,39 @@
+{:case-0
+ {:out nil,
+  :in
+  ({:msgs
+    {"m3" {:role :user, :content "a", :parent nil, :annotations {}}},
+    :order ["m3"],
+    :head "m3"}
+   "m1")},
+ :case-1 {:out nil, :in ({:msgs {}, :order [], :head nil} "m2")},
+ :case-2 {:out nil, :in ({:msgs {}, :order [], :head nil} "m3")},
+ :case-3
+ {:out
+  {:role :user,
+   :content "b",
+   :parent nil,
+   :annotations {},
+   :msg-id "m3"},
+  :in
+  ({:msgs
+    {"m3" {:role :user, :content "b", :parent nil, :annotations {}}},
+    :order ["m3"],
+    :head "m3"}
+   "m3")},
+ :case-4
+ {:out
+  {:role :user,
+   :content "a",
+   :parent nil,
+   :annotations {},
+   :msg-id "m2"},
+  :in
+  ({:msgs
+    {"m2" {:role :user, :content "a", :parent nil, :annotations {}}},
+    :order ["m2"],
+    :head "m2"}
+   "m2")},
+ :case-5 {:out nil, :in ({:msgs {}, :order [], :head nil} "m2")},
+ :case-6 {:out nil, :in ({:msgs {}, :order [], :head nil} "m2")},
+ :case-7 {:out nil, :in ({:msgs {}, :order [], :head nil} "m1")}}

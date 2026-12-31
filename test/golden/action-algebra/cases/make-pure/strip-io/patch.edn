@@ -1,0 +1,3 @@
+[{:new-body "(defn process-order [order]\n  (persist! order))",
+  :qn "shop.orders/process-order",
+  :adt/variant :patch/replace-form}]

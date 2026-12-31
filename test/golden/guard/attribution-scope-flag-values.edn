@@ -1,0 +1,9 @@
+{:empty [],
+ :long-eq [["--message" :text "msg"]],
+ :long-space [["--message" :text "msg"]],
+ :pathspec-stop [["-m" :text "a"]],
+ :short-joined [["-m" :text "msg"]],
+ :short-packed [["-m" :text "msg"]],
+ :short-space [["-m" :text "msg"]],
+ :trailing [],
+ :unknown []}

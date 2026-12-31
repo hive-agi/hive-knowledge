@@ -1,0 +1,6 @@
+{:connection? true,
+ :contract-holds? true,
+ :rejects-nil? true,
+ :rejects-a-map? true,
+ :same-range? true,
+ :rows-visible 1}

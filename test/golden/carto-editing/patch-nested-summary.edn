@@ -1,0 +1,13 @@
+{:summary
+ {:files-created 1,
+  :ops 5,
+  :requires-added 0,
+  :alias-defs 1,
+  :replaces 1,
+  :inserts 0,
+  :requires-removed 0,
+  :files-affected #{"app.core" "/src/app/new.clj" "/src/app/core.clj"},
+  :deletes 2},
+ :total-ops 5,
+ :files #{"app.core" "/src/app/new.clj" "/src/app/core.clj"},
+ :flat-count 5}

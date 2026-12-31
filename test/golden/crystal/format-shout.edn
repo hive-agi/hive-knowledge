@@ -1,0 +1,41 @@
+{:case-0 {:out "- [] (?) ", :in {:a "", :m nil, :task "", :p nil}},
+ :case-1
+ {:out "- [e] (?) 3",
+  :in
+  {:agent-id nil,
+   :a "e",
+   :event-type nil,
+   :e nil,
+   :message nil,
+   :task "3",
+   :p nil}},
+ :case-2
+ {:out "- [?] (m) ",
+  :in {:a nil, :e :m, :t nil, :project-id "ki", :p nil}},
+ :case-3 {:out "- [?] (?) UbO", :in {:m "UbO", :task "L"}},
+ :case-4
+ {:out "- [] (?) ",
+  :in
+  {:agent-id "",
+   :a nil,
+   :e nil,
+   :task nil,
+   :t nil,
+   :project-id nil,
+   :p nil}},
+ :case-5
+ {:out "- [?] (D+) YtJQ",
+  :in
+  {:a nil,
+   :e :D+,
+   :message nil,
+   :m "",
+   :task nil,
+   :t "YtJQ",
+   :p "6b2"}},
+ :case-6
+ {:out "- [?] (q2T) Wdye",
+  :in {:event-type "q2T", :message nil, :m "Wdye"}},
+ :case-7
+ {:out "- [?] (FBa97M) ",
+  :in {:event-type nil, :e "FBa97M", :m "", :project-id "7uPl5"}}}

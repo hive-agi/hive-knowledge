@@ -1,0 +1,10 @@
+{:preview? true,
+ :new-form-carried? false,
+ :mode :indexed,
+ :command "write-form",
+ :has-impact? true,
+ :has-sig-change? true,
+ :preview-variant :unified-diff,
+ :replaced-lines [10 10],
+ :diff
+ "--- a/src/demo/core.clj (demo.core/foo)\n+++ b/src/demo/core.clj (demo.core/foo)\n@@ -10,1 +10,1 @@\n-(defn foo [] 1)\n+(defn foo [] 2)\n"}

@@ -1,0 +1,42 @@
+{:case-0
+ {:out
+  "  (f 1))\n;; a comment\n    ; ... 7 lines omitted\n(defn f [x]\n; ... total: 10 lines",
+  :in
+  ("  (f 1))\n;; a comment\n#_(ignored)\n(defn f [x]\n#_(ignored)\n(comment\n(def k 1)\n(def k 1)\n  (inc x))\n(comment\n"
+   4)},
+ :case-1
+ {:out
+  "  (f 1))\n(def k 1)\n    ; ... 12 lines omitted\n(def k 1)\n(def k 1)\n; ... total: 16 lines",
+  :in
+  ("  (f 1))\n(def k 1)\n#_(ignored)\n;; a comment\n  (inc x))\n(def k 1)\n(def k 1)\n  (f 1))\n;; a comment\n  (inc x))\n  (f 1))\n  (inc x))\n  (inc x))\n  body\n;;; doc\n#_(ignored)"
+   5)},
+ :case-2
+ {:out "  (f 1))\n\n  body\n  (f 1))\n  body",
+  :in ("  (f 1))\n\n  body\n  (f 1))\n  body" 5)},
+ :case-3
+ {:out
+  "\n#_(ignored)\n    ; ... 7 lines omitted\n(def k 1)\n; ... total: 10 lines",
+  :in
+  ("\n#_(ignored)\n;; a comment\n\n#_(ignored)\n\n(def k 1)\n  (f 1))\n#_(ignored)\n  (f 1))"
+   5)},
+ :case-4
+ {:out
+  "(comment\n  body\n    ; ... 23 lines omitted\n(def k 1)\n; ... total: 26 lines",
+  :in
+  ("(comment\n  body\n\n(def k 1)\n;;; doc\n(def k 1)\n#_(ignored)\n  (f 1))\n  (inc x))\n\n;; a comment\n  body\n  (f 1))\n#_(ignored)\n  (inc x))\n  (f 1))\n(def k 1)\n(comment\n#_(ignored)\n  (f 1))\n\n;;; doc\n;;; doc\n\n#_(ignored)\n  body\n\n"
+   4)},
+ :case-5
+ {:out
+  "  (f 1))\n(comment\n#_(ignored)\n    ; ... 9 lines omitted\n(def k 1)\n; ... total: 13 lines",
+  :in
+  ("  (f 1))\n(comment\n#_(ignored)\n(comment\n  (inc x))\n;;; doc\n  (inc x))\n#_(ignored)\n\n(def k 1)\n\n  (f 1))\n#_(ignored)"
+   7)},
+ :case-6
+ {:out "#_(ignored)\n  body\n  (f 1))\n(def k 1)\n  (f 1))\n",
+  :in ("#_(ignored)\n  body\n  (f 1))\n(def k 1)\n  (f 1))\n" 5)},
+ :case-7
+ {:out
+  "  body\n;; a comment\n    ; ... 9 lines omitted\n(defn f [x]\n(def k 1)\n; ... total: 13 lines",
+  :in
+  ("  body\n;; a comment\n(defn f [x]\n;;; doc\n(def k 1)\n#_(ignored)\n\n  body\n#_(ignored)\n;; a comment\n  (f 1))\n;; a comment\n  (f 1))"
+   5)}}

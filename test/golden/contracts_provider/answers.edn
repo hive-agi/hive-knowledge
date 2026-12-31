@@ -1,0 +1,5 @@
+{:parse-qn [["a.b" "c"] ["hive-knowledge.init" "init!"]],
+ :outline-ns "x",
+ :outline-forms [["x" :ns 1] ["f" :defn 2] ["y" :def 3]],
+ :compress "(defn f []\n    ; ... implementation",
+ :kondo-noop-keys [:fn-count :ns-count :path :status]}

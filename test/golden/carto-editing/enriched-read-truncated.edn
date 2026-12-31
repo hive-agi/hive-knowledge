@@ -1,0 +1,4 @@
+{:truncated? nil,
+ :file-type :string,
+ :has-forms-key? true,
+ :top-level-keys #{:form-count :file :mode :stale? :forms}}

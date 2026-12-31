@@ -1,0 +1,5 @@
+{:tx-data
+ [{:db/ident       :kg-synthetic/conductance
+   :db/valueType   :db.type/double
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Conductance phi in [0,1] of the member-set partition: cut / min(vol(S), vol(complement)). Lower = tighter cluster. Backfilled by graph.synthetic-quality (ConductanceLoop); catchup filter (GAV2-X.3) drops synthetics above threshold. Unscoreable (zero min-volume) synthetics carry no value."}]}

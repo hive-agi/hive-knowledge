@@ -1,0 +1,11 @@
+{:outline
+ "Namespace: demo\nForms: 2 (1 defn, 1 def, 0 protocol)\nMax nesting: 3\n\n  L3 defn f [x] — Does f.\n  L9 def k",
+ :provenance
+ ["No recent provenance data." "2026-10-21 edit f [a.clj]\n? x"],
+ :context
+ ["No related context found."
+  "  [unknown]\n    2: untyped\n  [decision]\n    1: use malli"],
+ :grep
+ "=== File Context ===\n  b.clj — ns: a.b, 1 forms\n    KG: [axiom: DIP]",
+ :glob [nil "=== File Metadata ===\n  x.clj — ?"],
+ :results ["No results found." "1. f.clj:2 [a] (text 0.50) p"]}

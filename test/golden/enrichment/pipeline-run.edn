@@ -1,0 +1,7 @@
+{:kg-node-ids ["node-1" "node-2" "node-3" "a1" "d1" "d2" "c1"],
+ :forms ["init!" "handle-code" "helper"],
+ :decisions [["d1" 0.8] ["d2" 0.4]],
+ :summary
+ "# Enrichment: IAddon system\n\n## Structural Analysis\nFiles: 2, Forms: 3, NS entries: 2, Call-sites: 1\n\n### Key Forms\n- my.init/init! (defn) [complexity:15]\n- my.tools/handle-code (defn) [complexity:8]\n- my.tools/helper (defn) [complexity:3]\n\n## Graph Activation\nActivated nodes: 3, Clusters: 1, Similar: 1\n\n## KG Context\nAxioms: 1, Decisions: 2, Conventions: 1\n### Axioms\n- [axiom] Deterministic first\n### Decisions\n- [decision] Use functional composition\n- [decision] Prefer data over objects\n\n## Dispatch\nkg-node-ids: 7",
+ :tiny-budget [["big" 213]],
+ :result-ok? true}

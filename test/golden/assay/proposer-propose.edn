@@ -1,0 +1,11 @@
+{:ranked
+ {:ok
+  [{:schema :full, :carto :on}
+   {:schema :compact, :carto :off}
+   {:schema :compact, :carto :on}]},
+ :history
+ {:ok [{:schema :full, :carto :on} {:schema :compact, :carto :on}]},
+ :budget-1 {:ok [{:schema :full, :carto :on}]},
+ :not-a-map {:error :proposer/invalid-context, :reason :not-a-map},
+ :unexplored [:b],
+ :candidates 1}

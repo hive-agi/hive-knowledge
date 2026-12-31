@@ -1,0 +1,28 @@
+{:strike
+ {:total-smited 1,
+  :quenched? false,
+  :continuous? false,
+  :smite-result {:smited ["proj"], :failed [], :count 1},
+  :strike-count 1,
+  :last-strike "T0",
+  :survey-result {:tasks [{:id "t1"} {:id "t2"}], :count 2},
+  :spark-result {:spawned ["t1" "t2"], :failed [], :count 2},
+  :total-sparked 2},
+ :no-tasks
+ {:strike-count 0,
+  :total-smited 1,
+  :total-sparked 0,
+  :smite-result {:smited ["proj"], :failed [], :count 1},
+  :survey-result {:tasks [], :count 0},
+  :spark-result nil,
+  :quenched? false,
+  :continuous? false},
+ :invalid
+ {:error :invalid-resources,
+  :message "Resources map failed schema validation",
+  :validation-errors
+  ["Missing required field: [:kanban-ops]"
+   "Missing required field: [:scope-fn]"]},
+ :validation
+ {:valid false,
+  :errors ["Type mismatch at [:directory]: expected :string, got "]}}

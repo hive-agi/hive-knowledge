@@ -1,0 +1,11 @@
+;; make-pure: strip the audit side-effect from process-order.
+;; The :proposed body is the controlled rewrite — the reproducible end state.
+{:action {:adt/type    :Action
+          :adt/variant :action/make-pure
+          :qn          "shop.orders/process-order"}
+ :ctx {:proposed {"shop.orders/process-order" "(defn process-order [order]
+  (persist! order))"}
+       :source   {"shop.orders/process-order" "(defn process-order [order]
+  (println \"audit\" order)
+  (persist! order))"}
+       :file-of  {"shop.orders/process-order" "src/shop/orders.clj"}}}

@@ -1,0 +1,7 @@
+{:status :ok,
+ :nodes 5,
+ :writes 10,
+ :hub-nodes 5,
+ :auth-top2 2,
+ :unseen [0.0 0.0],
+ :scored? true}

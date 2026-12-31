@@ -1,0 +1,9 @@
+{:clean {:status :clean, :errors 0},
+ :synced
+ {:status :synced, :copied? true, :errors-before 3, :errors-after 0},
+ :healed
+ {:status :healed,
+  :copied? true,
+  :errors-before 3,
+  :errors-after 1,
+  :heal {:status :applied, :root "/r"}}}

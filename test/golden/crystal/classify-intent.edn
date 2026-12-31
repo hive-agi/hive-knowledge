@@ -1,0 +1,15 @@
+{:case-0 {:out :explicit-reference, :in ("note" [] "catchup")},
+ :case-1 {:out :explicit-reference, :in ("note" ["x"] "agent")},
+ :case-2
+ {:out :wrap-structural, :in ("decision" ["ephemeral"] "wrap")},
+ :case-3 {:out :explicit-reference, :in ("convention" [] "wrap")},
+ :case-4
+ {:out :explicit-reference,
+  :in ("decision" ["x" "x" "session-notes" "session-summary"] "wrap")},
+ :case-5
+ {:out :wrap-structural,
+  :in ("decision" ["session-notes" "x" "session-progress"] "wrap")},
+ :case-6
+ {:out :explicit-reference,
+  :in ("convention" ["session-progress"] "catchup")},
+ :case-7 {:out :explicit-reference, :in ("note" [] "catchup")}}

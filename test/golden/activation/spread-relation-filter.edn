@@ -1,0 +1,40 @@
+{:case-0
+ {:out
+  {:min-confidence 0.0,
+   :exclude-relations #{:projects-to :relates :co-accessed}},
+  :in ({} {:min-confidence 0.0})},
+ :case-1
+ {:out
+  {:min-confidence 0.5,
+   :exclude-relations #{:projects-to :relates :co-accessed}},
+  :in ({:relations []} {:min-confidence 0.5})},
+ :case-2
+ {:out
+  {:min-confidence 0.5,
+   :exclude-relations #{:projects-to :relates :co-accessed}},
+  :in ({} {:min-confidence 0.5})},
+ :case-3
+ {:out
+  {:min-confidence 0.5,
+   :exclude-relations #{:projects-to :relates :co-accessed}},
+  :in ({} {:min-confidence 0.5})},
+ :case-4
+ {:out {:min-confidence 0.0, :relations #{:refines :implements}},
+  :in
+  ({:relations ["refines" :implements :implements]}
+   {:min-confidence 0.0})},
+ :case-5
+ {:out
+  {:min-confidence 0.0,
+   :exclude-relations #{:projects-to :relates :co-accessed}},
+  :in ({} {:min-confidence 0.0})},
+ :case-6
+ {:out
+  {:min-confidence 0.0,
+   :exclude-relations #{:projects-to :relates :co-accessed}},
+  :in ({} {:min-confidence 0.0})},
+ :case-7
+ {:out
+  {:min-confidence 0.0,
+   :exclude-relations #{:projects-to :relates :co-accessed}},
+  :in ({} {:min-confidence 0.0})}}

@@ -1,0 +1,59 @@
+{:lint-as {hive-di.core/env clojure.core/identity
+           clojure.test.check.clojure-test/defspec clojure.test/deftest
+           hive-test.golden/deftest-golden clojure.test/deftest
+           hive-test.golden/deftest-golden-fn clojure.test/deftest
+           hive-test.trifecta/deftrifecta clojure.test/deftest
+           hive-test.trifecta/deftest-facets clojure.test/deftest
+           hive-schemas.test/deftrifecta-from-schema clojure.test/deftest
+           hive-schemas.test/deftrifecta-predicate clojure.test/deftest
+           hive-schemas.coverage/deftest-contract-coverage clojure.test/deftest
+           hive-schemas.port/deftest-port-contract clojure.test/deftest
+           hive-test.mutation/deftest-mutations clojure.test/deftest
+           hive-test.mutation/deftest-mutation-witness clojure.test/deftest
+           uncomplicate.commons.core/with-release            clojure.core/let
+           clojure.core.logic/fresh                          clojure.core/fn
+           clojure.core.logic/run*                           clojure.core/fn
+           hive-cppb.core/defpromoter                        clojure.core/defn
+           hive-cppb.core/defboundary                        clojure.core/defn
+           hive-cppb.core/defpipeline                        clojure.core/defn
+           hive-knowledge.carto-editing.recipe/defrecipe     clojure.core/defn
+           hive-di.testing/defconfig-tests                   clojure.test/deftest
+           hive-test.bench/defbench                          clojure.test/deftest
+           hive-test.properties/defprop-total                clojure.test/deftest
+           hive-test.properties/defprop-idempotent           clojure.test/deftest
+           hive-test.properties/defprop-roundtrip            clojure.test/deftest
+           hive-test.properties/defprop-metamorphic          clojure.test/deftest
+           hive-test.linearizability/defprop-concurrent-safe clojure.test/deftest
+           recife.core/defproc                               clojure.core/def
+           recife.helpers/definvariant                       clojure.core/defn}
+ :hooks {:analyze-call {hive-di.core/defconfig          hive-di.hooks.defconfig/defconfig
+                        hive-dsl.result/let-ok           hooks.hive-dsl.result/let-ok
+                        hive-dsl.result/guard            hooks.hive-dsl.result/guard
+                        hive-dsl.result/rescue           hooks.hive-dsl.result/rescue
+                        hive-dsl.result/rescue-log       hooks.hive-dsl.result/rescue-log
+                        hive-dsl.result/rescue-interrupt hooks.hive-dsl.result/rescue-interrupt
+                        hive-dsl.result/try-effect       hooks.hive-dsl.result/try-effect
+                        hive-dsl.result/try-effect*      hooks.hive-dsl.result/try-effect*
+                        hive-dsl.adt/defadt              hooks.hive-dsl.adt/defadt
+                        clojure.core.logic/run            hooks.clojure-core-logic/run}}
+ :output {:exclude-files ["test/golden/"]}
+ :linters {:unresolved-symbol
+           {:exclude [resolve-CartoEditingConfig resolve-CartoConfig resolve-MemoryConfig
+                      (hive-cppb.core/defboundary)
+                      (hive-knowledge.artisan.action-algebra.aa-test-kit/with-fixture)]}
+           :unresolved-var
+           {:exclude [hive-knowledge.artisan.carto.kernel.patch/carto-patch
+                      datahike.api/database-exists? datahike.api/create-database datahike.api/connect
+                      datahike.api/transact datahike.api/q datahike.api/db datahike.api/entity
+                      datahike.api/pull datahike.api/release datahike.api/delete-database
+                      datahike.api/history datahike.api/as-of datahike.api/since datahike.api/schema]}
+           ;; Reached only via (resolve 'ns/name) or with-redefs in tests — invisible
+           ;; to static analysis, so the linter cannot see the usage.
+           :unused-private-var
+           {:exclude [hive-knowledge.cartography.scan/batch-add-kg-edges!
+                      hive-knowledge.artisan.carto.apply.interceptors/get-entry
+                      hive-knowledge.artisan.carto.apply.interceptors/get-edges-from
+                      hive-knowledge.artisan.carto.apply.interceptors/get-edges-to
+                      hive-knowledge.artisan.carto.apply.interceptors/collect-edges-by-relation]}
+           :unused-namespace
+           {:exclude [hive-knowledge.cartography.test-support.carto-isolation]}}}

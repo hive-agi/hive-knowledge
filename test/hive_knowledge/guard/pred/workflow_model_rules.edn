@@ -1,0 +1,19 @@
+[{:rule/id      :guard/workflow-no-top-tier-model
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["Workflow"]
+                 :match/input-pattern "model[\\\\'\"]*\\s*:\\s*[\\\\'\"]*(claude-)?(fable|mythos)"}
+  :rule/verdict :deny
+  :rule/reason  "a Workflow must not run agents on a top-tier model (fable, mythos): the script fans out, so the model cost multiplies. Give each agent() call a cheaper model (model: 'sonnet' or 'haiku'); keep planning in your own session. Also give EVERY agent() an explicit model: one with none inherits your session's model, which this rule cannot see."}
+ {:rule/id      :guard/workflow-agent-model-explicit
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["Workflow"]
+                 :match/pred :pred/workflow-agent-model-not-allowed
+                 :match/allowed-models ["sonnet" "haiku" "opus"]}
+  :rule/verdict :deny
+  :rule/reason  "every agent() in a Workflow script must name its model explicitly, from the allowed set (sonnet, haiku, opus): an agent() whose opts carry no model INHERITS your session's model, so a top-tier session (fable, mythos) would run every agent on the top tier. Write agent(prompt, { ..., model: 'sonnet' }) on each call, with the model as a string literal (or a const bound to one), not inside a spread or a computed value. Keep planning in your own session; the Workflow's agents do the grunt and review work on the cheaper model."
+  :rule/examples {:fires  [{:tool/name "Workflow"
+                            :tool/input {:script "const r = await agent('do x', { label: 'a' })"}}
+                           {:tool/name "Workflow"
+                            :tool/input {:script "const r = await agent('do x', { model: 'fable' })"}}]
+                  :passes [{:tool/name "Workflow"
+                            :tool/input {:script "const r = await agent('do x', { label: 'a', model: 'sonnet' })"}}]}}]

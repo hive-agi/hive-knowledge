@@ -1,0 +1,17 @@
+{:empty [],
+ :numbered-k8s
+ [{:front-id :k8s,
+   :tasks
+   [{:id "2", :title "k8s-1: a", :status :todo}
+    {:id "1", :title "k8s-2: b", :status :todo}],
+   :size 2,
+   :parallel? false,
+   :task-ids ["2" "1"]}],
+ :parallel-fixes
+ [{:front-id :bugfix,
+   :tasks
+   [{:id "1", :title "fix a", :status :todo}
+    {:id "2", :title "fix b", :status :todo}],
+   :size 2,
+   :parallel? true,
+   :task-ids ["1" "2"]}]}

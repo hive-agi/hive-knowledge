@@ -1,0 +1,13 @@
+{:count 2,
+ :findings
+ [{:event :consistency-cycle,
+   :priority :high,
+   :relation :contradicts,
+   :members ["X" "Y" "Z"],
+   :size 3}
+  {:event :consistency-cycle,
+   :priority :high,
+   :relation :supersedes,
+   :members ["A" "B"],
+   :size 2}],
+ :name :contradictions}

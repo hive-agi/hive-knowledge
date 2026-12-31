@@ -1,0 +1,128 @@
+[{:rule/id      :guard/ling-no-kanban-create
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["project"]
+                 :match/pred :pred/by-agent
+                 :match/and-pred :pred/input-kv
+                 :match/input-kv {:command ["kanban create"]}
+                 :match/agent-allow-re "(?i)(coordinator|hivemind)(:.*)?"}
+  :rule/verdict :deny
+  :rule/examples {:fires  [{:agent/id "ling-7" :tool/name "mcp__hive__project" :tool/input {:command "kanban create" :title "step 1"}}
+                           {:agent/id "lead-swarm-hierarchy" :tool/name "mcp__hive__project" :tool/input {:command "kanban create" :title "t"}}]
+                  :passes [{:agent/id "ling-7" :tool/name "mcp__hive__project" :tool/input {:command "kanban update" :task_id "t" :new_status "done"}}
+                           {:agent/id "coordinator:1" :tool/name "mcp__hive__project" :tool/input {:command "kanban create" :title "t"}}
+                           {:tool/name "mcp__hive__project" :tool/input {:command "kanban create" :title "t"}}]}
+  :rule/reason  "a ling never mints a kanban card out of nothing, and neither does a lead: `kanban create` is the coordinator's. Report follow-up work in your completion shout and the coordinator files it. Updating the card you were assigned is fine. (Converting your OWN plan is a different act: see :guard/ling-no-plan-to-kanban, which a lead may do.)"}
+ {:rule/id      :guard/ling-no-plan-to-kanban
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["project"]
+                 :match/pred :pred/by-worker-agent
+                 :match/and-pred :pred/input-kv
+                 :match/input-kv {:command ["kanban plan-to-kanban"]}
+                 :match/agent-allow-re "(?i)(coordinator|hivemind)(:.*)?"
+                 :match/agent-lead-re "lead-[A-Za-z0-9_-]+"}
+  :rule/verdict :deny
+  :rule/examples {:fires  [{:agent/id "ling-7" :tool/name "mcp__hive__project" :tool/input {:command "kanban plan-to-kanban" :plan_id "p"}}
+                           {:agent/id "sh-lease" :tool/name "mcp__hive__project" :tool/input {:command "kanban plan-to-kanban" :plan_id "p"}}]
+                  :passes [{:agent/id "lead-swarm-hierarchy" :tool/name "mcp__hive__project" :tool/input {:command "kanban plan-to-kanban" :plan_id "p"}}
+                           {:agent/id "lead-fun-v2" :tool/name "mcp__hive__project" :tool/input {:command "kanban plan-to-kanban" :plan_id "p"}}
+                           {:agent/id "coordinator:1" :tool/name "mcp__hive__project" :tool/input {:command "kanban plan-to-kanban" :plan_id "p"}}
+                           {:agent/id "ling-7" :tool/name "mcp__hive__project" :tool/input {:command "kanban list"}}]}
+  :rule/reason  "a WORKER ling never converts a plan into cards: keep the plan in your reasoning or a type=plan memory and let whoever owns the plan convert it. A LEAD ling (agent id lead-*) may convert ITS OWN plan here: it is bounded by the plan the lead already wrote down, and every step and dependency is reviewable before the conversion runs. A lead still may not `kanban create` (:guard/ling-no-kanban-create)."}
+ {:rule/id      :guard/ling-no-kanban-create-via-kanban-tool
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["kanban"]
+                 :match/pred :pred/by-agent
+                 :match/and-pred :pred/input-kv
+                 :match/input-kv {:command ["create"]}
+                 :match/agent-allow-re "(?i)(coordinator|hivemind)(:.*)?"}
+  :rule/verdict :deny
+  :rule/examples {:fires  [{:agent/id "ling-7" :tool/name "kanban" :tool/input {:command "create" :title "step 1"}}]
+                  :passes [{:agent/id "ling-7" :tool/name "kanban" :tool/input {:command "list"}}]}
+  :rule/reason  "a ling never creates kanban cards. Keep your plan in your reasoning or a type=plan memory; put follow-up work, and any cards your task asks for, in your completion report and a hivemind shout so the coordinator files them. Updating the card you were assigned is fine."}
+ {:rule/id      :guard/ling-no-plan-to-kanban-via-kanban-tool
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["kanban"]
+                 :match/pred :pred/by-worker-agent
+                 :match/and-pred :pred/input-kv
+                 :match/input-kv {:command ["plan-to-kanban"]}
+                 :match/agent-allow-re "(?i)(coordinator|hivemind)(:.*)?"
+                 :match/agent-lead-re "lead-[A-Za-z0-9_-]+"}
+  :rule/verdict :deny
+  :rule/examples {:fires  [{:agent/id "ling-7" :tool/name "kanban" :tool/input {:command "plan-to-kanban" :plan_id "p"}}]
+                  :passes [{:agent/id "lead-7" :tool/name "kanban" :tool/input {:command "plan-to-kanban" :plan_id "p"}}
+                           {:agent/id "ling-7" :tool/name "kanban" :tool/input {:command "list"}}]}
+  :rule/reason  "a WORKER ling never converts a plan into cards; a LEAD ling (agent id lead-*) may convert ITS OWN plan, bounded by the plan it already wrote down. A lead still may not `kanban create`."}
+ {:rule/id      :guard/ling-no-kanban-create-via-multi
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["multi"]
+                 :match/pred :pred/by-agent
+                 :match/and-pred :pred/input-kv
+                 :match/input-kv {:tool ["kanban" "project"]
+                                  :command ["create" "kanban create"]}
+                 :match/agent-allow-re "(?i)(coordinator|hivemind)(:.*)?"}
+  :rule/verdict :deny
+  :rule/examples {:fires  [{:agent/id "ling-7" :tool/name "mcp__hive__multi" :tool/input {:tool "kanban" :command "create" :title "s"}}]
+                  :passes [{:agent/id "ling-7" :tool/name "mcp__hive__multi" :tool/input {:tool "kanban" :command "list"}}
+                           {:agent/id "ling-7" :tool/name "mcp__hive__multi" :tool/input {:tool "memory" :command "add" :content "kanban create"}}]}
+  :rule/reason  "a ling never creates kanban cards. Keep your plan in your reasoning or a type=plan memory; put follow-up work, and any cards your task asks for, in your completion report and a hivemind shout so the coordinator files them. Updating the card you were assigned is fine."}
+ {:rule/id      :guard/ling-no-plan-to-kanban-via-multi
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["multi"]
+                 :match/pred :pred/by-worker-agent
+                 :match/and-pred :pred/input-kv
+                 :match/input-kv {:tool ["kanban" "project"]
+                                  :command ["plan-to-kanban" "kanban plan-to-kanban"]}
+                 :match/agent-allow-re "(?i)(coordinator|hivemind)(:.*)?"
+                 :match/agent-lead-re "lead-[A-Za-z0-9_-]+"}
+  :rule/verdict :deny
+  :rule/examples {:fires  [{:agent/id "ling-7" :tool/name "mcp__hive__multi" :tool/input {:tool "project" :command "kanban plan-to-kanban" :plan_id "p"}}]
+                  :passes [{:agent/id "lead-swarm-hierarchy" :tool/name "mcp__hive__multi" :tool/input {:tool "project" :command "kanban plan-to-kanban" :plan_id "p"}}
+                           {:agent/id "ling-7" :tool/name "mcp__hive__multi" :tool/input {:tool "kanban" :command "list"}}]}
+  :rule/reason  "a WORKER ling never converts a plan into cards, through any tool spelling; a LEAD ling (agent id lead-*) may convert ITS OWN plan. A lead still may not `kanban create`."}
+ {:rule/id      :guard/ling-no-kanban-create-via-multi-batch
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["multi"]
+                 :match/input-pattern "kanban"
+                 :match/pred :pred/by-agent
+                 :match/and-pred :pred/input-path
+                 :match/input-path {[:operations :* :command] ["create" "kanban create"]}
+                 :match/agent-allow-re "(?i)(coordinator|hivemind)(:.*)?"}
+  :rule/verdict :deny
+  :rule/examples {:fires  [{:agent/id "ling-7" :tool/name "mcp__hive__multi" :tool/input {:operations [{:id "a" :tool "kanban" :command "create" :title "s"}]}}]
+                  :passes [{:agent/id "ling-7" :tool/name "mcp__hive__multi" :tool/input {:operations [{:id "a" :tool "kanban" :command "list"}]}}]}
+  :rule/reason  "a ling never creates kanban cards, batched or not. Keep your plan in your reasoning or a type=plan memory; put follow-up work, and any cards your task asks for, in your completion report and a hivemind shout so the coordinator files them."}
+ {:rule/id      :guard/ling-no-plan-to-kanban-via-multi-batch
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["multi"]
+                 :match/input-pattern "kanban"
+                 :match/pred :pred/by-worker-agent
+                 :match/and-pred :pred/input-path
+                 :match/input-path {[:operations :* :command] ["plan-to-kanban" "kanban plan-to-kanban"]}
+                 :match/agent-allow-re "(?i)(coordinator|hivemind)(:.*)?"
+                 :match/agent-lead-re "lead-[A-Za-z0-9_-]+"}
+  :rule/verdict :deny
+  :rule/examples {:fires  [{:agent/id "ling-7" :tool/name "mcp__hive__multi" :tool/input {:operations [{:id "a" :tool "project" :command "kanban plan-to-kanban" :plan_id "p"}]}}]
+                  :passes [{:agent/id "lead-swarm-hierarchy" :tool/name "mcp__hive__multi" :tool/input {:operations [{:id "a" :tool "project" :command "kanban plan-to-kanban" :plan_id "p"}]}}
+                           {:agent/id "ling-7" :tool/name "mcp__hive__multi" :tool/input {:operations [{:id "a" :tool "kanban" :command "list"}]}}]}
+  :rule/reason  "a WORKER ling never converts a plan into cards, batched or not; a LEAD ling (agent id lead-*) may convert ITS OWN plan. A lead still may not `kanban create`."}
+ {:rule/id      :guard/ling-no-kanban-create-via-dsl
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["multi"]
+                 :match/pred :pred/by-agent
+                 :match/and-pred :pred/input-path
+                 :match/input-path {[:dsl :* 0] "b+"}
+                 :match/agent-allow-re "(?i)(coordinator|hivemind)(:.*)?"}
+  :rule/verdict :deny
+  :rule/examples {:fires  [{:agent/id "ling-7" :tool/name "mcp__hive__multi" :tool/input {:dsl [["b+" {:title "s"}]]}}]
+                  :passes [{:agent/id "ling-7" :tool/name "mcp__hive__multi" :tool/input {:dsl [["b?" {}]]}}]}
+  :rule/reason  "a ling never creates kanban cards (b+ is kanban create). Keep your plan in your reasoning or a type=plan memory; put follow-up work, and any cards your task asks for, in your completion report and a hivemind shout so the coordinator files them."}
+ {:rule/id      :guard/ling-no-switch-in-shared-checkout
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["Bash" "bash"]
+                 :match/pred :pred/by-agent
+                 :match/and-pred :pred/git-switch-in-main-checkout
+                 :match/agent-allow-re "(?i)(coordinator|hivemind)(:.*)?"}
+  :rule/verdict :deny
+  :rule/examples {:passes [{:agent/id "ling-7" :cwd "/" :tool/name "Bash" :tool/input {:command "git checkout main"}}
+                           {:agent/id "ling-7" :cwd "/" :tool/name "Bash" :tool/input {:command "git worktree add ../r-wt -b fix/x origin/staging"}}]}
+  :rule/reason  "a ling never runs git checkout / git switch in a repository's MAIN checkout: it is shared by concurrent sessions, and switching its branch moves everyone's working tree. Create your own worktree and work there: git -C <repo> worktree add ../<repo>-wt-<topic> -b <branch> <base>, then cd into it. Inside your worktree, checkout and switch are fine."}]

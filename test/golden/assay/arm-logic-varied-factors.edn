@@ -1,0 +1,14 @@
+{:case-0 {:out #{}, :in []},
+ :case-1 {:out #{:carto}, :in [{} {:carto :a}]},
+ :case-2
+ {:out #{:carto :desc},
+  :in [{:carto :a, :desc :a} {:desc :b, :carto :b} {:desc :a} {}]},
+ :case-3
+ {:out #{:schema :carto :desc},
+  :in [{} {:schema :b, :carto :a, :desc :a} {:desc :b}]},
+ :case-4 {:out #{}, :in [{:carto :b, :schema :a, :desc :b}]},
+ :case-5 {:out #{}, :in [{:schema :b, :carto :b}]},
+ :case-6
+ {:out #{:schema :carto :desc},
+  :in [{} {:desc :a, :carto :a, :schema :b}]},
+ :case-7 {:out #{}, :in [{:desc :b, :schema :a, :carto :a}]}}

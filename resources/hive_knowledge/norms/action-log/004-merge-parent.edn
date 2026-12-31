@@ -1,0 +1,6 @@
+{:tx-data
+ [{:db/ident       :commit/merge-parent-id
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/index       true
+   :db/doc         "Second parent commit ID for a merge commit; empty string for a non-merge commit (the merge edge in the undo-tree). Mirrors :commit/parent-id (norm 001). First-parent-linear per CARTO-RBT-A3 an earlier design decision."}]}

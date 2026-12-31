@@ -1,0 +1,48 @@
+{:case-0
+ {:out "ns: ?, 1 forms (1 protocol)",
+  :in
+  {:ns nil,
+   :summary
+   {:total-forms 1, :defn-count 0, :def-count 0, :protocol-count 1}}},
+ :case-1
+ {:out "ns: b, 0 forms (1 protocol)",
+  :in
+  {:ns "b",
+   :summary
+   {:total-forms 0, :defn-count 0, :def-count 0, :protocol-count 1}}},
+ :case-2
+ {:out "ns: ?, 2 forms (1 protocol)",
+  :in
+  {:ns nil,
+   :summary
+   {:total-forms 2, :defn-count 0, :def-count 0, :protocol-count 1}}},
+ :case-3
+ {:out "ns: ?, 1 forms (2 def, 2 protocol)",
+  :in
+  {:ns nil,
+   :summary
+   {:total-forms 1, :defn-count 0, :def-count 2, :protocol-count 2}}},
+ :case-4
+ {:out "ns: b, 2 forms (3 defn, 1 def)",
+  :in
+  {:ns "b",
+   :summary
+   {:total-forms 2, :defn-count 3, :def-count 1, :protocol-count 0}}},
+ :case-5
+ {:out "ns: ?, 0 forms (3 defn, 1 def, 1 protocol)",
+  :in
+  {:ns nil,
+   :summary
+   {:total-forms 0, :defn-count 3, :def-count 1, :protocol-count 1}}},
+ :case-6
+ {:out "ns: ?, 1 forms (2 defn, 1 def, 1 protocol)",
+  :in
+  {:ns nil,
+   :summary
+   {:total-forms 1, :defn-count 2, :def-count 1, :protocol-count 1}}},
+ :case-7
+ {:out "ns: ?, 7 forms (2 def, 1 protocol)",
+  :in
+  {:ns nil,
+   :summary
+   {:total-forms 7, :defn-count 0, :def-count 2, :protocol-count 1}}}}

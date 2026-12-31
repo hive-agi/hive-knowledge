@@ -1,0 +1,98 @@
+{:registered-key-count 223,
+ :registered-by-prefix
+ {"al" 8,
+  "au" 1,
+  "bt" 4,
+  "bx" 10,
+  "cb" 4,
+  "cc" 15,
+  "ch" 5,
+  "ci" 4,
+  "ck" 1,
+  "cl" 4,
+  "cr" 14,
+  "ct" 3,
+  "cu" 5,
+  "da" 9,
+  "dm" 4,
+  "dp" 1,
+  "dr" 11,
+  "dv" 2,
+  "ec" 1,
+  "en" 1,
+  "ep" 1,
+  "es" 1,
+  "fb" 18,
+  "fp" 7,
+  "ge" 4,
+  "gs" 12,
+  "gx" 5,
+  "ka" 1,
+  "kd" 6,
+  "kf" 3,
+  "kg.edges" 1,
+  "la" 7,
+  "memory.entry" 1,
+  "ms" 3,
+  "nv" 6,
+  "px" 2,
+  "sa" 5,
+  "sg" 7,
+  "sk" 8,
+  "tl" 2,
+  "va" 3,
+  "yg" 13},
+ :post-init-hook-ids
+ [:artifact-memory-types
+  :catchup-digest
+  :catchup-lens
+  :code-index-seed
+  :contracts-providers
+  :done-archive-addon
+  :findings
+  :guard-broad-kill-preds
+  :guard-cold-test-preds
+  :guard-eval-write-preds
+  :guard-host-preds
+  :guard-idle-on-human-preds
+  :guard-plan-preds
+  :guard-project-scope-preds
+  :guard-question-at-stop-preds
+  :guard-rule-write-refresh
+  :guard-scope-indexed-preds
+  :guard-secret-preds
+  :guard-session-tools-preds
+  :guard-shell-search-preds
+  :guard-size-preds
+  :guard-test-jvm-preds
+  :guard-umbrella-worktree-preds
+  :guard-workflow-model-preds
+  :kanban-kg-enrichment
+  :kg-distill
+  :kgmem-default
+  :memory-activation
+  :memory-read-interceptors
+  :role-addon
+  :sealing-memory-writes
+  :smart-search-enrichment
+  :tool-artifact-verbs
+  :tool-friction
+  :working-memory
+  :wrap-lifecycle],
+ :bridge-keys
+ {:chroma
+  [:cleanup-expired
+   :embedding-configured?
+   :query-entries
+   :update-entry],
+  :crystal [:scope-eligible? :scope-tiers],
+  :decay [:apply-decay],
+  :duration [:calculate-expires :shift-duration],
+  :kg
+  [:add-edge
+   :check-edge-exists
+   :get-edges-by-relation
+   :get-edges-by-scope
+   :remove-edge
+   :update-edge-confidence],
+  :scope [:get-current-project-id :make-scope-tag :matches-scope?]}}

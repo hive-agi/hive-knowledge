@@ -1,0 +1,21 @@
+{:acronym ["solid-ddd" "solid" "ddd"],
+ :compound ["domain-driven-design"],
+ :empty nil,
+ :mixed
+ ["functional-programming"
+  "programming-cppb"
+  "fp"
+  "functional"
+  "programming"
+  "cppb"],
+ :nil nil,
+ :phrase ["stratified-design" "stratified" "design"],
+ :punctuation
+ ["onion-hexagonal"
+  "hexagonal-ports"
+  "ports-adapters"
+  "onion"
+  "hexagonal"
+  "ports"
+  "adapters"],
+ :stop-words []}

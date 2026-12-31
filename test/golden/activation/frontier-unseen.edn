@@ -1,0 +1,15 @@
+{:case-0 {:out [], :in ([] {:pinned #{}})},
+ :case-1
+ {:out [{:id "d"}],
+  :in ([{:id "d"}] {:pinned #{"b"}, :offered #{"c"}})},
+ :case-2 {:out [], :in ([] {:pinned #{}, :offered #{}})},
+ :case-3 {:out [{:id "a"}], :in ([{:id "a"}] {:offered #{"c"}})},
+ :case-4
+ {:out [{:id "c"} {:id "d"} {:id "b"} {:id "d"}],
+  :in ([{:id "c"} {:id "d"} {:id "b"} {:id "d"}] {:pinned #{}})},
+ :case-5
+ {:out [{:id "c"}], :in ([{:id "c"} {:id "a"}] {:pinned #{"a" "b"}})},
+ :case-6 {:out [{:id "b"}], :in ([{:id "b"}] {})},
+ :case-7
+ {:out [{:id "d"} {:id "a"} {:id "b"}],
+  :in ([{:id "d"} {:id "a"} {:id "b"}] {})}}

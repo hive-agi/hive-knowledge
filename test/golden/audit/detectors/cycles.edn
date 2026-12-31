@@ -1,0 +1,87 @@
+{:case-0 {:out [], :in {:cycles []}},
+ :case-1
+ {:out
+  [{:category :cycle,
+    :severity :error,
+    :location {:file nil, :line nil, :fn nil, :ns "a.x"},
+    :message "circular dependency: a.x <-> b.y",
+    :metric {:name "cycle-size", :value 2, :threshold 1}}],
+  :in {:cycles [#{a.x b.y}]}},
+ :case-2
+ {:out
+  [{:category :cycle,
+    :severity :error,
+    :location {:file nil, :line nil, :fn nil, :ns "b.y"},
+    :message "circular dependency: b.y <-> c.z <-> d.w",
+    :metric {:name "cycle-size", :value 3, :threshold 1}}
+   {:category :cycle,
+    :severity :error,
+    :location {:file nil, :line nil, :fn nil, :ns "c.z"},
+    :message "circular dependency: c.z <-> d.w",
+    :metric {:name "cycle-size", :value 2, :threshold 1}}],
+  :in {:cycles [#{c.z d.w b.y} #{c.z d.w}]}},
+ :case-3
+ {:out
+  [{:category :cycle,
+    :severity :error,
+    :location {:file nil, :line nil, :fn nil, :ns "d.w"},
+    :message "circular dependency: d.w",
+    :metric {:name "cycle-size", :value 1, :threshold 1}}
+   {:category :cycle,
+    :severity :error,
+    :location {:file nil, :line nil, :fn nil, :ns "a.x"},
+    :message "circular dependency: a.x <-> c.z <-> d.w",
+    :metric {:name "cycle-size", :value 3, :threshold 1}}],
+  :in {:cycles [#{d.w} #{c.z d.w a.x}]}},
+ :case-4
+ {:out
+  [{:category :cycle,
+    :severity :error,
+    :location {:file nil, :line nil, :fn nil, :ns "a.x"},
+    :message "circular dependency: a.x <-> b.y <-> c.z +(1 more)",
+    :metric {:name "cycle-size", :value 4, :threshold 1}}],
+  :in {:cycles [#{c.z d.w a.x b.y}]}},
+ :case-5
+ {:out
+  [{:category :cycle,
+    :severity :error,
+    :location {:file nil, :line nil, :fn nil, :ns "c.z"},
+    :message "circular dependency: c.z",
+    :metric {:name "cycle-size", :value 1, :threshold 1}}
+   {:category :cycle,
+    :severity :error,
+    :location {:file nil, :line nil, :fn nil, :ns "d.w"},
+    :message "circular dependency: d.w",
+    :metric {:name "cycle-size", :value 1, :threshold 1}}],
+  :in {:cycles [#{c.z} #{d.w}]}},
+ :case-6
+ {:out
+  [{:category :cycle,
+    :severity :error,
+    :location {:file nil, :line nil, :fn nil, :ns "c.z"},
+    :message "circular dependency: c.z",
+    :metric {:name "cycle-size", :value 1, :threshold 1}}
+   {:category :cycle,
+    :severity :error,
+    :location {:file nil, :line nil, :fn nil, :ns "a.x"},
+    :message "circular dependency: a.x <-> b.y <-> c.z +(1 more)",
+    :metric {:name "cycle-size", :value 4, :threshold 1}}
+   {:category :cycle,
+    :severity :error,
+    :location {:file nil, :line nil, :fn nil, :ns "a.x"},
+    :message "circular dependency: a.x <-> b.y <-> d.w",
+    :metric {:name "cycle-size", :value 3, :threshold 1}}],
+  :in {:cycles [#{c.z} #{c.z d.w a.x b.y} #{d.w a.x b.y}]}},
+ :case-7
+ {:out
+  [{:category :cycle,
+    :severity :error,
+    :location {:file nil, :line nil, :fn nil, :ns "a.x"},
+    :message "circular dependency: a.x <-> b.y <-> c.z +(1 more)",
+    :metric {:name "cycle-size", :value 4, :threshold 1}}
+   {:category :cycle,
+    :severity :error,
+    :location {:file nil, :line nil, :fn nil, :ns "a.x"},
+    :message "circular dependency: a.x <-> b.y",
+    :metric {:name "cycle-size", :value 2, :threshold 1}}],
+  :in {:cycles [#{c.z d.w a.x b.y} #{a.x b.y}]}}}

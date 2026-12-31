@@ -1,0 +1,8 @@
+{:case-0 {:out :clojure, :in "a/b.clj"},
+ :case-1 {:out :clojure, :in "q.cljc"},
+ :case-2 {:out :typescript, :in "z.tsx"},
+ :case-3 {:out :python, :in "y.py"},
+ :case-4 {:out :rust, :in "x.RS"},
+ :case-5 {:out :clojure, :in "q.cljc"},
+ :case-6 {:out :unknown, :in "README"},
+ :case-7 {:out :rust, :in "x.RS"}}

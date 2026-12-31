@@ -1,0 +1,12 @@
+{:abandoned
+ {"new" {:blocks {:synthesis "fresh"}, :enqueued-at 700001}},
+ :boundary
+ {"still-live" {:blocks {:context "old"}, :enqueued-at 100001},
+  "new" {:blocks {:synthesis "fresh"}, :enqueued-at 700001}},
+ :merge
+ {"new"
+  {:blocks {:context "first", :synthesis "second"},
+   :enqueued-at 700001}},
+ :no-other
+ {"live" {:blocks {:context "kept"}, :enqueued-at 700000},
+  "new" {:blocks {:synthesis "fresh"}, :enqueued-at 700001}}}

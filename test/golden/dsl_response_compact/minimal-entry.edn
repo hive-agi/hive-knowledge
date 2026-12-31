@@ -1,0 +1,19 @@
+{:case-0 {:out {:id "", :T "note"}, :in {:id "", :type "note"}},
+ :case-1
+ {:out {:id "6", :T "decision", :pv ""},
+  :in {:id "6", :type "decision", :content ""}},
+ :case-2
+ {:out {:id "", :T "decision", :t ["a7" "" ""]},
+  :in {:id "", :type "decision", :tags ["a7" "" ""]}},
+ :case-3 {:out {:id "4"}, :in {:id "4", :tags []}},
+ :case-4
+ {:out {:id "24b7", :T "decision", :t ["" "9O9" "u"]},
+  :in {:id "24b7", :type "decision", :tags ["" "9O9" "u"]}},
+ :case-5
+ {:out {:id "Uo", :T "decision", :t ["25E" ""]},
+  :in {:id "Uo", :type "decision", :tags ["25E" ""]}},
+ :case-6
+ {:out {:id "8", :pv "dX", :t ["K"]},
+  :in {:id "8", :content {:title "dX"}, :tags ["K"]}},
+ :case-7
+ {:out {:id "z5b", :pv "gZEjU"}, :in {:id "z5b", :content "gZEjU"}}}

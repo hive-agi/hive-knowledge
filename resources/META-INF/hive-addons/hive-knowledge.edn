@@ -1,0 +1,25 @@
+{:addon/id           "hive.knowledge"
+ :addon/kind         :addon
+ :addon/type         :native
+ :addon/init-ns      "hive-knowledge.init"
+ :addon/init-fn      "addon-ctor"
+ :addon/capabilities #{:tools :schema :health-reporting}
+ :addon/description  "Autopoietic ML layer for knowledge graph intelligence"
+
+ ;; The seams hive-knowledge opens. A provider fills one by declaring the
+ ;; point's :extension/capability in its own :addon/capabilities, and by
+ ;; registering itself in the named registry on init.
+ :addon/extension-points
+ [{:extension/capability  :guard-projections
+   :extension/summary     "How one harness projects a guard: a host joins the guard set by registering, never by editing a dispatch form."
+   :extension/port        "hive-spi.guard.ports/IGuardProjection"
+   :extension/registry    "hive-guard.core.registry/register!"
+   :extension/cardinality :cardinality/many
+   :extension/stability   :stability/stable}
+  {:extension/capability  :activation-rules
+   :extension/summary     "A rule deciding when memory activates, installed with its own id and cooldown."
+   :extension/registry    "hive-knowledge.activation.registry/register!"
+   :extension/cardinality :cardinality/many
+   :extension/stability   :stability/stable}]
+ :addon/maturity :stable
+ :addon/trust-class :foss}

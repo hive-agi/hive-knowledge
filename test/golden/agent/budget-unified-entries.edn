@@ -1,0 +1,139 @@
+{:case-0
+ {:out
+  {:conventions [],
+   :decisions [],
+   :snippets [],
+   :domain [],
+   :budget-used 0,
+   :budget-remaining 1,
+   :metadata
+   {:total-budget 1,
+    :total-tokens 0,
+    :remaining 1,
+    :counts {:conventions 0, :decisions 0, :snippets 0, :domain 0}}},
+  :in {:total-budget 1, :conventions [], :domain nil}},
+ :case-1
+ {:out
+  {:conventions [],
+   :decisions [],
+   :snippets [],
+   :domain [],
+   :budget-used 0,
+   :budget-remaining 1,
+   :metadata
+   {:total-budget 1,
+    :total-tokens 0,
+    :remaining 1,
+    :counts {:conventions 0, :decisions 0, :snippets 0, :domain 0}}},
+  :in
+  {:total-budget 1,
+   :conventions
+   [{:content "35d1t"}
+    {:content "4dD0"}
+    {:content "owX2MFk173Bc3jPC8bwx512EC90pP"}
+    {:content "6Z7J0fg4c67Nui43eg2v7zrXO0n46"}],
+   :decisions nil,
+   :snippets nil,
+   :domain [{:content "I1tBNou6Ua29Kx81hVhHkal"}]}},
+ :case-2
+ {:out
+  {:conventions [],
+   :decisions [],
+   :snippets [],
+   :domain [],
+   :budget-used 0,
+   :budget-remaining 0,
+   :metadata
+   {:total-budget 0,
+    :total-tokens 0,
+    :remaining 0,
+    :counts {:conventions 0, :decisions 0, :snippets 0, :domain 0}}},
+  :in
+  {:total-budget 0,
+   :conventions nil,
+   :snippets
+   [{:content "y2P7I5zYN1mfIS5y673CH8Pbw4KIX"}
+    {:content "un750gsxsNW"}
+    {:content "uBHtZ"}],
+   :domain nil}},
+ :case-3
+ {:out
+  {:conventions [],
+   :decisions [],
+   :snippets [],
+   :domain [],
+   :budget-used 0,
+   :budget-remaining 1,
+   :metadata
+   {:total-budget 1,
+    :total-tokens 0,
+    :remaining 1,
+    :counts {:conventions 0, :decisions 0, :snippets 0, :domain 0}}},
+  :in {:total-budget 1}},
+ :case-4
+ {:out
+  {:conventions [],
+   :decisions [],
+   :snippets [],
+   :domain [],
+   :budget-used 0,
+   :budget-remaining 1,
+   :metadata
+   {:total-budget 1,
+    :total-tokens 0,
+    :remaining 1,
+    :counts {:conventions 0, :decisions 0, :snippets 0, :domain 0}}},
+  :in {:total-budget 1, :conventions nil, :snippets nil}},
+ :case-5
+ {:out
+  {:conventions [],
+   :decisions [],
+   :snippets [],
+   :domain [],
+   :budget-used 0,
+   :budget-remaining 0,
+   :metadata
+   {:total-budget 0,
+    :total-tokens 0,
+    :remaining 0,
+    :counts {:conventions 0, :decisions 0, :snippets 0, :domain 0}}},
+  :in
+  {:total-budget 0,
+   :conventions nil,
+   :snippets [{:content "06"} {:content "103N8464G80MslU8vwJklgd4"}],
+   :domain []}},
+ :case-6
+ {:out
+  {:conventions [],
+   :decisions
+   [{:content "7m1lgactJA5wtZYL4ENA5qRa9"}
+    {:content "SpTc1sh0KaLZh13"}],
+   :snippets [],
+   :domain [],
+   :budget-used 11,
+   :budget-remaining 3,
+   :metadata
+   {:total-budget 14,
+    :total-tokens 11,
+    :remaining 3,
+    :counts {:conventions 0, :decisions 2, :snippets 0, :domain 0}}},
+  :in
+  {:total-budget 14,
+   :decisions
+   [{:content "7m1lgactJA5wtZYL4ENA5qRa9"}
+    {:content "SpTc1sh0KaLZh13"}],
+   :domain [{:content "gnhfL7k1o5c4OKC9q072n3A9MYhbW1"}]}},
+ :case-7
+ {:out
+  {:conventions [],
+   :decisions [],
+   :snippets [],
+   :domain [],
+   :budget-used 0,
+   :budget-remaining 2,
+   :metadata
+   {:total-budget 2,
+    :total-tokens 0,
+    :remaining 2,
+    :counts {:conventions 0, :decisions 0, :snippets 0, :domain 0}}},
+  :in {:total-budget 2, :decisions nil, :snippets []}}}

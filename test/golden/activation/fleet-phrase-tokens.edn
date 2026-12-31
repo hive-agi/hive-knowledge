@@ -1,0 +1,15 @@
+{:case-0 {:out #{}, :in ("")},
+ :case-1
+ {:out #{"vu3w5kszsx1p2gb18rdg"}, :in ("Vu3W5KSzsX1P2Gb18RDg")},
+ :case-2 {:out #{"frr20r"}, :in ("fRR20r")},
+ :case-3 {:out #{"j6pe9ek2rf3s"}, :in ("j6pE9eK2RF3s")},
+ :case-4
+ {:out #{"hive" "website" "crawl" "into"},
+  :in ("Crawl a website into hive")},
+ :case-5
+ {:out #{"hive" "website" "crawl" "into"},
+  :in ("Crawl a website into hive")},
+ :case-6
+ {:out #{"property-based" "based" "property" "tests"},
+  :in ("property-based tests")},
+ :case-7 {:out #{}, :in ("")}}

@@ -1,0 +1,72 @@
+{:case-0
+ {:out {:sync? true, :reason :ready},
+  :in
+  {:project-id "q",
+   :root "/r",
+   :now-ms 0,
+   :last-sync-ms nil,
+   :min-interval-ms 2,
+   :enabled? true}},
+ :case-1
+ {:out {:sync? false, :reason :no-root},
+  :in
+  {:project-id "q",
+   :root "",
+   :now-ms 0,
+   :last-sync-ms 1,
+   :min-interval-ms 2,
+   :enabled? true}},
+ :case-2
+ {:out {:sync? false, :reason :no-root},
+  :in
+  {:project-id "p",
+   :root "",
+   :now-ms 0,
+   :last-sync-ms 1,
+   :min-interval-ms 2,
+   :enabled? true}},
+ :case-3
+ {:out {:sync? false, :reason :disabled},
+  :in
+  {:project-id "",
+   :root nil,
+   :now-ms 0,
+   :last-sync-ms nil,
+   :min-interval-ms 2,
+   :enabled? false}},
+ :case-4
+ {:out {:sync? false, :reason :disabled},
+  :in
+  {:project-id "p",
+   :root "",
+   :now-ms 3,
+   :last-sync-ms 1,
+   :min-interval-ms 2,
+   :enabled? false}},
+ :case-5
+ {:out {:sync? false, :reason :no-root},
+  :in
+  {:project-id "p",
+   :root "",
+   :now-ms 13,
+   :last-sync-ms 1,
+   :min-interval-ms 8,
+   :enabled? true}},
+ :case-6
+ {:out {:sync? false, :reason :no-project},
+  :in
+  {:project-id "",
+   :root nil,
+   :now-ms 9,
+   :last-sync-ms nil,
+   :min-interval-ms 4,
+   :enabled? true}},
+ :case-7
+ {:out {:sync? false, :reason :disabled},
+  :in
+  {:project-id "q",
+   :root nil,
+   :now-ms 0,
+   :last-sync-ms 4,
+   :min-interval-ms 1,
+   :enabled? false}}}

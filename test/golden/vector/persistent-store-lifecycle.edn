@@ -1,0 +1,27 @@
+{:flush {:flushed true},
+ :delete-a {:deleted true},
+ :insert-dup {:inserted false, :reason "External id already exists"},
+ :insert-b {:inserted true},
+ :fresh-insert {:inserted false, :reason "index-not-initialized"},
+ :fresh-search [],
+ :count-after-delete 1,
+ :search [{:id "a", :distance 0.0} {:id "b", :distance 2.0}],
+ :delete-absent {:deleted true},
+ :insert-a {:inserted true},
+ :fresh-flush {:flushed false, :reason "index-not-initialized"},
+ :count-after-absent 0,
+ :insert-wrong-dim
+ {:inserted false,
+  :reason "Vector dimension mismatch: expected 3, got 2"},
+ :stats
+ {:initialized? true,
+  :count 0,
+  :dim 3,
+  :capacity 1000,
+  :backend :memory},
+ :fresh-stats
+ {:initialized? false,
+  :count 0,
+  :dim 384,
+  :capacity 100000,
+  :backend :unknown}}

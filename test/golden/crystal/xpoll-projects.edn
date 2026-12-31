@@ -1,0 +1,14 @@
+{:case-0 {:out #{}, :in ({:tags []})},
+ :case-1 {:out #{}, :in ({:tags ["other"]})},
+ :case-2
+ {:out #{"a" "c"},
+  :in ({:tags ["xpoll:project:c" "xpoll:project:a"]})},
+ :case-3
+ {:out #{"a" "b"},
+  :in ({:tags ["xpoll:project:a" "xpoll:project:b"]})},
+ :case-4 {:out #{"a"}, :in ({:tags ["xpoll:project:a"]})},
+ :case-5 {:out #{"c"}, :in ({:tags ["other" "xpoll:project:c"]})},
+ :case-6
+ {:out #{"b" "c"},
+  :in ({:tags ["xpoll:project:b" "session:x" "xpoll:project:c"]})},
+ :case-7 {:out #{"c"}, :in ({:tags ["session:x" "xpoll:project:c"]})}}

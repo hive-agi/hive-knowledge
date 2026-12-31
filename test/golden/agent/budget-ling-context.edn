@@ -1,0 +1,80 @@
+{:case-0
+ {:out
+  {:preset "ywvj",
+   :axioms "",
+   :context "",
+   :history "",
+   :metadata {:total-budget 1, :total-tokens 1, :remaining 0}},
+  :in {:total-budget 1, :preset "ywvjf465C", :history nil}},
+ :case-1
+ {:out
+  {:preset "12ot",
+   :axioms "",
+   :context "",
+   :history "",
+   :metadata {:total-budget 1, :total-tokens 1, :remaining 0}},
+  :in
+  {:total-budget 1,
+   :preset "12otx5d0tNdOX9ow59OjuT7RPTpD6oZa1FAQsRgf99si092D8dZmR3eW",
+   :axioms nil,
+   :context nil,
+   :history "66npR80FUIxG81K"}},
+ :case-2
+ {:out
+  {:preset "",
+   :axioms "",
+   :context "",
+   :history "",
+   :metadata {:total-budget 0, :total-tokens 0, :remaining 0}},
+  :in
+  {:total-budget 0,
+   :preset nil,
+   :context "aO7Eh31tEZoqqQJKqd7LtcublD6j765fkYcMc9G17k",
+   :history nil}},
+ :case-3
+ {:out
+  {:preset "",
+   :axioms "",
+   :context "",
+   :history "",
+   :metadata {:total-budget 1, :total-tokens 0, :remaining 1}},
+  :in {:total-budget 1}},
+ :case-4
+ {:out
+  {:preset "",
+   :axioms "",
+   :context "",
+   :history "",
+   :metadata {:total-budget 1, :total-tokens 0, :remaining 1}},
+  :in {:total-budget 1, :preset nil, :context nil}},
+ :case-5
+ {:out
+  {:preset "",
+   :axioms "",
+   :context "",
+   :history "",
+   :metadata {:total-budget 0, :total-tokens 0, :remaining 0}},
+  :in
+  {:total-budget 0,
+   :preset nil,
+   :context "25fpvglCW8Kv3594AoLPOy6lJuhwKaLQO",
+   :history "b93Ua8yYQ8a"}},
+ :case-6
+ {:out
+  {:preset "",
+   :axioms "dMeY5Wb4jVF56tw3SZoHR2Vd",
+   :context "",
+   :history "Fyok4kfd76jjl097q",
+   :metadata {:total-budget 14, :total-tokens 11, :remaining 3}},
+  :in
+  {:total-budget 14,
+   :axioms "dMeY5Wb4jVF56tw3SZoHR2Vd",
+   :history "Fyok4kfd76jjl097q"}},
+ :case-7
+ {:out
+  {:preset "",
+   :axioms "",
+   :context "Xf6eA",
+   :history "",
+   :metadata {:total-budget 2, :total-tokens 2, :remaining 0}},
+  :in {:total-budget 2, :axioms nil, :context "Xf6eA"}}}

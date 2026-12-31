@@ -1,0 +1,10 @@
+;; DERIVED rename — no :proposed / :lowered bodies are supplied. The harness
+;; computes :lowered from before/ source via rewrite-clj (homoiconic lowering):
+;; read code as data, rename the symbol token at the def + every same-file
+;; caller, render losslessly. This pins DERIVATION, not plumbing.
+{:action {:adt/type    :Action
+          :adt/variant :action/rename-symbol
+          :qn          "shop.orders/normalize"
+          :new-name    "canonicalize"}
+ :derive :rename
+ :ctx {:file-of {"shop.orders/normalize" "src/shop/orders.clj"}}}

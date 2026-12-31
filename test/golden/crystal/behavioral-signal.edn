@@ -1,0 +1,20 @@
+{:case-0 {:out nil, :in []},
+ :case-1 {:out true, :in [{:context :behavioral-failure}]},
+ :case-2
+ {:out nil,
+  :in [{:context :cross-project} {:context :wrap-structural}]},
+ :case-3
+ {:out nil,
+  :in [{:context :catchup-structural} {:context :explicit-reference}]},
+ :case-4 {:out nil, :in [{:context :catchup-structural}]},
+ :case-5
+ {:out true,
+  :in [{:context :behavioral-failure} {:context :cross-session}]},
+ :case-6
+ {:out true,
+  :in
+  [{:context :explicit-reference}
+   {:context :behavioral-success}
+   {:context :user-feedback}]},
+ :case-7
+ {:out nil, :in [{:context :user-feedback} {:context :cross-session}]}}

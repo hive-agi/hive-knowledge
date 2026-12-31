@@ -1,0 +1,26 @@
+;; The harness Grep/Glob carto-first pair, proposed for the guard-rule block of
+;; an earlier design decision: deny a source search where carto has the
+;; tree indexed (it can answer), warn where it has not (scan first). The
+;; coordinator applies this block to memory; tests read this copy.
+;;
+;; Only :passes examples: the engine drops a rule whose own examples fail at
+;; load, and whether a search FIRES depends on the machine's manifests and
+;; carto index. A search narrowed to non-source files passes everywhere.
+[#:rule{:id :guard/carto-first-no-harness-search-of-indexed-tree,
+        :phases #{:pre-tool},
+        :match #:match{:tool ["Grep" "Glob"], :pred :pred/scope-indexed},
+        :verdict :deny,
+        :examples
+        {:passes [#:tool{:name "Grep", :input {:pattern "defn", :glob "*.md"}}
+                  #:tool{:name "Grep", :input {:pattern "defn", :type "yaml"}}
+                  #:tool{:name "Glob", :input {:pattern "**/*.edn"}}]},
+        :reason
+        "this Grep/Glob searches SOURCE in a tree carto has already indexed, so carto can answer it with qualified names instead of string hits: mcp__hive__code `carto search` / `carto multi-search` for a name or phrase, `carto_refs` / `carto_callers` / `carto_callees` for who uses a symbol, `structural-grep` for a code shape, `carto ns` for a namespace surface. A search narrowed to non-source files (glob *.md, type yaml) is not matched, and neither is a tree carto has not indexed. If mcp__hive__code is not callable, load it with ToolSearch \"select:mcp__hive__code\"; never substitute a shell search."}
+ #:rule{:id :guard/carto-first-harness-search-of-unindexed-tree,
+        :phases #{:pre-tool},
+        :match #:match{:tool ["Grep" "Glob"], :pred :pred/scope-unindexed},
+        :verdict :warn,
+        :examples
+        {:passes [#:tool{:name "Grep", :input {:pattern "defn", :glob "*.md"}}]},
+        :reason
+        "this Grep/Glob searches SOURCE in a project carto has NOT indexed, so carto cannot answer it yet and the search goes through. Index it once with mcp__hive__code `carto auto --directory <repo>`; after that the same search is refused in favour of `carto search` / `carto_refs` / `carto_callers`."}]

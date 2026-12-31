@@ -1,0 +1,26 @@
+{:case-0 {:out false, :in ({} #:constraint{:forbid {}})},
+ :case-1 {:out true, :in ({:desc :a} {:other 1})},
+ :case-2
+ {:out false,
+  :in ({} #:constraint{:when {}, :then {:carto :a, :desc :b}})},
+ :case-3
+ {:out true,
+  :in
+  ({:desc :a}
+   #:constraint{:when {:schema :b, :carto :b},
+                :then {:carto :a, :desc :b, :schema :a}})},
+ :case-4
+ {:out false,
+  :in
+  ({:carto :b, :schema :a, :desc :b}
+   #:constraint{:when {}, :then {:carto :a, :schema :a, :desc :a}})},
+ :case-5
+ {:out true,
+  :in
+  ({:schema :b, :carto :b}
+   #:constraint{:when {:carto :a, :desc :a}, :then {}})},
+ :case-6
+ {:out true, :in ({:desc :b} #:constraint{:forbid {:schema :a}})},
+ :case-7
+ {:out false,
+  :in ({:desc :b, :schema :a, :carto :a} #:constraint{:forbid {}})}}

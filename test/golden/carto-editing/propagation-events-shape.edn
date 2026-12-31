@@ -1,0 +1,18 @@
+{:event-count 3,
+ :event-types
+ [:carto/snippet-stale :carto/edges-dirty :carto/impact-warning],
+ :snippet-stale-keys #{:changed-forms :file :project-id},
+ :edges-dirty-keys
+ #{:old-sigs :file :new-sigs :changed-fns :project-id},
+ :impact-warning-keys #{:caller-count :file :changed-fns :project-id},
+ :snippet-stale-data
+ {:file-type :string,
+  :changed-forms-type :vector,
+  :changed-forms-count 1,
+  :project-id-type :string},
+ :edges-dirty-data
+ {:file-type :string,
+  :changed-fns-type :vector,
+  :old-sigs-type :map,
+  :new-sigs-type :map,
+  :project-id-type :string}}

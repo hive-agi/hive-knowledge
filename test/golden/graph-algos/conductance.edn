@@ -1,0 +1,35 @@
+{:cohesive
+ {:phi {"S1" 0.142857},
+  :all-in-range? true,
+  :covers-inputs? true,
+  :flip-invariant? true},
+ :disjoint
+ {:phi {"S1" 0.142857, "S2" 0.142857},
+  :all-in-range? true,
+  :covers-inputs? true,
+  :flip-invariant? true},
+ :empty
+ {:phi {},
+  :all-in-range? true,
+  :covers-inputs? true,
+  :flip-invariant? true},
+ :empty-members
+ {:phi {"SE" nil},
+  :all-in-range? true,
+  :covers-inputs? true,
+  :flip-invariant? true},
+ :leaky
+ {:phi {"S3" 0.5},
+  :all-in-range? true,
+  :covers-inputs? true,
+  :flip-invariant? true},
+ :overlapping
+ {:phi {"S1" 0.142857, "S3" 0.5},
+  :all-in-range? true,
+  :covers-inputs? true,
+  :flip-invariant? true},
+ :whole-graph
+ {:phi {"SW" nil},
+  :all-in-range? true,
+  :covers-inputs? true,
+  :flip-invariant? true}}

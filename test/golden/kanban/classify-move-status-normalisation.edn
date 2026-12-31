@@ -1,0 +1,10 @@
+{:blank [:move/none nil],
+ :empty [:move/none nil],
+ :keyword-doing-ep [:move/cascade :task/doing],
+ :keyword-done [:move/done-history nil],
+ :keyword-review [:move/standard :task/review],
+ :keyword-todo [:move/standard :task/todo],
+ :keyword-unknown [:move/standard :task/bogus],
+ :nil [:move/none nil],
+ :qualified-todo [:move/standard :task/todo],
+ :string-todo [:move/standard :task/todo]}

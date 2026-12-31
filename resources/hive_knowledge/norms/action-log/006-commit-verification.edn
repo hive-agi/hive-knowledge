@@ -1,0 +1,5 @@
+{:tx-data
+ [{:db/ident       :commit/verification-edn
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "pr-str of the behaviour-verification verdict (av/classify or the merge-gate verdict) that allowed this commit; the string nil when no oracle ran. Persisted so the stamp survives reload and is queryable (CARTO-RBT-B0b)."}]}

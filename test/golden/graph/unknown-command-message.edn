@@ -1,0 +1,8 @@
+{:absent
+ "Unknown kg command ''. Use command=\"help\" to list all commands.",
+ :no-hint
+ "Unknown kg command 'zzz'. Use command=\"help\" to list all commands.",
+ :two-hints
+ "Unknown kg command 'stat'. Did you mean: stats, path? Use command=\"help\" to list all commands.",
+ :with-hint
+ "Unknown kg command 'nieghbors'. Did you mean: neighbors? Use command=\"help\" to list all commands."}

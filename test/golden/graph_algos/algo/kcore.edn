@@ -1,0 +1,7 @@
+{:clique-4
+ {:coreness {"A" 3, "B" 3, "C" 3, "D" 3}, :degeneracy 3, :nodes 4},
+ :line
+ {:coreness {"A" 1, "B" 1, "C" 1, "D" 1}, :degeneracy 1, :nodes 4},
+ :empty {:coreness {}, :degeneracy 0, :nodes 0},
+ :k2-of-clique #{"C" "B" "A" "D"},
+ :k1-of-line #{"C" "B" "A" "D"}}

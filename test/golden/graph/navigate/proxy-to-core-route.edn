@@ -1,0 +1,5 @@
+{:edge "handle-kg-add-edge",
+ :keyword "handle-kg-impact-analysis",
+ :path "handle-kg-find-path",
+ :stats "handle-kg-stats",
+ :unmapped :unavailable}

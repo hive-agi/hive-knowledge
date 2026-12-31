@@ -1,0 +1,36 @@
+{:case-0 {:out [], :in (nil "p1" nil)},
+ :case-1 {:out [], :in ([] "p2" ["a2"])},
+ :case-2 {:out [], :in (nil "p2" [])},
+ :case-3 {:out [], :in (nil nil ["a2"])},
+ :case-4
+ {:out
+  [{:a nil,
+    :event-type "",
+    :m nil,
+    :task "8",
+    :t "dEou",
+    :project-id nil,
+    :p nil}
+   {:agent-id "", :e :ans, :message "wqA2", :m "", :t nil, :p nil}],
+  :in
+  ([{:a nil,
+     :event-type "",
+     :m nil,
+     :task "8",
+     :t "dEou",
+     :project-id nil,
+     :p nil}
+    {:agent-id "", :e :ans, :message "wqA2", :m "", :t nil, :p nil}
+    {:agent-id nil,
+     :a "y",
+     :event-type nil,
+     :e "08",
+     :message nil,
+     :m nil,
+     :task "k",
+     :p "ot9"}]
+   "p2"
+   nil)},
+ :case-5 {:out [], :in (nil "p2" nil)},
+ :case-6 {:out [], :in (nil nil nil)},
+ :case-7 {:out [], :in (nil nil nil)}}

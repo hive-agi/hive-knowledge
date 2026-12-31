@@ -1,0 +1,10 @@
+{:eq-nil [{:old "(= nil x)", :new "(nil? x)"}],
+ :if-not-of-not [{:old "(if (not p) 1 2)", :new "(if-not p 1 2)"}],
+ :into-vec-filter
+ [{:old "(into [] (filter even? [1 2 3]))",
+   :new "(filterv even? [1 2 3])"}],
+ :into-vec-map
+ [{:old "(into [] (map inc [1 2 3]))", :new "(mapv inc [1 2 3])"}],
+ :no-match-cross-recipe [],
+ :not-nil-pred [{:old "(not (nil? y))", :new "(some? y)"}],
+ :when-not-of-not [{:old "(when (not p) :x)", :new "(when-not p :x)"}]}

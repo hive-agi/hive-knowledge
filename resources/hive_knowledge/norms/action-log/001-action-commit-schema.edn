@@ -1,0 +1,63 @@
+{:tx-data
+ [{:db/ident       :commit/id
+   :db/valueType   :db.type/string
+   :db/unique      :db.unique/identity
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Unique action-commit ID (UUID string)"}
+
+  {:db/ident       :commit/parent-id
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/index       true
+   :db/doc         "Parent commit ID; empty string for a root commit (the undo-tree edge)"}
+
+  {:db/ident       :commit/timestamp
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Wall-clock instant the commit was applied"}
+
+  {:db/ident       :commit/applied?
+   :db/valueType   :db.type/boolean
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Whether the forward patch is currently applied on disk"}
+
+  {:db/ident       :commit/reverted?
+   :db/valueType   :db.type/boolean
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Whether this commit's effect has been undone/reverted"}
+
+  {:db/ident       :commit/action-edn
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "pr-str of the Action value (intent)"}
+
+  {:db/ident       :commit/patch-edn
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "pr-str of the forward CartoPatch"}
+
+  {:db/ident       :commit/inverse-edn
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "pr-str of the inverse CartoPatch (nil when pre-state was unavailable)"}
+
+  {:db/ident       :commit/conformal-edn
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "pr-str of the conformal-delta map"}
+
+  {:db/ident       :commit/snapshot-edn
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "pr-str of the pre-edit {path -> content} snapshot of touched files"}
+
+  {:db/ident       :log/head
+   :db/valueType   :db.type/string
+   :db/unique      :db.unique/identity
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Singleton head-pointer entity key (constant \"singleton\")"}
+
+  {:db/ident       :log/head-commit-id
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Current HEAD commit ID; empty string when the log is empty"}]}

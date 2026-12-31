@@ -1,0 +1,8 @@
+{:blank-both [],
+ :content-only [{:content "## Completed: x"}],
+ :empty [],
+ :mixed [{:title "A"} {:content "B"}],
+ :nil-input [],
+ :title-only
+ [{:id "t1", :title "Fix auth bug"}
+  {:id "t2", :title "Add validation"}]}

@@ -1,0 +1,432 @@
+{:case-0
+ {:out
+  {:role :child-ling,
+   :phases
+   [{:id :silence,
+     :allowed-tools
+     #{"read_file"
+       "kondo_lint"
+       "cider_doc"
+       "magit_status"
+       "glob_files"
+       "magit_diff"
+       "cider_complete"
+       "grep"
+       "magit_log"
+       "scc"
+       "magit_branches"
+       "cider_info"
+       "kondo_analyze"},
+     :denied-tools
+     #{"hivemind_status"
+       "hivemind_shout"
+       "spawn_agent"
+       "bash"
+       "magit_stage"
+       "file_write"
+       "magit_push"
+       "magit_fetch"
+       "spawn_ling"
+       "kanban"
+       "magit_commit"
+       "magit_pull"
+       "session"
+       "hivemind_ask"},
+     :description "Observe — read-only, no coordination"}
+    {:id :abstract,
+     :allowed-tools
+     #{"read_file"
+       "kondo_lint"
+       "cider_doc"
+       "kg_impact"
+       "magit_status"
+       "glob_files"
+       "kg_traverse"
+       "magit_diff"
+       "memory_search"
+       "cider_complete"
+       "grep"
+       "magit_log"
+       "scc"
+       "memory_query"
+       "kg_context"
+       "magit_branches"
+       "memory_add"
+       "cider_info"
+       "kondo_analyze"},
+     :denied-tools
+     #{"spawn_agent"
+       "bash"
+       "magit_stage"
+       "file_write"
+       "magit_push"
+       "magit_fetch"
+       "spawn_ling"
+       "magit_commit"
+       "magit_pull"},
+     :description "Synthesize — memory + KG, no writes"}
+    {:id :act,
+     :allowed-tools
+     #{"read_file"
+       "kondo_lint"
+       "cider_doc"
+       "kg_impact"
+       "magit_status"
+       "glob_files"
+       "kg_traverse"
+       "magit_diff"
+       "memory_search"
+       "cider_complete"
+       "grep"
+       "cider_eval_silent"
+       "magit_log"
+       "file_write"
+       "scc"
+       "memory_query"
+       "clojure_eval"
+       "cider_eval"
+       "kg_context"
+       "magit_branches"
+       "memory_add"
+       "cider_info"
+       "kondo_analyze"},
+     :denied-tools
+     #{"spawn_agent"
+       "bash"
+       "magit_stage"
+       "magit_push"
+       "magit_fetch"
+       "spawn_ling"
+       "magit_commit"
+       "magit_pull"},
+     :description "Act — write files + eval, no spawn/bash/git-push"}],
+   :budget {:max-turns 30},
+   :immutable-prohibitions #{"spawn_agent" "bash" "spawn_ling"},
+   :description
+   "Child-ling: subset of parent, no spawn, no destructive"},
+  :in :child-ling},
+ :case-1 {:out nil, :in :.},
+ :case-2 {:out nil, :in :.r},
+ :case-3 {:out nil, :in :?},
+ :case-4
+ {:out
+  {:role :coordinator,
+   :phases
+   [{:id :unrestricted,
+     :allowed-tools
+     #{"read_file"
+       "kondo_lint"
+       "cider_doc"
+       "hivemind_status"
+       "kg_impact"
+       "magit_status"
+       "glob_files"
+       "kg_traverse"
+       "magit_diff"
+       "hivemind_shout"
+       "memory_search"
+       "spawn_agent"
+       "bash"
+       "cider_complete"
+       "grep"
+       "magit_stage"
+       "cider_eval_silent"
+       "magit_log"
+       "file_write"
+       "scc"
+       "magit_push"
+       "memory_query"
+       "clojure_eval"
+       "magit_fetch"
+       "spawn_ling"
+       "kanban"
+       "magit_commit"
+       "magit_pull"
+       "cider_eval"
+       "kg_context"
+       "session"
+       "magit_branches"
+       "memory_add"
+       "hivemind_ask"
+       "cider_info"
+       "kondo_analyze"},
+     :denied-tools #{},
+     :description
+     "Full unrestricted access — human-in-the-loop oversight"}],
+   :budget {:max-turns 200},
+   :immutable-prohibitions #{},
+   :description "Coordinator: full tool access, human-in-the-loop"},
+  :in :coordinator},
+ :case-5
+ {:out
+  {:role :coordinator,
+   :phases
+   [{:id :unrestricted,
+     :allowed-tools
+     #{"read_file"
+       "kondo_lint"
+       "cider_doc"
+       "hivemind_status"
+       "kg_impact"
+       "magit_status"
+       "glob_files"
+       "kg_traverse"
+       "magit_diff"
+       "hivemind_shout"
+       "memory_search"
+       "spawn_agent"
+       "bash"
+       "cider_complete"
+       "grep"
+       "magit_stage"
+       "cider_eval_silent"
+       "magit_log"
+       "file_write"
+       "scc"
+       "magit_push"
+       "memory_query"
+       "clojure_eval"
+       "magit_fetch"
+       "spawn_ling"
+       "kanban"
+       "magit_commit"
+       "magit_pull"
+       "cider_eval"
+       "kg_context"
+       "session"
+       "magit_branches"
+       "memory_add"
+       "hivemind_ask"
+       "cider_info"
+       "kondo_analyze"},
+     :denied-tools #{},
+     :description
+     "Full unrestricted access — human-in-the-loop oversight"}],
+   :budget {:max-turns 200},
+   :immutable-prohibitions #{},
+   :description "Coordinator: full tool access, human-in-the-loop"},
+  :in :coordinator},
+ :case-6
+ {:out
+  {:role :ling,
+   :phases
+   [{:id :silence,
+     :allowed-tools
+     #{"read_file"
+       "kondo_lint"
+       "cider_doc"
+       "hivemind_status"
+       "magit_status"
+       "glob_files"
+       "magit_diff"
+       "hivemind_shout"
+       "cider_complete"
+       "grep"
+       "magit_log"
+       "scc"
+       "kanban"
+       "session"
+       "magit_branches"
+       "hivemind_ask"
+       "cider_info"
+       "kondo_analyze"},
+     :denied-tools
+     #{"spawn_agent"
+       "bash"
+       "magit_stage"
+       "file_write"
+       "magit_push"
+       "magit_fetch"
+       "spawn_ling"
+       "magit_commit"
+       "magit_pull"},
+     :description
+     "Observe quietly — read files, query memory, traverse KG"}
+    {:id :abstract,
+     :allowed-tools
+     #{"read_file"
+       "kondo_lint"
+       "cider_doc"
+       "hivemind_status"
+       "kg_impact"
+       "magit_status"
+       "glob_files"
+       "kg_traverse"
+       "magit_diff"
+       "hivemind_shout"
+       "memory_search"
+       "cider_complete"
+       "grep"
+       "magit_log"
+       "scc"
+       "memory_query"
+       "kanban"
+       "kg_context"
+       "session"
+       "magit_branches"
+       "memory_add"
+       "hivemind_ask"
+       "cider_info"
+       "kondo_analyze"},
+     :denied-tools
+     #{"spawn_agent"
+       "bash"
+       "magit_stage"
+       "file_write"
+       "magit_push"
+       "magit_fetch"
+       "spawn_ling"
+       "magit_commit"
+       "magit_pull"},
+     :description
+     "Synthesize observations into a plan — memory + KG access"}
+    {:id :act,
+     :allowed-tools
+     #{"read_file"
+       "kondo_lint"
+       "cider_doc"
+       "hivemind_status"
+       "kg_impact"
+       "magit_status"
+       "glob_files"
+       "kg_traverse"
+       "magit_diff"
+       "hivemind_shout"
+       "memory_search"
+       "bash"
+       "cider_complete"
+       "grep"
+       "magit_stage"
+       "cider_eval_silent"
+       "magit_log"
+       "file_write"
+       "scc"
+       "magit_push"
+       "memory_query"
+       "clojure_eval"
+       "magit_fetch"
+       "kanban"
+       "magit_commit"
+       "magit_pull"
+       "cider_eval"
+       "kg_context"
+       "session"
+       "magit_branches"
+       "memory_add"
+       "hivemind_ask"
+       "cider_info"
+       "kondo_analyze"},
+     :denied-tools #{"spawn_agent" "spawn_ling"},
+     :description
+     "Execute the plan with full tool access minus spawn"}],
+   :budget {:max-turns 50},
+   :immutable-prohibitions #{"spawn_agent" "spawn_ling"},
+   :description "Ling: SAA-phased execution, no spawning capability"},
+  :in :ling},
+ :case-7
+ {:out
+  {:role :child-ling,
+   :phases
+   [{:id :silence,
+     :allowed-tools
+     #{"read_file"
+       "kondo_lint"
+       "cider_doc"
+       "magit_status"
+       "glob_files"
+       "magit_diff"
+       "cider_complete"
+       "grep"
+       "magit_log"
+       "scc"
+       "magit_branches"
+       "cider_info"
+       "kondo_analyze"},
+     :denied-tools
+     #{"hivemind_status"
+       "hivemind_shout"
+       "spawn_agent"
+       "bash"
+       "magit_stage"
+       "file_write"
+       "magit_push"
+       "magit_fetch"
+       "spawn_ling"
+       "kanban"
+       "magit_commit"
+       "magit_pull"
+       "session"
+       "hivemind_ask"},
+     :description "Observe — read-only, no coordination"}
+    {:id :abstract,
+     :allowed-tools
+     #{"read_file"
+       "kondo_lint"
+       "cider_doc"
+       "kg_impact"
+       "magit_status"
+       "glob_files"
+       "kg_traverse"
+       "magit_diff"
+       "memory_search"
+       "cider_complete"
+       "grep"
+       "magit_log"
+       "scc"
+       "memory_query"
+       "kg_context"
+       "magit_branches"
+       "memory_add"
+       "cider_info"
+       "kondo_analyze"},
+     :denied-tools
+     #{"spawn_agent"
+       "bash"
+       "magit_stage"
+       "file_write"
+       "magit_push"
+       "magit_fetch"
+       "spawn_ling"
+       "magit_commit"
+       "magit_pull"},
+     :description "Synthesize — memory + KG, no writes"}
+    {:id :act,
+     :allowed-tools
+     #{"read_file"
+       "kondo_lint"
+       "cider_doc"
+       "kg_impact"
+       "magit_status"
+       "glob_files"
+       "kg_traverse"
+       "magit_diff"
+       "memory_search"
+       "cider_complete"
+       "grep"
+       "cider_eval_silent"
+       "magit_log"
+       "file_write"
+       "scc"
+       "memory_query"
+       "clojure_eval"
+       "cider_eval"
+       "kg_context"
+       "magit_branches"
+       "memory_add"
+       "cider_info"
+       "kondo_analyze"},
+     :denied-tools
+     #{"spawn_agent"
+       "bash"
+       "magit_stage"
+       "magit_push"
+       "magit_fetch"
+       "spawn_ling"
+       "magit_commit"
+       "magit_pull"},
+     :description "Act — write files + eval, no spawn/bash/git-push"}],
+   :budget {:max-turns 30},
+   :immutable-prohibitions #{"spawn_agent" "bash" "spawn_ling"},
+   :description
+   "Child-ling: subset of parent, no spawn, no destructive"},
+  :in :child-ling}}

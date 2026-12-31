@@ -1,0 +1,4 @@
+{:first :written,
+ :second :unchanged,
+ :empty {:status :noop, :ns-count 0, :fn-count 0},
+ :fns 6}

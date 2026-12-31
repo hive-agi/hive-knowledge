@@ -1,0 +1,8 @@
+{:case-0 {:out [], :in ({} {})},
+ :case-1 {:out [], :in ({:depth nil} {:forms [{}]})},
+ :case-2 {:out [], :in ({} {})},
+ :case-3 {:out [], :in ({} {:forms []})},
+ :case-4 {:out [], :in ({:depth :medium} {})},
+ :case-5 {:out [], :in ({} {})},
+ :case-6 {:out [], :in ({} {})},
+ :case-7 {:out [], :in ({} {})}}

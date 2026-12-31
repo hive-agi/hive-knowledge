@@ -1,0 +1,11 @@
+{:none
+ "(ns demo (:require [clojure.string :as str]))\n;; plain comment\n;;; doc comment\n(defn f\n  \"doc\"\n  [x]\n  (let [y (inc x)]\n    (* y 2)))\n(comment\n  (f 1))\n#_(def ignored 1)\n(def k 42)",
+ :minimal
+ "(ns demo (:require [clojure.string :as str]))\n;;; doc comment\n(defn f\n  \"doc\"\n  [x]\n  (let [y (inc x)]\n    (* y 2)))\n(def k 42)",
+ :aggressive
+ "(ns demo (:require [clojure.string :as str]))\n(defn f\n    ; ... implementation\n(def k 42)",
+ :truncated
+ "(ns demo (:require [clojure.string :as str]))\n;; plain comment\n    ; ... 8 lines omitted\n(defn f\n(def k 42)\n; ... total: 12 lines",
+ :auto
+ "(ns demo (:require [clojure.string :as str]))\n;; plain comment\n;;; doc comment\n(defn f\n  \"doc\"\n  [x]\n  (let [y (inc x)]\n    (* y 2)))\n(comment\n  (f 1))\n#_(def ignored 1)\n(def k 42)",
+ :rust "fn main() {}"}

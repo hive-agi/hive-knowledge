@@ -1,0 +1,21 @@
+{:line
+ {:scores {"A" 0.0, "B" 2.0, "C" 2.0, "D" 0.0},
+  :nodes 4,
+  :samples 4,
+  :exact? true,
+  :parallelism 4,
+  :normalize? false},
+ :star
+ {:scores {"hub" 12.0, "a" 0.0, "b" 0.0, "c" 0.0, "d" 0.0},
+  :nodes 5,
+  :samples 5,
+  :exact? true,
+  :parallelism 4,
+  :normalize? false},
+ :empty
+ {:scores {},
+  :nodes 0,
+  :samples 0,
+  :exact? true,
+  :parallelism 4,
+  :normalize? false}}

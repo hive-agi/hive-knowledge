@@ -1,0 +1,46 @@
+{:tx-data
+ [{:db/ident       :kg-synthetic/id
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/unique      :db.unique/identity
+   :db/doc         "Unique synthetic node ID (UUID string)"}
+
+  {:db/ident       :kg-synthetic/type
+   :db/valueType   :db.type/keyword
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Synthetic type from synthetic-types set"}
+
+  {:db/ident       :kg-synthetic/members
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/many
+   :db/doc         "Set of member entry IDs that form this cluster"}
+
+  {:db/ident       :kg-synthetic/confidence
+   :db/valueType   :db.type/double
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Aggregate confidence score 0.0-1.0"}
+
+  {:db/ident       :kg-synthetic/created-at
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Timestamp when pattern was first discovered (inst)"}
+
+  {:db/ident       :kg-synthetic/last-reinforced
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Timestamp when pattern was last reinforced by co-access (inst)"}
+
+  {:db/ident       :kg-synthetic/centroid
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Optional embedding vector representing cluster centroid"}
+
+  {:db/ident       :kg-synthetic/label
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Human-readable label for the synthetic node"}
+
+  {:db/ident       :kg-synthetic/scope
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Project scope where this pattern was discovered"}]}

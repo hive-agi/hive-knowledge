@@ -1,0 +1,8 @@
+{:case-0 {:out "(no commits)", :in []},
+ :case-1 {:out "- 6", :in ["6"]},
+ :case-2 {:out "- sJ\n- w", :in ["sJ" "w"]},
+ :case-3 {:out "- \n- 76", :in ["" "76"]},
+ :case-4 {:out "- 24b7", :in ["24b7"]},
+ :case-5 {:out "- \n- ", :in ["" ""]},
+ :case-6 {:out "- \n- Z3A\n- 76", :in ["" "Z3A" "76"]},
+ :case-7 {:out "- i8an\n- 4", :in ["i8an" "4"]}}

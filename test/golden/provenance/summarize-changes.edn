@@ -1,0 +1,5 @@
+{:empty "no structural changes",
+ :nil nil,
+ :one-added "+1 fn",
+ :one-of-each "+1 fn, -1 fn, ~1 modified",
+ :only-changed "~2 modified"}

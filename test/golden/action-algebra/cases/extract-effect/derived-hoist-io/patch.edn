@@ -1,0 +1,6 @@
+[{:new-body "(defn charge [amount]\n  :ok)",
+  :qn "shop.orders/charge",
+  :adt/variant :patch/replace-form}
+ {:body "(defn charge-io [amount]\n  (send-payment! amount))",
+  :file "src/shop/boundary.clj",
+  :adt/variant :patch/insert-form}]

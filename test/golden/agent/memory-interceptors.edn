@@ -1,0 +1,7 @@
+{:ids [:carto-filter :memory-tracking],
+ :untyped {:limit 50},
+ :snippet {:type "snippet", :exclude_tags ["carto"]},
+ :note {:type "note"},
+ :carto-requested {:tags ["carto"]},
+ :post-filtered "[{\"id\":\"2\",\"type\":\"note\"}]",
+ :track-passes-ctx {:coeffects {:event [:memory/other {}]}}}

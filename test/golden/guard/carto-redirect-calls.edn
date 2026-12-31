@@ -1,0 +1,80 @@
+{:cat
+ [["carto read-file"
+   [[:file "/w/repo/src/a.clj"] [:mode "raw"] [:scope "/w/repo"]]]],
+ :cat-var
+ [["carto read-file"
+   [[:file "/w/repo/src/a.clj"] [:mode "raw"] [:scope "/w/repo"]]]],
+ :cd-then-grep
+ [["carto search" [[:name-pattern "/bar/"] [:scope "/w/other"]]]],
+ :git-C-log-L
+ [["carto history"
+   [[:scope "/w/other"]
+    [:file "/w/other/src/c.clj"]
+    [:start-line 3]
+    [:end-line 9]]]],
+ :git-blame-L
+ [["carto history"
+   [[:scope "/w/repo"]
+    [:file "/w/repo/src/a.clj"]
+    [:start-line 3]
+    [:end-line 9]]]],
+ :git-log-paths
+ [["carto history"
+   [[:scope "/w/repo"]
+    [:paths ["/w/repo/data/x.json" "/w/repo/src/b.clj"]]
+    [:limit 8]]]],
+ :git-show [["carto history" [[:scope "/w/repo"] [:commit "abc123"]]]],
+ :grep-doc [],
+ :grep-dot-in-repo
+ [["carto search" [[:name-pattern "/foo/"] [:scope "/w/repo"]]]],
+ :grep-json-tree [],
+ :grep-log-var [],
+ :grep-name-file
+ [["carto search" [[:name-pattern "/defn-foo/"] [:scope "/w/repo"]]]
+  ["carto read-file"
+   [[:file "/w/repo/src/a.clj"] [:mode "raw"] [:scope "/w/repo"]]]],
+ :grep-phrase-file
+ [["carto multi-search" [[:query "^(ns "] [:scopes ["/w/repo"]]]]
+  ["carto read-file"
+   [[:file "/w/repo/src/a.clj"] [:mode "raw"] [:scope "/w/repo"]]]],
+ :grep-tree
+ [["carto search" [[:name-pattern "/foo/"] [:scope "/w/repo"]]]],
+ :head-dash-n
+ [["carto read-file"
+   [[:file "/w/repo/src/a.clj"]
+    [:start-line 1]
+    [:end-line 40]
+    [:mode "raw"]
+    [:scope "/w/repo"]]]],
+ :head-n
+ [["carto read-file"
+   [[:file "/w/repo/src/a.clj"]
+    [:start-line 1]
+    [:end-line 40]
+    [:mode "raw"]
+    [:scope "/w/repo"]]]],
+ :listing-grep
+ [["glob" [[:path "/w/repo/src"] [:pattern "**/*bench*"]]]],
+ :not-a-string [],
+ :plain [],
+ :ps-grep [],
+ :rg-in-repo
+ [["carto search" [[:name-pattern "/foo/"] [:scope "/w/repo"]]]],
+ :sed-one-line
+ [["carto read-file"
+   [[:file "/w/repo/src/a.clj"]
+    [:start-line 12]
+    [:end-line 12]
+    [:mode "raw"]
+    [:scope "/w/repo"]]]],
+ :sed-range
+ [["carto read-file"
+   [[:file "/w/repo/src/a.clj"]
+    [:start-line 297]
+    [:end-line 300]
+    [:mode "raw"]
+    [:scope "/w/repo"]]]],
+ :tail-var [],
+ :tail-whole
+ [["carto read-file"
+   [[:file "/w/repo/src/a.clj"] [:mode "raw"] [:scope "/w/repo"]]]]}

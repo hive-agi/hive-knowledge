@@ -1,0 +1,11 @@
+{:attribute-row [":kg-edge/relation" ":kg-edge/from" ":kg-edge/to"],
+ :collide-edge-pid ":kg-edge/project-id",
+ :collide-snippet-pid ":carto-snippet/project-id",
+ :mixed-tuple [["a/foo" ":kg-edge/from"] ["b/bar" ":kg-edge/to"]],
+ :nil-scalar nil,
+ :ns-attribute ":kg-edge/relation",
+ :plain-relation-value ":depends-on",
+ :relation-histogram [[":depends-on" 2] [":implements" 1]],
+ :scalar-count 7,
+ :string-passthrough "relation",
+ :symbol-leaf "a/foo"}

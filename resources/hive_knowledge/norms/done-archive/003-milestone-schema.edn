@@ -1,0 +1,41 @@
+{:tx-data
+ [{:db/ident       :milestone/id
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/unique      :db.unique/identity
+   :db/doc         "Unique milestone ID (UUID string)"}
+
+  {:db/ident       :milestone/name
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Human-readable milestone name"}
+
+  {:db/ident       :milestone/scope
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Project scope (project-id string)"}
+
+  {:db/ident       :milestone/description
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Milestone description"}
+
+  {:db/ident       :milestone/target-date
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Target completion date (inst, optional)"}
+
+  {:db/ident       :milestone/created-at
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Creation timestamp (inst)"}
+
+  {:db/ident       :milestone/status
+   :db/valueType   :db.type/keyword
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Status keyword from milestone-statuses"}
+
+  {:db/ident       :milestone/task-ids
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/many
+   :db/doc         "Set of done-task IDs belonging to this milestone"}]}

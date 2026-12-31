@@ -1,0 +1,34 @@
+{:cap
+ [{:scope "hk",
+   :qn "n/1",
+   :file nil,
+   :sources ["embedding"],
+   :score 4500}
+  {:scope "hk",
+   :qn "n/2",
+   :file nil,
+   :sources ["embedding"],
+   :score 4000}],
+ :empty [],
+ :multi-source
+ [{:scope "hk",
+   :qn "n/f",
+   :file "n/f.clj",
+   :sources ["embedding" "tag"],
+   :score 7000}
+  {:scope "ha",
+   :qn "n/g",
+   :file "n/g.clj",
+   :sources ["tag"],
+   :score 2500}],
+ :reorder
+ [{:scope "hk",
+   :qn "n/b",
+   :file nil,
+   :sources ["embedding"],
+   :score 4750}
+  {:scope "hk",
+   :qn "n/a",
+   :file "n/a.clj",
+   :sources ["tag"],
+   :score 2500}]}

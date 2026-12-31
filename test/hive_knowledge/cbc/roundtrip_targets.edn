@@ -1,0 +1,31 @@
+;; The two real round-trip targets.
+;;
+;; Each entry names a decision form by classpath resource and function, the
+;; bounded input domain its conformance test runs over, and the refusal
+;; reasons and holes the extractor is expected to leave on it. The test
+;; re-extracts each tree from the resource on every run.
+{:targets
+ {;; hive-test.evidence/verdict-of: a private `cond` of 8 clauses, fully
+  ;; covered. Keywords, nil, :=, :in over a literal set, :and and :not.
+  :verdict-of
+  {:source "hive_test/evidence.cljc"
+   :function "verdict-of"
+   :inputs [:want :observed]
+   :domain {:want [:present :absent]
+            :observed [:ok :absent :fail :error]}
+   :refusals []
+   :holes []}
+
+  ;; hive-mcp.tools.kanban.claim/decide: the two owner-key calls become the
+  ;; inputs :owner and :holder. The final `:else` returns a map, the one hole.
+  :decide
+  {:source "hive_mcp/tools/kanban/claim.clj"
+   :function "decide"
+   :inputs [:owner :holder :steal? :same-lineage? :holder-live?]
+   :domain {:owner [nil :a :b]
+            :holder [nil :a :b]
+            :steal? [nil false true]
+            :same-lineage? [nil false true]
+            :holder-live? [nil false true]}
+   :refusals [:let :let :map-literal]
+   :holes [:M1]}}}

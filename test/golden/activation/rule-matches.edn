@@ -1,0 +1,24 @@
+{:case-0
+ {:out false,
+  :in ({:when {:tool #{}, :cues #{}}} {:tool-name "code", :cues #{}})},
+ :case-1
+ {:out true,
+  :in ({:when {:cues #{"b"}}} {:tool-name "code", :cues #{"b"}})},
+ :case-2
+ {:out true,
+  :in
+  ({:when {:tool #{"fs" "code"}}} {:tool-name "code", :cues #{"a"}})},
+ :case-3
+ {:out true,
+  :in
+  ({:when {:cues #{"a" "b"}}} {:tool-name "fs", :cues #{"a" "b"}})},
+ :case-4
+ {:out false,
+  :in ({:when {:tool #{}}} {:tool-name "code", :cues #{"a"}})},
+ :case-5 {:out true, :in ({:when {}} {:tool-name "code", :cues #{}})},
+ :case-6
+ {:out true,
+  :in ({:when {:cues #{"a" "b"}}} {:tool-name "fs", :cues #{"b"}})},
+ :case-7
+ {:out true,
+  :in ({:when {:tool #{"fs" "code"}}} {:tool-name "code", :cues #{}})}}

@@ -1,0 +1,11 @@
+{:recorded {:status :recorded, :fingerprint "cffe09db251b", :count 1},
+ :sighted {:status :sighted, :fingerprint "cffe09db251b", :count 2},
+ :invalid
+ {"kind"
+  ["should be either :bug, :wrong-doc, :missing-capability, :unclear-error, :param-shape, :slow, :discoverability or :praise"],
+  "observed (alias content)" ["should be a string"]},
+ :list 1,
+ :resolve
+ {:status :invalid, :errors {"id" ["required"]}, :required ["id" "resolution" "ref + branch when resolution=fixed"], :accepted ["fixed" "wontfix" "duplicate" "stale" "not-reproducible"], :example "memory command=friction-resolve id=<id> resolution=fixed ref=<commit or PR> branch=<staging|main>"},
+ :review {:pending 0, :hypotheses []},
+ :silent :degraded}

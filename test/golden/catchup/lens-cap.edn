@@ -1,0 +1,12 @@
+{:case-0 {:out 100, :in (nil :axioms)},
+ :case-1
+ {:out 25,
+  :in
+  ({:atlas-ids #{"fp" "topic-pointer"}, :weights {1 1.0}} :sessions)},
+ :case-2 {:out 20, :in (nil :snippets)},
+ :case-3 {:out 50, :in (nil :decisions)},
+ :case-4
+ {:out 12, :in ({:atlas-tags #{"fp"}, :source :composite} :atlas)},
+ :case-5 {:out 12, :in (nil :atlas)},
+ :case-6 {:out 25, :in (nil :sessions)},
+ :case-7 {:out 12, :in (nil :atlas)}}

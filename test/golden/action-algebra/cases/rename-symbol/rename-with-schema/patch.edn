@@ -1,0 +1,10 @@
+[{:new-body
+  "(defn canonicalize [s]\n  ;; trim whitespace at the seam\n  (clojure.string/trim s))",
+  :qn "shop.orders/normalize",
+  :adt/variant :patch/replace-form}
+ {:new-body
+  "(defn process-order [order]\n  (canonicalize (:id order)))",
+  :qn "shop.orders/process-order",
+  :adt/variant :patch/replace-form}
+ {:new-body "(m/=> canonicalize [:=> [:cat :string] :string])",
+  :adt/variant :patch/replace-form}]

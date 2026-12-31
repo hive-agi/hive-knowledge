@@ -1,0 +1,9 @@
+{:betweenness true,
+ :communities true,
+ :conductance false,
+ :contradictions false,
+ :gaps false,
+ :hits true,
+ :kcore true,
+ :nope false,
+ :triangle true}

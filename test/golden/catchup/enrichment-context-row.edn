@@ -1,0 +1,33 @@
+{:case-0
+ {:out {:id "d2", :T "decision", :P "two"},
+  :in {:id "d2", :T "decision", :P "two", :kg {}}},
+ :case-1
+ {:out {:id "d2", :T "decision", :P "one", :kg "opaque"},
+  :in {:id "d2", :T "decision", :P "one", :noise -1, :kg "opaque"}},
+ :case-2
+ {:out
+  {:id "d1",
+   :T "decision",
+   :P "one",
+   :kg {:depends-on 1, :supersedes 2}},
+  :in
+  {:id "d1",
+   :T "decision",
+   :P "one",
+   :noise 1,
+   :kg {:depends-on ["w"], :supersedes ["s" "6D"]}}},
+ :case-3
+ {:out {:id "d1", :T "convention", :P "one"},
+  :in {:id "d1", :T "convention", :P "one"}},
+ :case-4
+ {:out {:id "d1", :T "decision", :P "one"},
+  :in {:id "d1", :T "decision", :P "one", :noise -1}},
+ :case-5
+ {:out {:id "d1", :T "decision", :P "two", :kg "opaque"},
+  :in {:id "d1", :T "decision", :P "two", :noise 1, :kg "opaque"}},
+ :case-6
+ {:out {:id "d1", :T "convention", :P "one", :kg "opaque"},
+  :in {:id "d1", :T "convention", :P "one", :kg "opaque"}},
+ :case-7
+ {:out {:id "d2", :T "decision", :P "two"},
+  :in {:id "d2", :T "decision", :P "two", :noise -4}}}

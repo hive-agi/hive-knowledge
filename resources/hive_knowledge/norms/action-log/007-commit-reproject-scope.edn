@@ -1,0 +1,6 @@
+{:tx-data
+ [{:db/ident       :commit/reproject-scope
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/index       true
+   :db/doc         "Project scope owing a post-commit carto re-projection; the empty string once the re-projection has completed (or none was owed). A non-empty value surviving a process boundary is a crash-orphan that boot reconcile re-scans + clears (CARTO-RBT-A4)."}]}

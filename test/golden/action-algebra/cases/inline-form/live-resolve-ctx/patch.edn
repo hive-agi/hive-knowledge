@@ -1,0 +1,4 @@
+[{:new-body "(defn area [r]\n  (let [x r] (* x x)))",
+  :qn "shop.calc/area",
+  :adt/variant :patch/replace-form}
+ {:qn "shop.calc/square", :adt/variant :patch/delete-form}]

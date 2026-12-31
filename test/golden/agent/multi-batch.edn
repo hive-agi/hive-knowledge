@@ -1,0 +1,14 @@
+{:ref? [true false false false],
+ :resolve-ref ["A1" {:data {:id "A1"}, :success true} :ref-not-found],
+ :extract
+ [nil
+  {:id "x"}
+  {:ok true}
+  {:type "text", :text "not json"}
+  {:already :data}],
+ :resolve-op-refs
+ {:id "b", :from "A1", :content "$ref:a.data.id", :depends_on ["a"]},
+ :collect ["a" "b"],
+ :cycles [["Circular dependency detected among: a, b"] []],
+ :waves [["a" 1] ["c" 1] ["b" 2] ["d" 3]],
+ :execute [[] [2] [2 3 4]]}

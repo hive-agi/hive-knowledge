@@ -1,0 +1,6 @@
+{:error? false,
+ :nodes [],
+ :edges [],
+ :clusters [],
+ :stats
+ {:seed-count 0, :activated-count 0, :edge-count 0, :cluster-count 0}}

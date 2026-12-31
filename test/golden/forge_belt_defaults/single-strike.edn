@@ -1,0 +1,36 @@
+{"clean"
+ {:outcome :clean,
+  :success true,
+  :mixed? false,
+  :strike-count 1,
+  :total-sparked 2,
+  :total-smited 0,
+  :cycle-outcome :clean,
+  :cycle-history [{:cycle 1, :outcome :clean, :spawned 2, :failed 0}]},
+ "failure"
+ {:outcome :failure,
+  :success false,
+  :mixed? false,
+  :strike-count 1,
+  :total-sparked 0,
+  :total-smited 0,
+  :cycle-outcome :failure,
+  :cycle-history
+  [{:cycle 1, :outcome :failure, :spawned 0, :failed 2}]},
+ "no-tasks"
+ {:outcome :clean,
+  :success true,
+  :mixed? false,
+  :strike-count 0,
+  :total-sparked 0,
+  :total-smited 0},
+ "partial"
+ {:outcome :partial,
+  :success true,
+  :mixed? true,
+  :strike-count 1,
+  :total-sparked 1,
+  :total-smited 0,
+  :cycle-outcome :partial,
+  :cycle-history
+  [{:cycle 1, :outcome :partial, :spawned 1, :failed 2}]}}

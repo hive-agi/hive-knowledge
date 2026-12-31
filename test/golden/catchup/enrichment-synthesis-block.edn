@@ -1,0 +1,8 @@
+{:skipped nil,
+ :ok {:synthesis "brief", :model "m"},
+ :seen
+ {:axioms [],
+  :decisions [{:id "d1", :tags []}],
+  :conventions [],
+  :sessions [],
+  :expiring []}}

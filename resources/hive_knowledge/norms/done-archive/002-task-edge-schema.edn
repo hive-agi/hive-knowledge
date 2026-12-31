@@ -1,0 +1,36 @@
+{:tx-data
+ [{:db/ident       :task-edge/id
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/unique      :db.unique/identity
+   :db/doc         "Unique edge ID (UUID string)"}
+
+  {:db/ident       :task-edge/from
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Source done-task ID"}
+
+  {:db/ident       :task-edge/to
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Target done-task ID"}
+
+  {:db/ident       :task-edge/relation
+   :db/valueType   :db.type/keyword
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Relation keyword from task-edge-relations"}
+
+  {:db/ident       :task-edge/created-at
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Edge creation timestamp (inst)"}
+
+  {:db/ident       :task-edge/created-by
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Agent/system that created this edge"}
+
+  {:db/ident       :task-edge/confidence
+   :db/valueType   :db.type/double
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Confidence score 0.0-1.0"}]}

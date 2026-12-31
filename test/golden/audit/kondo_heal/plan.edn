@@ -1,0 +1,16 @@
+{:plan
+ {:lint-as {"my.dsl/with-thing" "clojure.core/let"},
+  :needs-hook #{"my.dsl/defthing"},
+  :genuine [{:type :invalid-arity, :row 9, :filename "a.clj"}],
+  :unclassified
+  [{:finding {:type "unresolved-symbol", :row 3, :filename "a.clj"},
+    :reason :unresolved-macro}
+   {:finding {:type :unresolved-symbol, :row 4, :filename "a.clj"},
+    :reason :no-enclosing-form}
+   {:finding {:type :unused-binding, :row 5, :filename "a.clj"},
+    :reason :no-classifier}]},
+ :config {:lint-as #:my.dsl{with-thing clojure.core/let}},
+ :one
+ {:adt/variant :classification/genuine,
+  :adt/type :Classification,
+  :finding {:type :invalid-arity, :row 9, :filename "a.clj"}}}

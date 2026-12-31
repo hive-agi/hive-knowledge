@@ -1,0 +1,25 @@
+{:capabilities [:health-reporting :schema :tools],
+ :hook-keys [:multi/tool :multi/verb :spawn/opts-overlay],
+ :schema-ext ["role"],
+ :init2 {:success? true, :already-initialized? true},
+ :init1 {:success? true, :errors []},
+ :after
+ {:health {:status :down, :details {:reason "not initialized"}},
+  :role-subsystem-keys nil,
+  :composer? false},
+ :live
+ {:health
+  {:status :ok,
+   :details
+   {:subsystem true,
+    :ports [:store :router :granter :bundler :composer]}},
+  :role-subsystem-keys [:bundler :composer :granter :router :store],
+  :composer? true},
+ :addon-id "hive.roles",
+ :before
+ {:health {:status :down, :details {:reason "not initialized"}},
+  :role-subsystem-keys nil,
+  :composer? false},
+ :addon-type :native,
+ :tool-names ["role"],
+ :shutdown nil}

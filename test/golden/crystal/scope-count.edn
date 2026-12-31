@@ -1,0 +1,10 @@
+{:case-0 {:out 0, :in ({:tags []})},
+ :case-1 {:out 0, :in ({:tags ["other"]})},
+ :case-2 {:out 2, :in ({:tags ["xpoll:project:c" "xpoll:project:a"]})},
+ :case-3 {:out 2, :in ({:tags ["xpoll:project:a" "xpoll:project:b"]})},
+ :case-4 {:out 1, :in ({:tags ["xpoll:project:a"]})},
+ :case-5 {:out 1, :in ({:tags ["other" "xpoll:project:c"]})},
+ :case-6
+ {:out 2,
+  :in ({:tags ["xpoll:project:b" "session:x" "xpoll:project:c"]})},
+ :case-7 {:out 1, :in ({:tags ["session:x" "xpoll:project:c"]})}}

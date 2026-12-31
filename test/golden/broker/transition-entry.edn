@@ -1,0 +1,95 @@
+{:case-0
+ {:out
+  {:event :broker/heap-transition,
+   :from nil,
+   :to :normal,
+   :fraction nil,
+   :used nil,
+   :max nil,
+   :total nil,
+   :free nil},
+  :in (nil :normal nil)},
+ :case-1
+ {:out
+  {:event :broker/heap-transition,
+   :from :critical,
+   :to :critical,
+   :fraction 1.0,
+   :used 0,
+   :max -1,
+   :total 0,
+   :free -1},
+  :in
+  (:critical
+   :critical
+   {:fraction 1.0, :used 0, :max -1, :total 0, :free -1})},
+ :case-2
+ {:out
+  {:event :broker/heap-transition,
+   :from nil,
+   :to :critical,
+   :fraction 0.5,
+   :used 1,
+   :max -2,
+   :total 0,
+   :free 0},
+  :in
+  (nil
+   :critical
+   {:fraction 0.5, :used 1, :max -2, :total 0, :free 0})},
+ :case-3
+ {:out
+  {:event :broker/heap-transition,
+   :from nil,
+   :to nil,
+   :fraction 0.875,
+   :used 0,
+   :max 1,
+   :total -2,
+   :free 1},
+  :in
+  (nil nil {:fraction 0.875, :used 0, :max 1, :total -2, :free 1})},
+ :case-4
+ {:out
+  {:event :broker/heap-transition,
+   :from :critical,
+   :to :critical,
+   :fraction nil,
+   :used nil,
+   :max nil,
+   :total nil,
+   :free nil},
+  :in (:critical :critical nil)},
+ :case-5
+ {:out
+  {:event :broker/heap-transition,
+   :from nil,
+   :to :critical,
+   :fraction nil,
+   :used nil,
+   :max nil,
+   :total nil,
+   :free nil},
+  :in (nil :critical nil)},
+ :case-6
+ {:out
+  {:event :broker/heap-transition,
+   :from nil,
+   :to nil,
+   :fraction nil,
+   :used nil,
+   :max nil,
+   :total nil,
+   :free nil},
+  :in (nil nil nil)},
+ :case-7
+ {:out
+  {:event :broker/heap-transition,
+   :from nil,
+   :to nil,
+   :fraction nil,
+   :used nil,
+   :max nil,
+   :total nil,
+   :free nil},
+  :in (nil nil nil)}}

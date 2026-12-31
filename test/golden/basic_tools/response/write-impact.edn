@@ -1,0 +1,12 @@
+{:nil nil,
+ :empty nil,
+ :full
+ {:changed-forms ["a/f" "a/g"],
+  :callers-affected 2,
+  :warnings-queued? true,
+  :sig-changes
+  {"a/f" {:old-arity 1, :new-arity [1 2]},
+   "a/g" {:new-arity 0, :added? true}},
+  :risky-callers [{:qn "b/h", :file "b.clj", :line 4} {:qn "c/i"}]},
+ :render-r "\n=== Carto ===\n{:mode :auto}",
+ :render-w [nil "\n=== Carto Impact ===\n{:changed-forms [\"a/f\"]}"]}

@@ -1,0 +1,157 @@
+;; The language-tier carto-first denies, one per (act x language), as proposed
+;; for the guard-rule block of an earlier design decision. Each carries
+;; :rule/requires, so with the tier not ready it warns and names the install.
+;; The coordinator applies this block to memory; tests read this copy.
+[#:rule{:id :guard/carto-first-no-shell-read-of-rust-source,
+        :phases #{:pre-tool},
+        :match
+        #:match{:tool ["Bash" "mcp__hive__bash" "mcp__emacs__bash" "mcp__clojure-mcp__bash"],
+                :input-pattern "\\.rs\\b",
+                :pred :pred/shell-prints-path,
+                :reads-path "\\.rs$"},
+        :verdict :deny,
+        :requires [[:carto/tier "rs"] [:bin "cargo"]],
+        :examples
+        {:fires [#:tool{:name "Bash", :input {:command "sed -n 1,40p src/main.rs"}}],
+         :passes [#:tool{:name "Bash", :input {:command "cat README.md"}}]},
+        :reason
+        "this shell command PRINTS a Rust source file. Read it through carto, which rides the Rust tier: mcp__hive__code `carto read-file` (file + start-line/end-line, mode raw for the literal text), and `carto search` / `carto_refs` / `carto_callers` for the structural question the read was for. Cold scope? `carto auto --directory <repo>`. If the Rust tier is not ready this only warns and names the install."}
+ #:rule{:id :guard/carto-first-no-grep-tool-over-rust-source,
+        :phases #{:pre-tool},
+        :match #:match{:tool ["Grep"], :pred :pred/input-kv-re, :input-kv-re {:path ".*\\.rs"}},
+        :verdict :deny,
+        :requires [[:carto/tier "rs"] [:bin "cargo"]],
+        :examples
+        {:fires [#:tool{:name "Grep", :input {:pattern "fn", :path "src/main.rs"}}],
+         :passes [#:tool{:name "Grep", :input {:pattern "fn", :path "src"}}]},
+        :reason
+        "a Grep pointed at ONE Rust source file is a read of that file. Use mcp__hive__code carto over the Rust tier: `carto read-file` (mode raw) for the text, `carto search` / `carto_refs` / `carto_callers` for who uses a symbol. Grep over a DIRECTORY is not matched. If the Rust tier is not ready this only warns and names the install."}
+ #:rule{:id :guard/carto-first-no-fs-read-of-rust-source,
+        :phases #{:pre-tool},
+        :match
+        #:match{:tool ["mcp__hive__fs"],
+                :pred :pred/input-kv-re,
+                :input-kv-re {:command ["read" "grep"], :path ".*\\.rs"}},
+        :verdict :deny,
+        :requires [[:carto/tier "rs"] [:bin "cargo"]],
+        :examples
+        {:fires [#:tool{:name "mcp__hive__fs", :input {:command "read", :path "src/main.rs"}}],
+         :passes [#:tool{:name "mcp__hive__fs", :input {:command "read", :path "README.md"}}]},
+        :reason
+        "the fs tool reading (or grepping inside) one Rust source is the read a shell cat would do. Use mcp__hive__code `carto read-file` (mode raw, start-line/end-line) or `carto search` over the Rust tier. If the Rust tier is not ready this only warns and names the install."}
+ #:rule{:id :guard/carto-first-no-repl-read-of-rust-source,
+        :phases #{:pre-tool},
+        :match
+        #:match{:tool ["mcp__hive__clojure_eval" "mcp__emacs__clojure_eval" "mcp__emacs__cider_eval_silent"],
+                :input-pattern "\\.rs\\b",
+                :pred :pred/eval-calls,
+                :calls ["slurp" "clojure.java.io/reader" "io/reader" "line-seq"]},
+        :verdict :deny,
+        :requires [[:carto/tier "rs"] [:bin "cargo"]],
+        :examples
+        {:fires [#:tool{:name "mcp__hive__clojure_eval", :input {:code "(slurp \"src/main.rs\")"}}],
+         :passes [#:tool{:name "mcp__hive__clojure_eval", :input {:code "(slurp \"notes.txt\")"}}]},
+        :reason
+        "a REPL slurp of a Rust source is a shell read reached through the eval tool. Read it with mcp__hive__code `carto read-file` (mode raw, start-line/end-line) over the Rust tier. If the Rust tier is not ready this only warns and names the install."}
+ #:rule{:id :guard/carto-first-no-shell-read-of-go-source,
+        :phases #{:pre-tool},
+        :match
+        #:match{:tool ["Bash" "mcp__hive__bash" "mcp__emacs__bash" "mcp__clojure-mcp__bash"],
+                :input-pattern "\\.go\\b",
+                :pred :pred/shell-prints-path,
+                :reads-path "\\.go$"},
+        :verdict :deny,
+        :requires [[:carto/tier "go"] [:bin "go"]],
+        :examples
+        {:fires [#:tool{:name "Bash", :input {:command "sed -n 1,40p src/main.go"}}],
+         :passes [#:tool{:name "Bash", :input {:command "cat README.md"}}]},
+        :reason
+        "this shell command PRINTS a Go source file. Read it through carto, which rides the Go tier: mcp__hive__code `carto read-file` (file + start-line/end-line, mode raw for the literal text), and `carto search` / `carto_refs` / `carto_callers` for the structural question the read was for. Cold scope? `carto auto --directory <repo>`. If the Go tier is not ready this only warns and names the install."}
+ #:rule{:id :guard/carto-first-no-grep-tool-over-go-source,
+        :phases #{:pre-tool},
+        :match #:match{:tool ["Grep"], :pred :pred/input-kv-re, :input-kv-re {:path ".*\\.go"}},
+        :verdict :deny,
+        :requires [[:carto/tier "go"] [:bin "go"]],
+        :examples
+        {:fires [#:tool{:name "Grep", :input {:pattern "fn", :path "src/main.go"}}],
+         :passes [#:tool{:name "Grep", :input {:pattern "fn", :path "src"}}]},
+        :reason
+        "a Grep pointed at ONE Go source file is a read of that file. Use mcp__hive__code carto over the Go tier: `carto read-file` (mode raw) for the text, `carto search` / `carto_refs` / `carto_callers` for who uses a symbol. Grep over a DIRECTORY is not matched. If the Go tier is not ready this only warns and names the install."}
+ #:rule{:id :guard/carto-first-no-fs-read-of-go-source,
+        :phases #{:pre-tool},
+        :match
+        #:match{:tool ["mcp__hive__fs"],
+                :pred :pred/input-kv-re,
+                :input-kv-re {:command ["read" "grep"], :path ".*\\.go"}},
+        :verdict :deny,
+        :requires [[:carto/tier "go"] [:bin "go"]],
+        :examples
+        {:fires [#:tool{:name "mcp__hive__fs", :input {:command "read", :path "src/main.go"}}],
+         :passes [#:tool{:name "mcp__hive__fs", :input {:command "read", :path "README.md"}}]},
+        :reason
+        "the fs tool reading (or grepping inside) one Go source is the read a shell cat would do. Use mcp__hive__code `carto read-file` (mode raw, start-line/end-line) or `carto search` over the Go tier. If the Go tier is not ready this only warns and names the install."}
+ #:rule{:id :guard/carto-first-no-repl-read-of-go-source,
+        :phases #{:pre-tool},
+        :match
+        #:match{:tool ["mcp__hive__clojure_eval" "mcp__emacs__clojure_eval" "mcp__emacs__cider_eval_silent"],
+                :input-pattern "\\.go\\b",
+                :pred :pred/eval-calls,
+                :calls ["slurp" "clojure.java.io/reader" "io/reader" "line-seq"]},
+        :verdict :deny,
+        :requires [[:carto/tier "go"] [:bin "go"]],
+        :examples
+        {:fires [#:tool{:name "mcp__hive__clojure_eval", :input {:code "(slurp \"src/main.go\")"}}],
+         :passes [#:tool{:name "mcp__hive__clojure_eval", :input {:code "(slurp \"notes.txt\")"}}]},
+        :reason
+        "a REPL slurp of a Go source is a shell read reached through the eval tool. Read it with mcp__hive__code `carto read-file` (mode raw, start-line/end-line) over the Go tier. If the Go tier is not ready this only warns and names the install."}
+ #:rule{:id :guard/carto-first-no-shell-read-of-zig-source,
+        :phases #{:pre-tool},
+        :match
+        #:match{:tool ["Bash" "mcp__hive__bash" "mcp__emacs__bash" "mcp__clojure-mcp__bash"],
+                :input-pattern "\\.zig\\b",
+                :pred :pred/shell-prints-path,
+                :reads-path "\\.zig$"},
+        :verdict :deny,
+        :requires [[:carto/tier "zig"] [:bin "zig"]],
+        :examples
+        {:fires [#:tool{:name "Bash", :input {:command "sed -n 1,40p src/main.zig"}}],
+         :passes [#:tool{:name "Bash", :input {:command "cat README.md"}}]},
+        :reason
+        "this shell command PRINTS a Zig source file. Read it through carto, which rides the Zig tier: mcp__hive__code `carto read-file` (file + start-line/end-line, mode raw for the literal text), and `carto search` / `carto_refs` / `carto_callers` for the structural question the read was for. Cold scope? `carto auto --directory <repo>`. If the Zig tier is not ready this only warns and names the install."}
+ #:rule{:id :guard/carto-first-no-grep-tool-over-zig-source,
+        :phases #{:pre-tool},
+        :match #:match{:tool ["Grep"], :pred :pred/input-kv-re, :input-kv-re {:path ".*\\.zig"}},
+        :verdict :deny,
+        :requires [[:carto/tier "zig"] [:bin "zig"]],
+        :examples
+        {:fires [#:tool{:name "Grep", :input {:pattern "fn", :path "src/main.zig"}}],
+         :passes [#:tool{:name "Grep", :input {:pattern "fn", :path "src"}}]},
+        :reason
+        "a Grep pointed at ONE Zig source file is a read of that file. Use mcp__hive__code carto over the Zig tier: `carto read-file` (mode raw) for the text, `carto search` / `carto_refs` / `carto_callers` for who uses a symbol. Grep over a DIRECTORY is not matched. If the Zig tier is not ready this only warns and names the install."}
+ #:rule{:id :guard/carto-first-no-fs-read-of-zig-source,
+        :phases #{:pre-tool},
+        :match
+        #:match{:tool ["mcp__hive__fs"],
+                :pred :pred/input-kv-re,
+                :input-kv-re {:command ["read" "grep"], :path ".*\\.zig"}},
+        :verdict :deny,
+        :requires [[:carto/tier "zig"] [:bin "zig"]],
+        :examples
+        {:fires [#:tool{:name "mcp__hive__fs", :input {:command "read", :path "src/main.zig"}}],
+         :passes [#:tool{:name "mcp__hive__fs", :input {:command "read", :path "README.md"}}]},
+        :reason
+        "the fs tool reading (or grepping inside) one Zig source is the read a shell cat would do. Use mcp__hive__code `carto read-file` (mode raw, start-line/end-line) or `carto search` over the Zig tier. If the Zig tier is not ready this only warns and names the install."}
+ #:rule{:id :guard/carto-first-no-repl-read-of-zig-source,
+        :phases #{:pre-tool},
+        :match
+        #:match{:tool ["mcp__hive__clojure_eval" "mcp__emacs__clojure_eval" "mcp__emacs__cider_eval_silent"],
+                :input-pattern "\\.zig\\b",
+                :pred :pred/eval-calls,
+                :calls ["slurp" "clojure.java.io/reader" "io/reader" "line-seq"]},
+        :verdict :deny,
+        :requires [[:carto/tier "zig"] [:bin "zig"]],
+        :examples
+        {:fires [#:tool{:name "mcp__hive__clojure_eval", :input {:code "(slurp \"src/main.zig\")"}}],
+         :passes [#:tool{:name "mcp__hive__clojure_eval", :input {:code "(slurp \"notes.txt\")"}}]},
+        :reason
+        "a REPL slurp of a Zig source is a shell read reached through the eval tool. Read it with mcp__hive__code `carto read-file` (mode raw, start-line/end-line) over the Zig tier. If the Zig tier is not ready this only warns and names the install."}]

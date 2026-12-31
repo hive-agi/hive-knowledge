@@ -1,0 +1,35 @@
+{:empty
+ {:status :ok,
+  :communities 0,
+  :sizes [],
+  :modularity 0.0,
+  :connected true,
+  :ge-louvain true},
+ :triangle
+ {:status :ok,
+  :communities 1,
+  :sizes [3],
+  :modularity 0.0,
+  :connected true,
+  :ge-louvain true},
+ :two-cluster
+ {:status :ok,
+  :communities 2,
+  :sizes [3 3],
+  :modularity 0.490099,
+  :connected true,
+  :ge-louvain true},
+ :two-cluster-hi
+ {:status :ok,
+  :communities 4,
+  :sizes [1 1 2 2],
+  :modularity -0.49683,
+  :connected true,
+  :ge-louvain true},
+ :two-triangles
+ {:status :ok,
+  :communities 2,
+  :sizes [3 3],
+  :modularity 0.357143,
+  :connected true,
+  :ge-louvain true}}

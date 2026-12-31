@@ -1,0 +1,14 @@
+{:case-0
+ {:out true,
+  :in
+  {:role :coordinator,
+   :phases [{:id :., :allowed-tools #{"c"}}],
+   :budget {:max-turns 1},
+   :description nil}},
+ :case-1 {:out false, :in "6"},
+ :case-2 {:out false, :in nil},
+ :case-3 {:out false, :in "4"},
+ :case-4 {:out false, :in {:role :oD-}},
+ :case-5 {:out false, :in {:role :!n+}},
+ :case-6 {:out false, :in {:role :g}},
+ :case-7 {:out false, :in {:role :M}}}

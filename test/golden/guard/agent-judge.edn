@@ -1,0 +1,13 @@
+{:blank-id false,
+ :coordinator false,
+ :credential-false false,
+ :credential-no-id true,
+ :depth-no-id true,
+ :depth-zero-no-id false,
+ :hivemind false,
+ :human false,
+ :ling-id true,
+ :ling-id-no-allow false,
+ :marked-bad-allow false,
+ :marked-claims-coord true,
+ :marked-no-allow false}

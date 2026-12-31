@@ -1,0 +1,56 @@
+{:tx-data
+ [{:db/ident       :done-task/id
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/unique      :db.unique/identity
+   :db/doc         "Unique task ID (from kanban, UUID string)"}
+
+  {:db/ident       :done-task/title
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Task title/description"}
+
+  {:db/ident       :done-task/scope
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Project scope (project-id string)"}
+
+  {:db/ident       :done-task/agent-id
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Agent that completed the task"}
+
+  {:db/ident       :done-task/completed-at
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Completion timestamp (inst)"}
+
+  {:db/ident       :done-task/archived-at
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Archive timestamp (inst)"}
+
+  {:db/ident       :done-task/files
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/many
+   :db/doc         "Set of file paths touched by this task"}
+
+  {:db/ident       :done-task/tags
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/many
+   :db/doc         "Set of classification tags"}
+
+  {:db/ident       :done-task/session-id
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Session ID when task was completed"}
+
+  {:db/ident       :done-task/duration-ms
+   :db/valueType   :db.type/long
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Estimated task duration in milliseconds"}
+
+  {:db/ident       :done-task/context
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Optional context/notes string"}]}

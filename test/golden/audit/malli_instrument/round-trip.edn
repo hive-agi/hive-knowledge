@@ -1,0 +1,7 @@
+{:on
+ {:status :instrumented,
+  :nses [hive-knowledge.basic-tools.compression]},
+ :bad :malli.core/invalid-input,
+ :off
+ {:status :unstrumented,
+  :nses [hive-knowledge.basic-tools.compression]}}

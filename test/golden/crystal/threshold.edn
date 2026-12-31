@@ -1,0 +1,8 @@
+{:case-0 {:out 5.0, :in :ephemeral},
+ :case-1 {:out 15.0, :in "medium"},
+ :case-2 {:out 1.7976931348623157E308, :in :permanent},
+ :case-3 {:out 25.0, :in :long},
+ :case-4 {:out 10.0, :in :short-term},
+ :case-5 {:out 25.0, :in "long"},
+ :case-6 {:out 10.0, :in "short"},
+ :case-7 {:out 10.0, :in :short-term}}

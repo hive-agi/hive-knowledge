@@ -1,0 +1,6 @@
+{:agy [:agy "gemini-4-neon"],
+ :legacy [:venice "legacy"],
+ :slash [:openrouter "deepseek/deepseek-v3.2"],
+ :unknown [:venice "unknown:custom"],
+ :unset [nil "legacy"],
+ :venice [:venice "deepseek-v4-1-flash"]}

@@ -1,0 +1,9 @@
+{:gc-below-thresh-no-escalate :ok,
+ :gc-escalate-soft->hard :hard,
+ :gc-thrash-escalate-mid :soft,
+ :gc-thrash-escalate-ok->soft :soft,
+ :hard-boundary :hard,
+ :hard-high :hard,
+ :ok-low :ok,
+ :soft-boundary :soft,
+ :soft-mid :soft}

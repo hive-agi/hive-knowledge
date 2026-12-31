@@ -1,0 +1,7 @@
+{:lib      io.github.hive-agi/hive-working-memory
+ :minor    1
+ :license  {:name "LicenseRef-MITNC-1.1" :url "https://github.com/the-shop/mitnc/blob/v1.1/LICENSE"}
+ :scm-url  "https://github.com/hive-agi/hive-knowledge"
+ :src-dirs ["src"]
+ ;; Not published yet: use the module as :local/root.
+ :publish  :clojars}

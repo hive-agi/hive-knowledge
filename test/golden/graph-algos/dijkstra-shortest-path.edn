@@ -1,0 +1,23 @@
+{:cut-around
+ {:cost 1.25,
+  :path [["A" :depends-on "C"]],
+  :status :ok},
+ :direct
+ {:cost 1.0,
+  :path [["A" :refines "B"]],
+  :status :ok},
+ :multi-hop
+ {:cost 3.0,
+  :path [["A" :refines "B"] ["B" :refines "C"] ["C" :refines "D"]],
+  :status :ok},
+ :no-path
+ {:error :no-path,
+  :status :error},
+ :preferred
+ {:cost 2.0,
+  :path [["A" :refines "B"] ["B" :refines "D"]],
+  :status :ok},
+ :self
+ {:cost 0.0,
+  :path [],
+  :status :ok}}

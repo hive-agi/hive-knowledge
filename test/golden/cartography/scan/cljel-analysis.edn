@@ -1,0 +1,28 @@
+{:cross
+ {:calls
+  [{:caller-ns p.core,
+    :caller-fn main,
+    :callee-ns other.lib,
+    :callee-fn transform}],
+  :impls []},
+ :empty {:calls [], :impls []},
+ :intra
+ {:calls
+  [{:caller-ns p.core,
+    :caller-fn main,
+    :callee-ns p.core,
+    :callee-fn helper}],
+  :impls []},
+ :local {:calls [], :impls []},
+ :non-caller {:calls [], :impls []},
+ :proto
+ {:calls [],
+  :impls
+  [{:impl-ns "p.core",
+    :impl-name "English",
+    :protocol-ns "p.core",
+    :protocol-name "Greeter"}
+   {:impl-ns "p.core",
+    :impl-name "String",
+    :protocol-ns "q.lib",
+    :protocol-name "Proto"}]}}

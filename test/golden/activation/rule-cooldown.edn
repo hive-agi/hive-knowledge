@@ -1,0 +1,8 @@
+{:case-0 {:out 20, :in {}},
+ :case-1 {:out 1, :in {:cooldown 1}},
+ :case-2 {:out 0, :in {:cooldown 0}},
+ :case-3 {:out 1, :in {:cooldown 1}},
+ :case-4 {:out 20, :in {}},
+ :case-5 {:out 20, :in {}},
+ :case-6 {:out 20, :in {}},
+ :case-7 {:out 20, :in {}}}

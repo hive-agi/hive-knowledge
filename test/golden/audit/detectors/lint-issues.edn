@@ -1,0 +1,110 @@
+{:case-0 {:out [], :in []},
+ :case-1
+ {:out
+  [{:category :lint,
+    :severity :warning,
+    :location {:file "src/a.clj", :line 1, :fn nil, :ns nil},
+    :message "a.clj:1 arity"}],
+  :in
+  [{:message "arity",
+    :filename "src/a.clj",
+    :row 1,
+    :level :warning}]},
+ :case-2
+ {:out
+  [{:category :lint,
+    :severity :error,
+    :location {:file "src/a.clj", :line 1, :fn nil, :ns nil},
+    :message "a.clj:1 arity"}
+   {:category :lint,
+    :severity :warning,
+    :location {:file "src/b/c.clj", :line 2, :fn nil, :ns nil},
+    :message "c.clj:2 unused"}],
+  :in
+  [{:message "arity", :filename "src/a.clj", :row 1, :level :error}
+   {:message "unused",
+    :filename "src/b/c.clj",
+    :row 2,
+    :level :warning}]},
+ :case-3
+ {:out
+  [{:category :lint,
+    :severity :warning,
+    :location {:file "src/b/c.clj", :line 4, :fn nil, :ns nil},
+    :message "c.clj:4 unused"}],
+  :in
+  [{:message "unused",
+    :filename "src/b/c.clj",
+    :row 4,
+    :level :warning}
+   {:message "unused",
+    :filename "src/b/c.clj",
+    :row 2,
+    :level :info}]},
+ :case-4
+ {:out
+  [{:category :lint,
+    :severity :error,
+    :location {:file "src/a.clj", :line 3, :fn nil, :ns nil},
+    :message "a.clj:3 arity"}],
+  :in
+  [{:message "arity", :filename "src/a.clj", :row 3, :level "error"}]},
+ :case-5
+ {:out
+  [{:category :lint,
+    :severity :warning,
+    :location {:file "src/b/c.clj", :line 1, :fn nil, :ns nil},
+    :message "c.clj:1 arity"}
+   {:category :lint,
+    :severity :error,
+    :location {:file "src/b/c.clj", :line 8, :fn nil, :ns nil},
+    :message "c.clj:8 unused"}],
+  :in
+  [{:message "arity",
+    :filename "src/b/c.clj",
+    :row 1,
+    :level "warning"}
+   {:message "unused",
+    :filename "src/b/c.clj",
+    :row 8,
+    :level :error}]},
+ :case-6
+ {:out
+  [{:category :lint,
+    :severity :warning,
+    :location {:file "src/b/c.clj", :line 21, :fn nil, :ns nil},
+    :message "c.clj:21 arity"}
+   {:category :lint,
+    :severity :warning,
+    :location {:file "src/b/c.clj", :line 13, :fn nil, :ns nil},
+    :message "c.clj:13 unused"}
+   {:category :lint,
+    :severity :warning,
+    :location {:file "src/b/c.clj", :line 2, :fn nil, :ns nil},
+    :message "c.clj:2 arity"}],
+  :in
+  [{:message "arity",
+    :filename "src/b/c.clj",
+    :row 21,
+    :level :warning}
+   {:message "unused",
+    :filename "src/b/c.clj",
+    :row 13,
+    :level "warning"}
+   {:message "arity",
+    :filename "src/b/c.clj",
+    :row 2,
+    :level "warning"}]},
+ :case-7
+ {:out
+  [{:category :lint,
+    :severity :warning,
+    :location {:file "src/a.clj", :line 3, :fn nil, :ns nil},
+    :message "a.clj:3 arity"}
+   {:category :lint,
+    :severity :error,
+    :location {:file "src/a.clj", :line 5, :fn nil, :ns nil},
+    :message "a.clj:5 arity"}],
+  :in
+  [{:message "arity", :filename "src/a.clj", :row 3, :level "warning"}
+   {:message "arity", :filename "src/a.clj", :row 5, :level :error}]}}

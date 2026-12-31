@@ -1,0 +1,39 @@
+{:allow-passes #:guard{:verdict :allow},
+ :covered
+ #:guard{:verdict :allow,
+         :reason "no sed",
+         :rule-id :t/deny-sed,
+         :enforcing? true,
+         :waived? true,
+         :would-verdict :deny,
+         :waiver
+         #:waiver{:session-id "s1",
+                  :rule :t/deny-sed,
+                  :granted-by "operator@stub-dialog",
+                  :approved-via :stub-dialog,
+                  :consent
+                  #:consent{:channel :test,
+                            :surface :stub-dialog,
+                            :approver "operator@stub-dialog",
+                            :answer :allow,
+                            :human-surface? true,
+                            :asked-at 1,
+                            :answered-at 2,
+                            :request {}},
+                  :granted-at 0,
+                  :expires-at 60000}},
+ :empty-store
+ #:guard{:verdict :deny,
+         :reason "no sed",
+         :rule-id :t/deny-sed,
+         :enforcing? true},
+ :expired
+ #:guard{:verdict :deny,
+         :reason "no sed",
+         :rule-id :t/deny-sed,
+         :enforcing? true},
+ :other-session
+ #:guard{:verdict :deny,
+         :reason "no sed",
+         :rule-id :t/deny-sed,
+         :enforcing? true}}

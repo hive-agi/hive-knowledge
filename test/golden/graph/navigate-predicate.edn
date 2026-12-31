@@ -1,0 +1,7 @@
+{:outline {:node-id "b" :confidence 0.9 :predicate "causes" :relation :relates :depth 2}
+ :focus {:node-id "a" :confidence 0.9 :predicate "causes" :relation :relates :depth 1 :from "a"}
+ :frontier {:node-id "b" :confidence 0.9 :predicate "causes" :relation :relates}
+ :structural {:node-id "b" :confidence 0.8 :relation :refines :depth 1}
+ :relate {:kg-edge/id "edge-1" :kg-edge/relation :relates :kg-edge/confidence 0.9 :node-id "b" :predicate "causes"}
+ :parallel {:kg-edge/id "edge-1" :kg-edge/relation :relates :kg-edge/confidence 0.9}
+ :missing {:kg-edge/id "gone" :kg-edge/relation :refines :kg-edge/confidence 0.5}}

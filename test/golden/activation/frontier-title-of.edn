@@ -1,0 +1,10 @@
+{:case-0 {:out nil, :in (nil)},
+ :case-1
+ {:out "1o2BjJ1578qr2LG92DJGV038a7l1x",
+  :in ("1o2BjJ1578qr2LG92DJGV038a7l1x")},
+ :case-2 {:out nil, :in ("  \n")},
+ :case-3 {:out nil, :in ("")},
+ :case-4 {:out nil, :in (nil)},
+ :case-5 {:out nil, :in (nil)},
+ :case-6 {:out nil, :in (nil)},
+ :case-7 {:out nil, :in (nil)}}

@@ -1,0 +1,3 @@
+{:status :checked,
+ :nses [hive-knowledge.basic-tools.format],
+ :checked-fn-count 2}

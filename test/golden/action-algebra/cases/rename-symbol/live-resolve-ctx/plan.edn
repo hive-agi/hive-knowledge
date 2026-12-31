@@ -1,0 +1,11 @@
+;; LIVE resolve-ctx rename — resolve-ctx ITSELF is in the loop (not a static
+;; seed, not a pure :derive). The harness drives the real
+;; `action-algebra.resolve-ctx/resolve-ctx` over before/ source-as-data: it
+;; resolves the def site, discovers the caller via carto-callers, pre-builds the
+;; rename CartoPatch through the carto rename composite, and harvests pre-state.
+;; This pins the live resolve boundary the MCP plan handler calls, end to end.
+{:action  {:adt/type    :Action
+           :adt/variant :action/rename-symbol
+           :qn          "shop.orders/normalize"
+           :new-name    "canonicalize"}
+ :resolve true}

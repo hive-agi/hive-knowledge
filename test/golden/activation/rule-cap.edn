@@ -1,0 +1,8 @@
+{:case-0 {:out 3, :in {}},
+ :case-1 {:out 3, :in {:then {:lane :floor}}},
+ :case-2 {:out 0, :in {:then {:cap 0}}},
+ :case-3 {:out 3, :in {:then {:lane :floor}}},
+ :case-4 {:out 3, :in {}},
+ :case-5 {:out 3, :in {}},
+ :case-6 {:out 3, :in {}},
+ :case-7 {:out 3, :in {}}}

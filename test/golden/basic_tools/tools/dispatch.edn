@@ -1,0 +1,18 @@
+{:unknown
+ {:content
+  [{:type "text",
+    :text
+    "{\"error\":\"Unknown command: nope. Available: search, semantic-glob, smart-read, structural-grep\"}"}],
+  :isError true},
+ :search
+ {:content
+  [{:type "text",
+    :text "{\"error\":\"Provide 'query' for code search\"}"}]},
+ :sem-glob
+ {:content
+  [{:type "text",
+    :text "{\"error\":\"Provide 'query' for semantic glob\"}"}]},
+ :read
+ {:content
+  [{:type "text", :text "{\"error\":\"Provide 'path' to read\"}"}]},
+ :help-keys 1}

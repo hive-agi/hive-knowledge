@@ -1,0 +1,42 @@
+{:case-0
+ {:out
+  "## Reconstructed Context (Compressed)\n\n---\n*Context: 0 ref categories*",
+  :in (nil nil)},
+ :case-1
+ {:out
+  "## Reconstructed Context (Compressed)\n\n### Decisions: 2 active\n### other: -1\n\n---\n*Context: 2 ref categories, 2 KG nodes, 0 edges*",
+  :in
+  ({:decisions ["v" ""], :other -1}
+   {:nodes #{"20260207023915-34ca6b05" "n3"}, :edges []})},
+ :case-2
+ {:out
+  "## Reconstructed Context (Compressed)\n\n---\n*Context: 0 ref categories*",
+  :in (nil nil)},
+ :case-3
+ {:out
+  "## Reconstructed Context (Compressed)\n\nKG Subgraph (3 nodes, 3 edges):\n  n2 -impl-> n2\n  n2 -impl-> n3 [1.0]\n  20260207 -ref-> n2\n\n---\n*Context: 0 ref categories, 3 KG nodes, 3 edges*",
+  :in
+  (nil
+   {:nodes #{"n2" "20260207023915-34ca6b05" "n3"},
+    :edges
+    [{:from "n2", :to "n2", :relation :implements}
+     {:from "n2", :to "n3", :relation :implements, :confidence 1.0}
+     {:from "20260207023915-34ca6b05",
+      :to "n2",
+      :relation :refines}]})},
+ :case-4
+ {:out
+  "## Reconstructed Context (Compressed)\n\n### Priority Conventions: 1 loaded\n\n---\n*Context: 1 ref categories*",
+  :in ({:priority-conventions ["a"]} nil)},
+ :case-5
+ {:out
+  "## Reconstructed Context (Compressed)\n\n---\n*Context: 0 ref categories*",
+  :in (nil nil)},
+ :case-6
+ {:out
+  "## Reconstructed Context (Compressed)\n\n---\n*Context: 0 ref categories*",
+  :in (nil nil)},
+ :case-7
+ {:out
+  "## Reconstructed Context (Compressed)\n\n---\n*Context: 0 ref categories*",
+  :in (nil nil)}}

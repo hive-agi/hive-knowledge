@@ -1,0 +1,4 @@
+[{:qn "shop.orders/normalize", :adt/variant :patch/delete-form}
+ {:body "(defn normalize [s]\n  (clojure.string/trim s))",
+  :file "src/shop/util.clj",
+  :adt/variant :patch/insert-form}]

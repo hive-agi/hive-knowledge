@@ -1,0 +1,11 @@
+[{:qn "shop.orders/normalize", :adt/variant :patch/delete-form}
+ {:body "(defn normalize [s]\n  (clojure.string/trim s))",
+  :file "src/shop/util.clj",
+  :adt/variant :patch/insert-form}
+ {:body "(m/=> normalize [:=> [:cat :string] :string])",
+  :file "src/shop/util.clj",
+  :adt/variant :patch/insert-form}
+ {:as "m",
+  :file "src/shop/util.clj",
+  :ns "malli.core",
+  :adt/variant :patch/add-require}]

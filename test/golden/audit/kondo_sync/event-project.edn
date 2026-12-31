@@ -1,0 +1,40 @@
+{:case-0
+ {:out {:project-id "p", :root nil},
+  :in {:coeffects {:event [:carto/scan-finished {:project-id "p"}]}}},
+ :case-1
+ {:out {:project-id "p", :root nil},
+  :in
+  {:coeffects
+   {:event [:carto/scan-finished {:project-id "p", :root ""}]}}},
+ :case-2
+ {:out {:project-id "p", :root "/s"},
+  :in
+  {:coeffects
+   {:event [:carto/scan-finished {:project-id "p", :scope "/s"}]}}},
+ :case-3
+ {:out {:project-id nil, :root "/s"},
+  :in
+  {:coeffects
+   {:event [:carto/scan-finished {:project-id "", :scope "/s"}]}}},
+ :case-4
+ {:out {:project-id "p", :root "/s"},
+  :in
+  {:coeffects
+   {:event [:carto/scan-finished {:project-id "p", :scope "/s"}]}}},
+ :case-5
+ {:out {:project-id "p", :root "/s"},
+  :in
+  {:coeffects
+   {:event [:carto/scan-finished {:project-id "p", :scope "/s"}]}}},
+ :case-6
+ {:out {:project-id nil, :root "/r"},
+  :in
+  {:coeffects
+   {:event
+    [:carto/scan-finished
+     {:project-id "", :root "/r", :scope "/s"}]}}},
+ :case-7
+ {:out {:project-id "p", :root "/r"},
+  :in
+  {:coeffects
+   {:event [:carto/scan-finished {:project-id "p", :root "/r"}]}}}}

@@ -1,0 +1,4 @@
+{:temp-project {:reindexed-fns 0, :reindexed-files 2},
+ :missing-dir {:reindexed-fns 0, :reindexed-files 0},
+ :index-fn {:indexed false, :reason "embedding-failed"},
+ :index-file {:indexed false, :reason "embedding-failed"}}

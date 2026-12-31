@@ -1,0 +1,11 @@
+{:out-adj [1 2 2],
+ :labels {"A" 0, "B" 0, "C" 1},
+ :counts {"A" 1, "B" 2, "C" 3},
+ :idx->node ["A" "B" "C"],
+ :n 3,
+ :adjncy [1 2 0 2 0 1],
+ :two-m 5.6,
+ :out-xadj [0 2 3 3],
+ :xadj [0 2 4 6],
+ :degree [1.8 2.0 1.8],
+ :scores {"A" 1.0, "B" 2.0, "C" 3.0}}

@@ -1,0 +1,88 @@
+{:case-0
+ {:out
+  "**Duration**: -1 minutes\n**Memories created**: -1\n**Memories accessed**: 0\n**Recall events**: 0\n**Hivemind shouts**: -1\n**KG edges created**: 0\n**Kanban movements**: 0",
+  :in
+  {:duration -1,
+   :created-count -1,
+   :accessed-count 0,
+   :recall-count 0,
+   :shout-count -1,
+   :kg-edge-count 0,
+   :kanban-mvs-count 0}},
+ :case-1
+ {:out
+  "**Duration**: -1 minutes\n**Memories created**: 0\n**Memories accessed**: 0\n**Recall events**: 0\n**Hivemind shouts**: -1\n**KG edges created**: 0\n**Kanban movements**: -1",
+  :in
+  {:duration -1,
+   :created-count 0,
+   :accessed-count 0,
+   :recall-count 0,
+   :shout-count -1,
+   :kg-edge-count 0,
+   :kanban-mvs-count -1}},
+ :case-2
+ {:out
+  "**Duration**: 0 minutes\n**Memories created**: -2\n**Memories accessed**: 0\n**Recall events**: 0\n**Hivemind shouts**: -1\n**KG edges created**: 0\n**Kanban movements**: -1",
+  :in
+  {:duration 0,
+   :created-count -2,
+   :accessed-count 0,
+   :recall-count 0,
+   :shout-count -1,
+   :kg-edge-count 0,
+   :kanban-mvs-count -1}},
+ :case-3
+ {:out
+  "**Duration**: -1 minutes\n**Memories created**: -1\n**Memories accessed**: 0\n**Recall events**: -2\n**Hivemind shouts**: -1\n**KG edges created**: 1\n**Kanban movements**: -1",
+  :in
+  {:duration -1,
+   :created-count -1,
+   :accessed-count 0,
+   :recall-count -2,
+   :shout-count -1,
+   :kg-edge-count 1,
+   :kanban-mvs-count -1}},
+ :case-4
+ {:out
+  "**Duration**: 1 minutes\n**Memories created**: -2\n**Memories accessed**: -3\n**Recall events**: -1\n**Hivemind shouts**: -1\n**KG edges created**: 0\n**Kanban movements**: 0",
+  :in
+  {:duration 1,
+   :created-count -2,
+   :accessed-count -3,
+   :recall-count -1,
+   :shout-count -1,
+   :kg-edge-count 0,
+   :kanban-mvs-count 0}},
+ :case-5
+ {:out
+  "**Duration**: 0 minutes\n**Memories created**: 0\n**Memories accessed**: 13\n**Recall events**: 1\n**Hivemind shouts**: -7\n**KG edges created**: -1\n**Kanban movements**: -3",
+  :in
+  {:duration 0,
+   :created-count 0,
+   :accessed-count 13,
+   :recall-count 1,
+   :shout-count -7,
+   :kg-edge-count -1,
+   :kanban-mvs-count -3}},
+ :case-6
+ {:out
+  "**Duration**: -14 minutes\n**Memories created**: -1\n**Memories accessed**: -9\n**Recall events**: 1\n**Hivemind shouts**: -3\n**KG edges created**: -2\n**Kanban movements**: 0",
+  :in
+  {:duration -14,
+   :created-count -1,
+   :accessed-count -9,
+   :recall-count 1,
+   :shout-count -3,
+   :kg-edge-count -2,
+   :kanban-mvs-count 0}},
+ :case-7
+ {:out
+  "**Duration**: 2 minutes\n**Memories created**: -14\n**Memories accessed**: 0\n**Recall events**: -2\n**Hivemind shouts**: 0\n**KG edges created**: -56\n**Kanban movements**: -41",
+  :in
+  {:duration 2,
+   :created-count -14,
+   :accessed-count 0,
+   :recall-count -2,
+   :shout-count 0,
+   :kg-edge-count -56,
+   :kanban-mvs-count -41}}}

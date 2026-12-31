@@ -1,0 +1,3 @@
+{:index {:indexed false, :reason "embedding-failed"},
+ :search [],
+ :stats {:dim 384, :capacity 50000}}

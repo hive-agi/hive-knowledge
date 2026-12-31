@@ -1,0 +1,16 @@
+{:case-0 {:out nil, :in nil},
+ :case-1 {:out ["1o2bjj1578qr20"], :in "1o2BjJ1578qr20"},
+ :case-2
+ {:out
+  ["hive-mcp.knowledge-graph.queries"
+   "hive-mcp"
+   "knowledge-graph"
+   "resolve-seeds"
+   "queries"
+   "traversal"],
+  :in "Fix hive-mcp.knowledge-graph.queries resolve-seeds traversal"},
+ :case-3 {:out nil, :in ""},
+ :case-4 {:out nil, :in nil},
+ :case-5 {:out nil, :in nil},
+ :case-6 {:out nil, :in nil},
+ :case-7 {:out nil, :in nil}}

@@ -1,0 +1,17 @@
+;; extract-effect-to-boundary: hoist the payment I/O out of shop.orders/charge
+;; into shop.boundary, leaving charge pure. Lowers to insert-form (boundary)
+;; + replace-form (now-pure source). Both files pre-exist.
+{:action {:adt/type    :Action
+          :adt/variant :action/extract-effect-to-boundary
+          :qn          "shop.orders/charge"
+          :effects     #{:io}
+          :boundary-ns "shop.boundary"}
+ :ctx {:proposed {"shop.orders/charge" "(defn charge [amount]
+  :ok)"
+                  "shop.boundary" "(defn charge-io [amount]
+  (send-payment! amount))"}
+       :source   {"shop.orders/charge" "(defn charge [amount]
+  (send-payment! amount)
+  :ok)"}
+       :file-of  {"shop.orders/charge"  "src/shop/orders.clj"
+                  "shop.boundary"       "src/shop/boundary.clj"}}}

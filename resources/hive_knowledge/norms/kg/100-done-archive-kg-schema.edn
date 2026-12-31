@@ -1,0 +1,98 @@
+{:tx-data
+ [{:db/ident       :task/id
+   :db/valueType   :db.type/string
+   :db/unique      :db.unique/identity
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Original kanban task ID from Chroma"}
+
+  {:db/ident       :task/title
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Task title/description"}
+
+  {:db/ident       :task/status
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Final status (always 'done' for archived tasks)"}
+
+  {:db/ident       :task/completed-at
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "When the task was moved to done"}
+
+  {:db/ident       :task/agent-id
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Agent that completed the task"}
+
+  {:db/ident       :task/session-id
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Session during which the task was completed"}
+
+  {:db/ident       :task/scope
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/index       true
+   :db/doc         "Project scope (e.g. 'hive-mcp', 'bookstore')"}
+
+  {:db/ident       :task/milestone
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Milestone this task belongs to (optional)"}
+
+  {:db/ident       :task/parent
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Parent task ID for hierarchical tasks (optional)"}
+
+  {:db/ident       :task/roadmap-id
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Roadmap this task belongs to (optional)"}
+
+  {:db/ident       :task/memory-ids
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/many
+   :db/doc         "Memory entry IDs associated with this task"}
+
+  {:db/ident       :task/files
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/many
+   :db/doc         "File paths touched by this task"}
+
+  {:db/ident       :task/duration-ms
+   :db/valueType   :db.type/long
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Duration from start to done in milliseconds (optional)"}
+
+  {:db/ident       :task/created-at
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "When the task was originally created"}
+
+  {:db/ident       :milestone/id
+   :db/valueType   :db.type/string
+   :db/unique      :db.unique/identity
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Milestone identifier"}
+
+  {:db/ident       :milestone/title
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Milestone title"}
+
+  {:db/ident       :milestone/roadmap
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Parent roadmap ID"}
+
+  {:db/ident       :milestone/phase
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Phase identifier (e.g. 'phase-1', 'v2')"}
+
+  {:db/ident       :milestone/done?
+   :db/valueType   :db.type/boolean
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Whether milestone is complete"}]}

@@ -1,0 +1,206 @@
+;; Golden: classification of the 9 surviving guard mutants of claim_unjustified.edn
+;; (hive-knowledge.cbc.mutant/classify-survivor, reachable-state form, decision D10).
+;;  - :equivalent, :level :model-checked: the dropped conjunct c satisfies `rest IMPLIES c` on all
+;;    1602 reachable states x the 12 attempt inputs, so the mutant takes no extra step.
+;;  - guard `true`: dropping the only conjunct leaves the same machine (vacuous), so the mutation
+;;    classified is its NEGATION (guard false: the transition never fires). :negation-check is
+;;    claim-model/check-machine on that mutant, compared like every other key. :unprotected = the
+;;    check passes although the reachable graph differs from the original's (move-to-todo reaches
+;;    the same 1602 states and differs only by its edges); the witness is the first state (sorted by pr-str) and args where the original takes a
+;;    step the mutant refuses, with the successor the original produces. :killed = the check refutes
+;;    the negated machine (move-to-done: 1557 states cannot reach done).
+;; Counts, by mutation operator: of the 56 guard mutants, DROP kills 47 and leaves these 9
+;; (claim_unjustified.edn); under drop the five constant-true guards are equivalent and vacuous.
+;; Negating the constant-true move-to-done guard kills one more: 48 killed. The split here is
+;; 4 equivalent (drop), 1 killed (negate), 4 unprotected (negate).
+[{:transition :claim.claim/keep,
+  :conjunct [:not= [:get [:var :state] :status] :done],
+  :kind :drop,
+  :class :equivalent,
+  :level :model-checked,
+  :bounds {:states 1602, :inputs 12, :argument-domain :claim/attempt}}
+ {:transition :claim.claim/reclaim,
+  :conjunct [:not= [:get [:var :state] :status] :done],
+  :kind :drop,
+  :class :equivalent,
+  :level :model-checked,
+  :bounds {:states 1602, :inputs 12, :argument-domain :claim/attempt}}
+ {:transition :claim.claim/refused,
+  :conjunct [:not= [:get [:var :state] :status] :done],
+  :kind :drop,
+  :class :equivalent,
+  :level :model-checked,
+  :bounds {:states 1602, :inputs 12, :argument-domain :claim/attempt}}
+ {:transition :claim.claim/steal,
+  :conjunct [:not= [:get [:var :state] :status] :done],
+  :kind :drop,
+  :class :equivalent,
+  :level :model-checked,
+  :bounds {:states 1602, :inputs 12, :argument-domain :claim/attempt}}
+ {:transition :claim/move-to-done,
+  :conjunct true,
+  :kind :negate,
+  :class :killed,
+  :killed-by :claim/done-reachable,
+  :negation-check
+  {:ok? false, :states 1557, :dead-ends 1557, :violations []}}
+ {:transition :claim/move-to-review,
+  :conjunct true,
+  :kind :negate,
+  :class :unprotected,
+  :witness
+  {:state
+   {:a-live :dead,
+    :last-lineage? false,
+    :last-owner :a,
+    :handover :none,
+    :last-verdict :skip,
+    :b-live :dead,
+    :prev-handover :none,
+    :taken-from :none,
+    :status :done,
+    :prev-holder :none,
+    :taken-from-liveness :none,
+    :prev-status :done,
+    :holder :none,
+    :last-steal? false},
+   :transition :claim/move-to-review,
+   :args {},
+   :taken-by :original,
+   :successor
+   {:a-live :dead,
+    :last-lineage? false,
+    :last-owner :none,
+    :handover :none,
+    :last-verdict :none,
+    :b-live :dead,
+    :prev-handover :none,
+    :taken-from :none,
+    :status :review,
+    :prev-holder :none,
+    :taken-from-liveness :none,
+    :prev-status :todo,
+    :holder :none,
+    :last-steal? false}},
+  :negation-check
+  {:ok? true, :states 1053, :dead-ends 0, :violations []}}
+ {:transition :claim/move-to-todo,
+  :conjunct true,
+  :kind :negate,
+  :class :unprotected,
+  :witness
+  {:state
+   {:a-live :dead,
+    :last-lineage? false,
+    :last-owner :a,
+    :handover :none,
+    :last-verdict :skip,
+    :b-live :dead,
+    :prev-handover :none,
+    :taken-from :none,
+    :status :done,
+    :prev-holder :none,
+    :taken-from-liveness :none,
+    :prev-status :done,
+    :holder :none,
+    :last-steal? false},
+   :transition :claim/move-to-todo,
+   :args {},
+   :taken-by :original,
+   :successor
+   {:a-live :dead,
+    :last-lineage? false,
+    :last-owner :none,
+    :handover :none,
+    :last-verdict :none,
+    :b-live :dead,
+    :prev-handover :none,
+    :taken-from :none,
+    :status :todo,
+    :prev-holder :none,
+    :taken-from-liveness :none,
+    :prev-status :todo,
+    :holder :none,
+    :last-steal? false}},
+  :negation-check
+  {:ok? true, :states 1602, :dead-ends 0, :violations []}}
+ {:transition :claim/owner-dies,
+  :conjunct true,
+  :kind :negate,
+  :class :unprotected,
+  :witness
+  {:state
+   {:a-live :dead,
+    :last-lineage? false,
+    :last-owner :a,
+    :handover :none,
+    :last-verdict :skip,
+    :b-live :dead,
+    :prev-handover :none,
+    :taken-from :none,
+    :status :done,
+    :prev-holder :none,
+    :taken-from-liveness :none,
+    :prev-status :done,
+    :holder :none,
+    :last-steal? false},
+   :transition :claim/owner-dies,
+   :args {:owner :a},
+   :taken-by :original,
+   :successor
+   {:a-live :dead,
+    :last-lineage? false,
+    :last-owner :none,
+    :handover :none,
+    :last-verdict :none,
+    :b-live :dead,
+    :prev-handover :none,
+    :taken-from :none,
+    :status :done,
+    :prev-holder :none,
+    :taken-from-liveness :none,
+    :prev-status :todo,
+    :holder :none,
+    :last-steal? false}},
+  :negation-check
+  {:ok? true, :states 491, :dead-ends 0, :violations []}}
+ {:transition :claim/owner-goes-dark,
+  :conjunct true,
+  :kind :negate,
+  :class :unprotected,
+  :witness
+  {:state
+   {:a-live :dead,
+    :last-lineage? false,
+    :last-owner :a,
+    :handover :none,
+    :last-verdict :skip,
+    :b-live :dead,
+    :prev-handover :none,
+    :taken-from :none,
+    :status :done,
+    :prev-holder :none,
+    :taken-from-liveness :none,
+    :prev-status :done,
+    :holder :none,
+    :last-steal? false},
+   :transition :claim/owner-goes-dark,
+   :args {:owner :a},
+   :taken-by :original,
+   :successor
+   {:a-live :unmeasurable,
+    :last-lineage? false,
+    :last-owner :none,
+    :handover :none,
+    :last-verdict :none,
+    :b-live :dead,
+    :prev-handover :none,
+    :taken-from :none,
+    :status :done,
+    :prev-holder :none,
+    :taken-from-liveness :none,
+    :prev-status :todo,
+    :holder :none,
+    :last-steal? false}},
+  :negation-check
+  {:ok? true, :states 547, :dead-ends 0, :violations []}}]

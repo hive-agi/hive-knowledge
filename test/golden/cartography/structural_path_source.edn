@@ -1,0 +1,11 @@
+{:blank-file :none,
+ :blank-scope :none,
+ :directory :scope,
+ :empty :none,
+ :file :file,
+ :file-wins :file,
+ :nil-scope :none,
+ :paths-empty :paths,
+ :paths-str :paths,
+ :paths-vec :paths,
+ :scope :scope}

@@ -1,0 +1,52 @@
+{:case-0
+ {:out {:error :proposer/invalid-context, :reason :bad-factors},
+  :in #:proposal{:incumbent {}, :factors :bad}},
+ :case-1
+ {:out {:error :proposer/invalid-context, :reason :bad-factors},
+  :in #:proposal{:incumbent :not-a-map, :factors :bad, :budget nil}},
+ :case-2
+ {:out {:error :proposer/invalid-context, :reason :bad-factors},
+  :in #:proposal{:incumbent {:b 1, :a 1}, :factors :bad, :limit 5}},
+ :case-3
+ {:out
+  {:ok
+   {:domain {:b [2 2], :a [2]},
+    :incumbent {},
+    :refutations #{},
+    :budget nil,
+    :limit 64,
+    :history [],
+    :constraints []}},
+  :in
+  #:proposal{:incumbent {}, :factors {:b [2 2], :a [2]}, :limit nil}},
+ :case-4
+ {:out {:error :proposer/invalid-context, :reason :bad-factors},
+  :in #:proposal{:incumbent :not-a-map, :factors :bad, :limit 1}},
+ :case-5
+ {:out {:error :proposer/invalid-context, :reason :bad-factors},
+  :in #:proposal{:incumbent {}, :factors :bad, :limit 5}},
+ :case-6
+ {:out
+  {:ok
+   {:domain {},
+    :incumbent {},
+    :refutations #{},
+    :budget 0,
+    :limit 64,
+    :history [],
+    :constraints []}},
+  :in #:proposal{:incumbent {}, :factors {}, :budget 0, :limit nil}},
+ :case-7
+ {:out
+  {:ok
+   {:domain {:a [2], :b [1]},
+    :incumbent {:a 1, :b 2},
+    :refutations #{},
+    :budget nil,
+    :limit 64,
+    :history [],
+    :constraints []}},
+  :in
+  #:proposal{:incumbent {:a 1, :b 2},
+             :factors {:a [2], :b [1]},
+             :budget nil}}}

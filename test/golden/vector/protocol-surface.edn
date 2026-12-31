@@ -1,0 +1,6 @@
+{:delete-vec! [["this" "id"]],
+ :flush-index! [["this"]],
+ :index-stats [["this"]],
+ :init-index! [["this" "opts"]],
+ :insert! [["this" "id" "embedding"]],
+ :search-nearest [["this" "query-vec" "k"]]}

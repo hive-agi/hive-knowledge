@@ -1,0 +1,72 @@
+{:case-0
+ {:out :explicit-reference,
+  :in
+  ({:source "agent",
+    :session "s1",
+    :project "p2",
+    :entry-session "s2",
+    :entry-project "p1",
+    :explicit? true})},
+ :case-1
+ {:out :explicit-reference,
+  :in
+  ({:source "agent",
+    :session "s1",
+    :project "p1",
+    :entry-session "s1",
+    :entry-project "p1",
+    :explicit? true})},
+ :case-2
+ {:out :user-feedback,
+  :in
+  ({:source "feedback",
+    :session "s1",
+    :project "p1",
+    :entry-session "s2",
+    :entry-project "p1",
+    :explicit? true})},
+ :case-3
+ {:out :cross-project,
+  :in
+  ({:source "catchup",
+    :session "s2",
+    :project "p1",
+    :entry-session "s1",
+    :entry-project "p2",
+    :explicit? false})},
+ :case-4
+ {:out :user-feedback,
+  :in
+  ({:source "feedback",
+    :session "s1",
+    :project "p1",
+    :entry-session "s1",
+    :entry-project "p1",
+    :explicit? false})},
+ :case-5
+ {:out :user-feedback,
+  :in
+  ({:source "feedback",
+    :session "s1",
+    :project "p2",
+    :entry-session "s2",
+    :entry-project "p1",
+    :explicit? true})},
+ :case-6
+ {:out :explicit-reference,
+  :in
+  ({:source "catchup",
+    :session "s2",
+    :project "p1",
+    :entry-session "s2",
+    :entry-project "p2",
+    :explicit? true})},
+ :case-7
+ {:out :explicit-reference,
+  :in
+  ({:source "agent",
+    :session "s1",
+    :project "p2",
+    :entry-session "s1",
+    :entry-project "p2",
+    :explicit? false})}}

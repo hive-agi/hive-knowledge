@@ -1,0 +1,16 @@
+{:tx-data
+ [{:db/ident       :blob/hash
+   :db/valueType   :db.type/string
+   :db/unique      :db.unique/identity
+   :db/cardinality :db.cardinality/one
+   :db/doc         "SHA-256 hex of :blob/content. Content-addressed key — re-transacting the same hash is a no-op upsert, which is how snapshot dedup gets its share-by-content semantics."}
+
+  {:db/ident       :blob/content
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Captured file body. One physical copy regardless of how many commit snapshots reference it."}
+
+  {:db/ident       :blob/byte-count
+   :db/valueType   :db.type/long
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Byte length of :blob/content — for dedup-ratio metrics without re-counting strings."}]}

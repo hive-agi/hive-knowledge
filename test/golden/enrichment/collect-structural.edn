@@ -1,0 +1,64 @@
+{:case-0
+ {:out
+  {:type :hive-knowledge.enrichment.data/l1-facts,
+   :forms [],
+   :ns-graph {},
+   :call-sites [],
+   :file-count 0},
+  :in ({:paths []})},
+ :case-1
+ {:out
+  {:type :hive-knowledge.enrichment.data/l1-facts,
+   :forms [],
+   :ns-graph {},
+   :call-sites [],
+   :file-count 0},
+  :in ({:query "V", :paths ["e"], :depth :medium})},
+ :case-2
+ {:out
+  {:type :hive-knowledge.enrichment.data/l1-facts,
+   :forms [],
+   :ns-graph {},
+   :call-sites [],
+   :file-count 0},
+  :in ({:paths [], :depth :shallow})},
+ :case-3
+ {:out
+  {:type :hive-knowledge.enrichment.data/l1-facts,
+   :forms [],
+   :ns-graph {},
+   :call-sites [],
+   :file-count 0},
+  :in ({:depth :shallow})},
+ :case-4
+ {:out
+  {:type :hive-knowledge.enrichment.data/l1-facts,
+   :forms [],
+   :ns-graph {},
+   :call-sites [],
+   :file-count 0},
+  :in ({:query "3qv3", :paths []})},
+ :case-5
+ {:out
+  {:type :hive-knowledge.enrichment.data/l1-facts,
+   :forms [],
+   :ns-graph {},
+   :call-sites [],
+   :file-count 0},
+  :in ({:paths ["xISb4" "Br"]})},
+ :case-6
+ {:out
+  {:type :hive-knowledge.enrichment.data/l1-facts,
+   :forms [],
+   :ns-graph {},
+   :call-sites [],
+   :file-count 0},
+  :in ({})},
+ :case-7
+ {:out
+  {:type :hive-knowledge.enrichment.data/l1-facts,
+   :forms [],
+   :ns-graph {},
+   :call-sites [],
+   :file-count 0},
+  :in ({})}}

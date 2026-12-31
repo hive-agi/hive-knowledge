@@ -1,0 +1,15 @@
+{:seed
+ {:type :hive-knowledge.enrichment.data/seed,
+  :query "q",
+  :scope nil,
+  :paths [],
+  :depth :deep,
+  :budget 15000,
+  :project-id "p"},
+ :file-limit 100,
+ :form-limit 50,
+ :top-forms ["b" "a"],
+ :top-nodes ["n2" "n3"],
+ :l3-all [:ax :d1 :d2 :c],
+ :dispatch-refs {:ctx-refs {:axioms "ctx-1"}, :kg-node-ids ["n2"]},
+ :predicates [false false false false true]}

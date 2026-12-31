@@ -1,0 +1,18 @@
+{:case-0 {:out [], :in []},
+ :case-1 {:out [], :in []},
+ :case-2
+ {:out [],
+  :in [{:id "b", :depends_on ["b"]} {:id "d", :depends_on ["c" "b"]}]},
+ :case-3
+ {:out [],
+  :in
+  [{:id "d", :depends_on ["a" "a"]}
+   {:id "c", :depends_on ["c" "c"], :from "x"}]},
+ :case-4
+ {:out [{:id "d", :depends_on [], :wave 1}],
+  :in [{:id "d", :depends_on []} {:id "b", :depends_on ["b" "c"]}]},
+ :case-5 {:out [], :in []},
+ :case-6 {:out [], :in [{:id "c", :depends_on ["b"], :from "$ref:c"}]},
+ :case-7
+ {:out [{:id "a", :depends_on [], :from "$ref:c", :wave 1}],
+  :in [{:id "a", :depends_on [], :from "$ref:c"}]}}

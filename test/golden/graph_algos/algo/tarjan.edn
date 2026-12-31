@@ -1,0 +1,7 @@
+{:adjacency {"A" ["B"], "B" ["C"], "C" ["A"]},
+ :cycle-3 [["A" "B" "C"]],
+ :dag-4 [["A"] ["B"] ["C"] ["D"]],
+ :two-cycles [["A" "B"] ["C" "D"]],
+ :cycles-2 [["A" "B"] ["C" "D"]],
+ :cycles-dag [],
+ :empty []}

@@ -1,0 +1,8 @@
+{:all
+ [{:id "t", :title "Typed", :T "axiom", :via :refines, :access 3}
+  {:id "n", :title "Untyped"}],
+ :seen [{:id "n", :title "Untyped"}],
+ :limited [{:id "t", :title "Typed", :T "axiom", :access 3}],
+ :one
+ {:id "t", :title "Typed", :T "axiom", :via :implements, :access 3},
+ :untitled nil}

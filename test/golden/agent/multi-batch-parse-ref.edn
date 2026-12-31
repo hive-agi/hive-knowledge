@@ -1,0 +1,9 @@
+{:case-0 {:out nil, :in "not-a-ref"},
+ :case-1 {:out nil, :in "Vu3W5t"},
+ :case-2 {:out nil, :in "p"},
+ :case-3 {:out nil, :in "j62"},
+ :case-4 {:out {:op-id "a", :path []}, :in "$ref:a"},
+ :case-5 {:out {:op-id "a", :path []}, :in "$ref:a"},
+ :case-6
+ {:out {:op-id "a", :path ["data" "id"]}, :in "$ref:a.data.id"},
+ :case-7 {:out {:op-id "", :path []}, :in "$ref:"}}

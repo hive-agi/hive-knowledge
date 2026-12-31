@@ -1,0 +1,39 @@
+{:case-0 {:out true, :in {:a "", :m nil, :task "", :p nil}},
+ :case-1
+ {:out false,
+  :in
+  {:agent-id nil,
+   :a "e",
+   :event-type nil,
+   :e nil,
+   :message nil,
+   :task "3",
+   :p nil}},
+ :case-2
+ {:out false, :in {:a nil, :e :m, :t nil, :project-id "ki", :p nil}},
+ :case-3 {:out false, :in {:m "UbO", :task "L"}},
+ :case-4
+ {:out true,
+  :in
+  {:agent-id "",
+   :a nil,
+   :e nil,
+   :task nil,
+   :t nil,
+   :project-id nil,
+   :p nil}},
+ :case-5
+ {:out false,
+  :in
+  {:a nil,
+   :e :D+,
+   :message nil,
+   :m "",
+   :task nil,
+   :t "YtJQ",
+   :p "6b2"}},
+ :case-6
+ {:out false, :in {:event-type "q2T", :message nil, :m "Wdye"}},
+ :case-7
+ {:out false,
+  :in {:event-type nil, :e "FBa97M", :m "", :project-id "7uPl5"}}}

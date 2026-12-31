@@ -1,0 +1,94 @@
+{:case-0 {:out [], :in ({} 1)},
+ :case-1
+ {:out
+  [{:id "b",
+    :score 1.0,
+    :source :kg,
+    :weighted-score 0.5,
+    :final-score 0.5}],
+  :in ({:kg [{:id "b", :score 1.0}]} 2)},
+ :case-2 {:out [], :in ({} 2)},
+ :case-3
+ {:out
+  [{:id "b",
+    :score 0.5,
+    :source :kg,
+    :weighted-score 0.25,
+    :final-score 0.25}],
+  :in ({:kg [{:id "b", :score 0.5}]} 2)},
+ :case-4
+ {:out
+  [{:id "b",
+    :score 1.0,
+    :source :semantic,
+    :weighted-score 1.0,
+    :final-score 1.0}],
+  :in
+  ({:text [{:id "a", :score 1.0} {:id "a", :score 0.5}],
+    :semantic [{:id "a", :score 0.65625} {:id "b", :score 1.0}],
+    :kg
+    [{:id "c", :score 1.0}
+     {:id "a", :score 0.5}
+     {:id "c", :score 1.0}]}
+   1)},
+ :case-5
+ {:out
+  [{:id "b",
+    :score 1.0,
+    :source :semantic,
+    :weighted-score 1.0,
+    :final-score 1.0}
+   {:id "a",
+    :score 0.90625,
+    :source :text,
+    :weighted-score 0.36250000000000004,
+    :final-score 0.36250000000000004}
+   {:id "c",
+    :score 0.5,
+    :source :text,
+    :weighted-score 0.2,
+    :final-score 0.2}],
+  :in
+  ({:semantic [{:id "b", :score 1.0}],
+    :text
+    [{:id "a", :score 0.90625}
+     {:id "c", :score 0.5}
+     {:id "a", :score 0.5}
+     {:id "a", :score 0.6875}]}
+   4)},
+ :case-6
+ {:out
+  [{:id "b",
+    :score 1.0,
+    :source :kg,
+    :weighted-score 0.5,
+    :final-score 0.5}],
+  :in ({:kg [{:id "b", :score 1.0}]} 2)},
+ :case-7
+ {:out
+  [{:id "a",
+    :score 1.0,
+    :source :semantic,
+    :weighted-score 1.0,
+    :final-score 1.0}
+   {:id "b",
+    :score 0.875,
+    :source :semantic,
+    :weighted-score 0.875,
+    :final-score 0.875}],
+  :in
+  ({:kg
+    [{:id "b", :score 0.625}
+     {:id "a", :score 1.0}
+     {:id "b", :score 0.75}
+     {:id "a", :score 0.6875}],
+    :semantic
+    [{:id "c", :score 0.75}
+     {:id "b", :score 0.875}
+     {:id "c", :score -0.0}
+     {:id "a", :score 1.0}],
+    :text
+    [{:id "c", :score 1.0}
+     {:id "a", :score 0.75}
+     {:id "a", :score 1.0}]}
+   2)}}

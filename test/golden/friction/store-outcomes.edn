@@ -1,0 +1,16 @@
+{:recorded
+ {:status :recorded, :id "e1", :fingerprint "46153199cd0d", :count 1},
+ :invalid
+ {:status :invalid,
+  :errors
+  {:kind
+   ["should be either :bug, :wrong-doc, :missing-capability, :unclear-error, :param-shape, :slow, :discoverability or :praise"]}},
+ :refused :not-written,
+ :resolved {:status :resolved, :id "e1", :resolution :fixed, :ref "c0ffee", :branch "staging"},
+ :again
+ {:status :invalid,
+  :errors {:status ["friction must be open to resolve"]}},
+ :missing
+ {:status :invalid, :errors {:id ["tool-friction entry not found"]}},
+ :top-open [],
+ :pending []}

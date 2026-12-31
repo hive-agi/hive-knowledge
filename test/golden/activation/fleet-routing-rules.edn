@@ -1,0 +1,21 @@
+{:rules
+ [{:id :fleet/hive-crawl,
+   :when {:cues #{"hive" "website" "crawl"}},
+   :then
+   {:goal {:tags ["fleet-index" "hive-crawl"]}, :lane :floor, :cap 1},
+   :cooldown 60}
+  {:id :fleet/hive-test,
+   :when
+   {:cues
+    #{"snapshot"
+      "property-based"
+      "based"
+      "property"
+      "tests"
+      "golden"}},
+   :then
+   {:goal {:tags ["fleet-index" "hive-test"]}, :lane :floor, :cap 1},
+   :cooldown 60}],
+ :tokens {"a" ["alpha" "beta"], "b" []},
+ :absent nil,
+ :install-absent 0}

@@ -1,0 +1,16 @@
+{:all-dead [],
+ :all-healthy
+ [#:claim{:type :decision,
+          :title "Use venice first",
+          :section :key-decisions,
+          :ref {:kind :nil},
+          :evidence "x",
+          :status-when-wrapped :unknown}],
+ :dead-first
+ [#:claim{:type :decision,
+          :title "Use venice first",
+          :section :key-decisions,
+          :ref {:kind :nil},
+          :evidence "x",
+          :status-when-wrapped :unknown}],
+ :no-backend []}

@@ -1,0 +1,33 @@
+{:degraded
+ {:probe-ok? true,
+  :status
+  {:adt/variant :backend/degraded,
+   :adt/type :BackendStatus,
+   :checked-at 1700000000000,
+   :reason :milvus/slow,
+   :message "rpc > 500ms"},
+  :summary
+  "degraded @ 1700000000000 reason=:milvus/slow msg=rpc > 500ms",
+  :variant :backend/degraded,
+  :calls-on-miss 1},
+ :down
+ {:probe-ok? true,
+  :status
+  {:adt/variant :backend/down,
+   :adt/type :BackendStatus,
+   :checked-at 1700000000000,
+   :reason :milvus/dead,
+   :since 1700000000000},
+  :summary
+  "down @ 1700000000000 reason=:milvus/dead since=1700000000000",
+  :variant :backend/down,
+  :calls-on-miss 1},
+ :healthy
+ {:probe-ok? true,
+  :status
+  {:adt/variant :backend/healthy,
+   :adt/type :BackendStatus,
+   :checked-at 1700000000000},
+  :summary "healthy @ 1700000000000",
+  :variant :backend/healthy,
+  :calls-on-miss 1}}

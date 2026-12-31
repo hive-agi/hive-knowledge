@@ -1,0 +1,90 @@
+;; The rule block for memory-level publication: a worktree is never created ON
+;; a multi-project root, only in one of its module repositories. Proposed for
+;; the coordinator; tests read this copy.
+;;
+;; Three surfaces, one per way a harness creates a worktree, so each rule
+;; carries ONE `:match/tool` and its own examples: the engine's input-ignored
+;; mutant empties `:tool/input`, and a single rule covering both EnterWorktree
+;; shapes would fail it (an unnamed call survives the mutation by design).
+;;
+;; The examples name the operator's directories under `~/PP`; the test audits
+;; them against a throwaway home holding the same shape, never the host's. NOTE:
+;; example maps are PLAIN maps, never `#:tool{...}` — the example key is `:cwd`,
+;; and namespacing it to `:tool/cwd` leaves the engine with no directory at all.
+[#:rule{:id :guard/no-worktree-of-multi-project-root
+        :phases #{:pre-tool}
+        :match #:match{:tool ["Bash" "bash"],
+                       :pred :pred/worktree-on-multi-project-root}
+        :verdict :deny
+        :examples
+        {:fires [{:tool/name "Bash"
+                  :tool/input {:command "git worktree add ../f-wt/rp01 -b feat/x origin/staging"}
+                  :cwd "~/PP/bookstore"}
+                 {:tool/name "Bash"
+                  :tool/input {:command "cd ~/PP/bookstore && git worktree add ../f-wt/x"}
+                  :cwd "~/PP/bookstore-wt/rp01-spec"}]
+         :passes [{:tool/name "Bash"
+                   :tool/input {:command "git worktree add ../auth-wt -b feat/y origin/staging"}
+                   :cwd "~/PP/bookstore/auth-service"}
+                  {:tool/name "Bash"
+                   :tool/input {:command "git -C ~/PP/bookstore/till-web worktree add ~/PP/bookstore/till-web-wt-x -b feat/x origin/staging"}
+                   :cwd "~/PP/bookstore"}
+                  {:tool/name "Bash"
+                   :tool/input {:command "git worktree add ../k8s-lab-wt-y -b feat/y origin/staging"}
+                   :cwd "~/PP/bookstore/k8s-lab"}
+                  {:tool/name "Bash"
+                   :tool/input {:command "git worktree list"}
+                   :cwd "~/PP/bookstore"}]}
+        :reason
+        "this creates a worktree OF a multi-project root: a repository with submodules whose own .hive-project.edn says :type :workspace (the HCR umbrella, ~/PP/bookstore and its linked worktrees), or with two or more checked-out submodules that carry their own .hive-project.edn. Such a worktree drags a whole copy of the platform along and hides where the real work is. Create the worktree in the module repository that owns the change instead: git -C <root>/<module> worktree add <root>/<module>-wt-<topic> -b <branch> <base>, then cd into it. A module that merely has submodules of its own (a leaf library, vendored terraform modules) is not a multi-project root, so that command passes there."}
+ #:rule{:id :guard/no-enter-worktree-by-name-on-multi-project-root
+        :phases #{:pre-tool}
+        :match #:match{:tool ["EnterWorktree"],
+                       :pred :pred/worktree-on-multi-project-root,
+                       :input-pattern ":name"}
+        :verdict :deny
+        :examples
+        {:fires [{:tool/name "EnterWorktree", :tool/input {:name "rp09"},
+                  :cwd "~/PP/bookstore"}]
+         :passes [{:tool/name "EnterWorktree"
+                   :tool/input {:path "~/PP/bookstore-wt/ar03/auth-service"}
+                   :cwd "~/PP/bookstore"}
+                  {:tool/name "EnterWorktree", :tool/input {:name "x"},
+                   :cwd "~/PP/bookstore/till-web"}]}
+        :reason
+        "this EnterWorktree CREATES a worktree under a multi-project root: a repository with submodules whose own .hive-project.edn says :type :workspace (the HCR umbrella), or with two or more checked-out submodules that carry their own .hive-project.edn. Create it in the module repository instead: git -C <root>/<module> worktree add <root>/<module>-wt-<topic> -b <branch> <base>, then enter that path. EnterWorktree by `path` for an EXISTING worktree is fine, and so is any EnterWorktree from a module that merely has submodules of its own."}
+ #:rule{:id :guard/no-enter-unnamed-worktree-on-multi-project-root
+        :phases #{:pre-tool}
+        :match #:match{:tool ["EnterWorktree"],
+                       :pred :pred/worktree-on-multi-project-root,
+                       :input-pattern "^(?!.*:path)"}
+        :verdict :deny
+        :examples
+        {:fires [{:tool/name "EnterWorktree", :tool/input {}, :cwd "~/PP/bookstore"}]
+         :passes [{:tool/name "EnterWorktree"
+                   :tool/input {:path "~/PP/bookstore-wt/ar03/auth-service"}
+                   :cwd "~/PP/bookstore"}]}
+        :reason
+        "this EnterWorktree names neither `path` nor `name`, so it creates a worktree under a multi-project root: a repository with submodules whose own .hive-project.edn says :type :workspace (the HCR umbrella), or with two or more checked-out submodules that carry their own .hive-project.edn. Create it in the module repository instead: git -C <root>/<module> worktree add <root>/<module>-wt-<topic> -b <branch> <base>, then enter that path."}
+ #:rule{:id :guard/no-ship-worktree-on-multi-project-root
+        :phases #{:pre-tool}
+        :match #:match{:tool ["mcp__hive__git"],
+                       :pred :pred/worktree-on-multi-project-root}
+        :verdict :deny
+        :examples
+        {:fires [{:tool/name "mcp__hive__git", :tool/input {:command "ship worktree enter rp09"},
+                  :cwd "~/PP/bookstore"}
+                 {:tool/name "mcp__hive__git"
+                  :tool/input {:command "ship worktree add rp09"
+                               :directory "~/PP/bookstore"}}]
+         :passes [{:tool/name "mcp__hive__git"
+                   :tool/input {:command "ship worktree enter rp09", :repo "auth-service"}
+                   :cwd "~/PP/bookstore"}
+                  {:tool/name "mcp__hive__git"
+                   :tool/input {:command "ship worktree add x", :repo "till-web"
+                                :directory "~/PP/bookstore"}}
+                  {:tool/name "mcp__hive__git"
+                   :tool/input {:command "ship worktree add x"
+                                :directory "~/PP/bookstore/k8s-lab"}}]}
+        :reason
+        "this ship worktree targets a multi-project root: a repository with submodules whose own .hive-project.edn says :type :workspace (the HCR umbrella), or with two or more checked-out submodules that carry their own .hive-project.edn. The worktree would land on the umbrella and drag a whole copy of the platform along. Name the module instead: repo <module> with directory <root>, or directory <root>/<module> alone. A module that merely has submodules of its own is not a multi-project root, so either form passes there."}]

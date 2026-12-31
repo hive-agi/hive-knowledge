@@ -1,0 +1,6 @@
+{:after-cd ["/repo/sub"],
+ :nil-command [],
+ :no-git [],
+ :not-a-switch [],
+ :plain ["/repo"],
+ :with-C ["/other"]}

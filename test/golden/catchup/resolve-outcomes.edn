@@ -1,0 +1,3 @@
+{:present "clojure.core/inc",
+ :missing nil,
+ :throws {:sym no.such.ns/missing}}

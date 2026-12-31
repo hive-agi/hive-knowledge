@@ -1,0 +1,69 @@
+{:case-0
+ {:out #:adt{:variant :conv-patch/empty, :type :ConvPatch}, :in ()},
+ :case-1
+ {:out #:adt{:variant :conv-patch/empty, :type :ConvPatch},
+  :in (nil #:adt{:variant :conv-patch/empty, :type :ConvPatch})},
+ :case-2
+ {:out
+  {:adt/variant :conv-patch/retract-msg,
+   :adt/type :ConvPatch,
+   :msg-id "JK"},
+  :in
+  (#:adt{:variant :conv-patch/empty, :type :ConvPatch}
+   {:adt/variant :conv-patch/retract-msg,
+    :adt/type :ConvPatch,
+    :msg-id "JK"}
+   #:adt{:variant :conv-patch/empty, :type :ConvPatch}
+   nil)},
+ :case-3
+ {:out
+  {:adt/variant :conv-patch/concat,
+   :adt/type :ConvPatch,
+   :patches
+   [{:adt/variant :conv-patch/amend-msg,
+     :adt/type :ConvPatch,
+     :msg-id "CHW",
+     :merge {:g ""}}
+    #:adt{:variant :conv-patch/empty, :type :ConvPatch}
+    {:adt/variant :conv-patch/retract-msg,
+     :adt/type :ConvPatch,
+     :msg-id ""}]},
+  :in
+  (nil
+   {:adt/variant :conv-patch/concat,
+    :adt/type :ConvPatch,
+    :patches
+    [{:adt/variant :conv-patch/amend-msg,
+      :adt/type :ConvPatch,
+      :msg-id "CHW",
+      :merge {:g ""}}
+     #:adt{:variant :conv-patch/empty, :type :ConvPatch}
+     {:adt/variant :conv-patch/retract-msg,
+      :adt/type :ConvPatch,
+      :msg-id ""}]}
+   nil)},
+ :case-4
+ {:out
+  {:adt/variant :conv-patch/amend-msg,
+   :adt/type :ConvPatch,
+   :msg-id "63",
+   :merge {:v5 "Wk", :z- "nQX", :+ ""}},
+  :in
+  ({:adt/variant :conv-patch/amend-msg,
+    :adt/type :ConvPatch,
+    :msg-id "63",
+    :merge {:v5 "Wk", :z- "nQX", :+ ""}})},
+ :case-5
+ {:out #:adt{:variant :conv-patch/empty, :type :ConvPatch}, :in (nil)},
+ :case-6
+ {:out
+  {:adt/variant :conv-patch/retract-msg,
+   :adt/type :ConvPatch,
+   :msg-id "yyu"},
+  :in
+  (nil
+   {:adt/variant :conv-patch/retract-msg,
+    :adt/type :ConvPatch,
+    :msg-id "yyu"})},
+ :case-7
+ {:out #:adt{:variant :conv-patch/empty, :type :ConvPatch}, :in (nil)}}

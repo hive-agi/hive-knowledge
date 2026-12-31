@@ -1,0 +1,6 @@
+{:block
+ "{:rule/id      :guard/no-ai-attribution\n :rule/phases  #{:pre-tool}\n :rule/match   {:match/tool [\"Bash\"]\n                :match/input-pattern \"Co-?Authored-?By\"}\n :rule/verdict :deny\n :rule/reason  \"no AI attribution in commits or PRs\"}",
+ :empty nil,
+ :nil nil,
+ :no-block nil,
+ :two "{:a 1}"}

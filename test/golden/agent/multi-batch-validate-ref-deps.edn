@@ -1,0 +1,30 @@
+{:case-0 {:out [], :in []},
+ :case-1
+ {:out
+  ["Operation 'a' has $ref to 'c' but doesn't declare it in depends_on"],
+  :in
+  [{:id "c", :depends_on ["a" "b"]}
+   {:id "a", :depends_on ["b"], :from "$ref:c"}]},
+ :case-2
+ {:out [],
+  :in
+  [{:id "c", :depends_on ["b"]}
+   {:id "d", :depends_on ["b" "a"]}
+   {:id "a", :depends_on ["a"], :from "x"}
+   {:id "c", :depends_on ["a"]}]},
+ :case-3
+ {:out
+  ["Operation 'd' has $ref to 'c' but doesn't declare it in depends_on"],
+  :in
+  [{:id "b", :depends_on []}
+   {:id "d", :depends_on ["a"], :from "$ref:c"}
+   {:id "c", :depends_on ["c"], :from "x"}]},
+ :case-4
+ {:out
+  ["Operation 'd' has $ref to 'a' but doesn't declare it in depends_on"],
+  :in [{:id "d", :depends_on [], :from "$ref:a.data.id"}]},
+ :case-5
+ {:out [], :in [{:id "d", :depends_on ["b" "c"], :from "$ref:c"}]},
+ :case-6
+ {:out [], :in [{:id "d", :depends_on []} {:id "c", :depends_on []}]},
+ :case-7 {:out [], :in [{:id "c", :depends_on []}]}}

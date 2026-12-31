@@ -1,0 +1,4 @@
+{:extension-key :memory/activation,
+ :dry {},
+ :hit {:pins ["m1" "m2"]},
+ :nil-ctx {}}

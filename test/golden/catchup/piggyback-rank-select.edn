@@ -1,0 +1,41 @@
+{:case-0
+ {:out {:deliver {:synthesis {}}, :defer {}, :offers {}},
+  :in ({:synthesis {}} nil)},
+ :case-1
+ {:out
+  {:deliver
+   {:synthesis {:v "", :x2 ""}, :context "a decision about clojure"},
+   :defer {},
+   :offers {}},
+  :in
+  ({:synthesis {:v "", :x2 ""}, :context "a decision about clojure"}
+   {:cues #{}, :char-budget nil, :patience {}, :ceiling 2})},
+ :case-2 {:out {:deliver {}, :defer {}, :offers {}}, :in ({} nil)},
+ :case-3
+ {:out {:deliver {:context "the carto graph"}, :defer {}, :offers {}},
+  :in
+  ({:context "the carto graph"}
+   {:cues nil, :gate? false, :patience {}})},
+ :case-4
+ {:out
+  {:deliver
+   {:synthesis "a decision about clojure",
+    :kg-insights "the carto graph",
+    :context {:q "p6h", :v* "G"}},
+   :defer {},
+   :offers {}},
+  :in
+  ({:context {:q "p6h", :v* "G"},
+    :synthesis "a decision about clojure",
+    :kg-insights "the carto graph"}
+   nil)},
+ :case-5
+ {:out
+  {:deliver {:kg-insights {:Q "02A9f", :*i9 "Ck"}},
+   :defer {},
+   :offers {}},
+  :in ({:kg-insights {:Q "02A9f", :*i9 "Ck"}} nil)},
+ :case-6 {:out {:deliver {}, :defer {}, :offers {}}, :in ({} nil)},
+ :case-7
+ {:out {:deliver {:synthesis {}}, :defer {}, :offers {}},
+  :in ({:synthesis {}} nil)}}

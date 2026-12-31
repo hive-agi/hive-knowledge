@@ -1,0 +1,30 @@
+;; move-form: relocate shop.orders/normalize into the existing shop.util ns,
+;; CO-MOVING its attached (m/=> normalize …) malli schema satellite (SCHEMA-AA-1).
+;; Lowers to delete-form{:with-schemas?} (strips defn + satellite from source)
+;; ++ insert-form (defn into dest) ++ insert-form (satellite into dest)
+;; ++ exact add-require (malli.core :as m into dest). The source keeps its
+;; now-unused malli require (strip-schemas removes the satellite form, not the
+;; libspec).
+{:action {:adt/type    :Action
+          :adt/variant :action/move-form
+          :qn          "shop.orders/normalize"
+          :to-file     "src/shop/util.clj"}
+ :ctx {:source  {"shop.orders/normalize" "(defn normalize [s]
+  (clojure.string/trim s))"}
+       :proposed {"shop.orders/normalize" "(defn normalize [s]
+  (clojure.string/trim s))"}
+       :file-of {"shop.orders/normalize" "src/shop/orders.clj"}
+       :effect-set {"shop.orders/normalize" #{}}
+       :requires {"shop.orders/normalize" #{}}
+       :move/to-ns "shop.util"
+       :move/target {:status :existing :file "src/shop/util.clj" :ns "shop.util"}
+       :move/requirements {:status :resolved
+                           :all #{"malli.core"}
+                           :source-specs [{:ns "malli.core" :as "m"}]
+                           :target-specs []
+                           :present-specs []
+                           :add-specs [{:ns "malli.core" :as "m"}]
+                           :conflicts []
+                           :missing-source-nses #{}}
+       :schemas {"shop.orders/normalize" [{:text    "(m/=> normalize [:=> [:cat :string] :string])"
+                                           :require {:ns "malli.core" :as "m"}}]}}}

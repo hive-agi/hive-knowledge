@@ -1,0 +1,97 @@
+{:case-0
+ {:out {:variant :add-msg, :msg-id "m3"},
+  :in
+  {:adt/variant :conv-patch/add-msg,
+   :adt/type :ConvPatch,
+   :msg-id "m3",
+   :role :user,
+   :content "a",
+   :parent nil}},
+ :case-1
+ {:out {:variant :annotate, :msg-id "m1"},
+  :in
+  {:adt/variant :conv-patch/annotate,
+   :adt/type :ConvPatch,
+   :msg-id "m1",
+   :annotations {:k "b"}}},
+ :case-2
+ {:out nil,
+  :in
+  {:adt/variant :conv-patch/concat,
+   :adt/type :ConvPatch,
+   :patches
+   [{:adt/variant :conv-patch/add-msg,
+     :adt/type :ConvPatch,
+     :msg-id "m1",
+     :role :user,
+     :content "b",
+     :parent nil}
+    {:adt/variant :conv-patch/add-msg,
+     :adt/type :ConvPatch,
+     :msg-id "m3",
+     :role :user,
+     :content "b",
+     :parent "m1"}
+    {:adt/variant :conv-patch/annotate,
+     :adt/type :ConvPatch,
+     :msg-id "m2",
+     :annotations {:k "b"}}
+    {:adt/variant :conv-patch/add-msg,
+     :adt/type :ConvPatch,
+     :msg-id "m1",
+     :role :user,
+     :content "b",
+     :parent nil}]}},
+ :case-3
+ {:out nil,
+  :in
+  {:adt/variant :conv-patch/concat,
+   :adt/type :ConvPatch,
+   :patches
+   [{:adt/variant :conv-patch/add-msg,
+     :adt/type :ConvPatch,
+     :msg-id "m1",
+     :role :user,
+     :content "b",
+     :parent nil}
+    {:adt/variant :conv-patch/replace-msg,
+     :adt/type :ConvPatch,
+     :msg-id "m1",
+     :new-content "b"}
+    {:adt/variant :conv-patch/annotate,
+     :adt/type :ConvPatch,
+     :msg-id "m2",
+     :annotations {:k "b"}}
+    {:adt/variant :conv-patch/add-msg,
+     :adt/type :ConvPatch,
+     :msg-id "m1",
+     :role :user,
+     :content "a",
+     :parent nil}]}},
+ :case-4
+ {:out {:variant :replace-msg, :msg-id "m3"},
+  :in
+  {:adt/variant :conv-patch/replace-msg,
+   :adt/type :ConvPatch,
+   :msg-id "m3",
+   :new-content "b"}},
+ :case-5
+ {:out nil, :in #:adt{:variant :conv-patch/empty, :type :ConvPatch}},
+ :case-6
+ {:out {:variant :add-msg, :msg-id "m3"},
+  :in
+  {:adt/variant :conv-patch/add-msg,
+   :adt/type :ConvPatch,
+   :msg-id "m3",
+   :role :user,
+   :content "b",
+   :parent nil}},
+ :case-7
+ {:out {:variant :add-msg, :msg-id "m3"},
+  :in
+  {:adt/variant :conv-patch/add-msg,
+   :adt/type :ConvPatch,
+   :msg-id "m3",
+   :role :user,
+   :content "a",
+   :parent "m1"}}}

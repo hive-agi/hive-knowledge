@@ -1,0 +1,19 @@
+{:outline
+ {:node-id "b",
+  :confidence 0.9,
+  :predicate "sharpens",
+  :relation :refines,
+  :depth 2},
+ :focus
+ {:node-id "a",
+  :confidence 0.9,
+  :predicate "sharpens",
+  :relation :refines,
+  :depth 1,
+  :from "a"},
+ :frontier
+ {:node-id "b",
+  :confidence 0.9,
+  :predicate "sharpens",
+  :relation :refines},
+ :bare {:node-id "y", :confidence nil, :relation nil, :depth 0}}

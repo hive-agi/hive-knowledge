@@ -1,0 +1,20 @@
+{:tx-data
+ [{:db/ident       :done-task/created-at
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Kanban task creation timestamp (inst)"}
+
+  {:db/ident       :done-task/started-at
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Kanban task start timestamp (inst)"}
+
+  {:db/ident       :done-task/description
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Task description at completion"}
+
+  {:db/ident       :done-task/priority
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Task priority at completion (high|medium|low)"}]}

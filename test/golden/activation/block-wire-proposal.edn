@@ -1,0 +1,18 @@
+{:case-0
+ {:out {:id "kw", :title "T"}, :in {:id :kw, :title "T", :access -1}},
+ :case-1
+ {:out nil, :in {:id 7, :title "U", :T "", :via :refines, :access -1}},
+ :case-2
+ {:out {:id "a", :title "U"},
+  :in {:id "a", :title "U", :via nil, :access -1}},
+ :case-3 {:out nil, :in {:id "", :title ""}},
+ :case-4
+ {:out {:id "a", :title "T", :via "refines"},
+  :in {:id "a", :title "T", :via :refines}},
+ :case-5
+ {:out {:id "a", :title "U"},
+  :in {:id "a", :title "U", :via nil, :access -7}},
+ :case-6
+ {:out {:id "b", :title "sym", :T "axiom"},
+  :in {:id "b", :title sym, :T :axiom, :access -3}},
+ :case-7 {:out nil, :in {:id 7, :title "T", :T :axiom, :via nil}}}

@@ -1,0 +1,48 @@
+{:case-0 {:out nil, :in ({} {} #{} "x")},
+ :case-1 {:out nil, :in ({"x" []} {"z" 0.9} #{"s"} "absent")},
+ :case-2 {:out nil, :in ({} {"z" 0.9} #{} "absent")},
+ :case-3 {:out nil, :in ({"x" []} {} #{"s"} "absent")},
+ :case-4
+ {:out :implements,
+  :in
+  ({"x"
+    [{:target "z", :weight 0.2, :relation :implements}
+     {:target "s", :weight 0.2, :relation :implements}
+     {:target "z", :weight 0.2, :relation :implements}]}
+   {"z" 0.3, "y" 0.3}
+   #{}
+   "x")},
+ :case-5
+ {:out :refines,
+  :in
+  ({"x"
+    [{:target "s", :weight 1.0, :relation :refines}
+     {:target "z", :weight 0.8, :relation :implements}
+     {:target "s", :weight 0.8, :relation :refines}
+     {:target "s", :weight 1.0, :relation :depends-on}
+     {:target "s", :weight 0.2, :relation :implements}]}
+   {"y" 0.3, "z" 0.9}
+   #{"s"}
+   "x")},
+ :case-6
+ {:out :implements,
+  :in
+  ({"x"
+    [{:target "s", :weight 0.2, :relation :implements}
+     {:target "z", :weight 0.8, :relation :refines}]}
+   {"y" 0.3}
+   #{"s"}
+   "x")},
+ :case-7
+ {:out :refines,
+  :in
+  ({"x"
+    [{:target "z", :weight 1.0, :relation :depends-on}
+     {:target "y", :weight 0.2, :relation :implements}
+     {:target "z", :weight 0.2, :relation :depends-on}
+     {:target "y", :weight 0.2, :relation :implements}
+     {:target "z", :weight 0.2, :relation :depends-on}
+     {:target "s", :weight 0.8, :relation :refines}]}
+   {}
+   #{"s"}
+   "x")}}

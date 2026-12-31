@@ -1,0 +1,84 @@
+{:circuit-open
+ {:failure :circuit-open,
+  :resolve
+  {:status :store-unavailable,
+   :read :entry,
+   :message
+   "the memory store failed the entry read (:circuit-open); the entry was not judged, retry when the store answers",
+   :error :circuit-open,
+   :result
+   "{:success? false, :error :circuit-open, :retry-after 14836, :reconnecting? true}",
+   :id "20261107-abc"},
+  :record
+  {:status :store-unavailable,
+   :read :fingerprint,
+   :message
+   "the memory store failed the fingerprint read (:circuit-open); the entry was not judged, retry when the store answers",
+   :error :circuit-open,
+   :result
+   "{:success? false, :error :circuit-open, :retry-after 14836, :reconnecting? true}",
+   :fingerprint "46153199cd0d"},
+  :list
+  {:status :store-unavailable,
+   :read :open-frictions,
+   :message
+   "the memory store failed the open-frictions read (:circuit-open); the entry was not judged, retry when the store answers",
+   :error :circuit-open,
+   :result
+   "{:success? false, :error :circuit-open, :retry-after 14836, :reconnecting? true}"},
+  :writes 0},
+ :error
+ {:failure :error,
+  :resolve
+  {:status :store-unavailable,
+   :read :entry,
+   :message
+   "the memory store failed the entry read (\"\\\"connection refused\\\"\"); the entry was not judged, retry when the store answers",
+   :error "\"connection refused\"",
+   :result "{:success? false, :error \"connection refused\"}",
+   :id "20261107-abc"},
+  :record
+  {:status :store-unavailable,
+   :read :fingerprint,
+   :message
+   "the memory store failed the fingerprint read (\"\\\"connection refused\\\"\"); the entry was not judged, retry when the store answers",
+   :error "\"connection refused\"",
+   :result "{:success? false, :error \"connection refused\"}",
+   :fingerprint "46153199cd0d"},
+  :list
+  {:status :store-unavailable,
+   :read :open-frictions,
+   :message
+   "the memory store failed the open-frictions read (\"\\\"connection refused\\\"\"); the entry was not judged, retry when the store answers",
+   :error "\"connection refused\"",
+   :result "{:success? false, :error \"connection refused\"}"},
+  :writes 0},
+ :timeout
+ {:failure :timeout,
+  :resolve
+  {:status :store-unavailable,
+   :read :entry,
+   :message
+   "the memory store failed the entry read (:milvus/read-incomplete); the entry was not judged, retry when the store answers",
+   :error :milvus/read-incomplete,
+   :result
+   "{:error :milvus/read-incomplete, :failed [{:message \"timed out\"}], :partial []}",
+   :id "20261107-abc"},
+  :record
+  {:status :store-unavailable,
+   :read :fingerprint,
+   :message
+   "the memory store failed the fingerprint read (:milvus/read-incomplete); the entry was not judged, retry when the store answers",
+   :error :milvus/read-incomplete,
+   :result
+   "{:error :milvus/read-incomplete, :failed [{:message \"timed out\"}], :partial []}",
+   :fingerprint "46153199cd0d"},
+  :list
+  {:status :store-unavailable,
+   :read :open-frictions,
+   :message
+   "the memory store failed the open-frictions read (:milvus/read-incomplete); the entry was not judged, retry when the store answers",
+   :error :milvus/read-incomplete,
+   :result
+   "{:error :milvus/read-incomplete, :failed [{:message \"timed out\"}], :partial []}"},
+  :writes 0}}

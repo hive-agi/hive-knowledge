@@ -1,0 +1,5 @@
+{:strategy? [true true false false],
+ :prepare {:messages [{:role "user", :content "hi"}], :tokens-used 0},
+ :crystallize {:nodes-created 0, :edges-created 0},
+ :tokens-string 2,
+ :tokens-msgs 2}

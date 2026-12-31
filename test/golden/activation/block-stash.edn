@@ -1,0 +1,10 @@
+{:put nil,
+ :empty-put nil,
+ :emitted
+ [{:id "a", :title "A"}
+  {:id "c", :title "C"}
+  {:id "d", :title "D"}
+  {:id "e", :title "E"}],
+ :second-emit nil,
+ :drain-unknown nil,
+ :no-caller nil}

@@ -1,0 +1,8 @@
+{:matched
+ [{:kg-edge/id "e1",
+   :kg-edge/relation :relates,
+   :node-id "b",
+   :predicate "motivates"}],
+ :unmatched [#:kg-edge{:id "e404", :relation :refines}],
+ :id-less [#:kg-edge{:relation :depends-on}],
+ :empty []}

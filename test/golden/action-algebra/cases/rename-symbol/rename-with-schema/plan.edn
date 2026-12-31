@@ -1,0 +1,18 @@
+;; LIVE resolve-ctx rename WITH an attached malli schema (SCHEMA-AA-8).
+;; resolve-ctx ITSELF is in the loop: it drives the carto rename composite over
+;; before/ source-as-data, which (a) renames the defn, (b) rewrites the caller
+;; `process-order`, and (c) rewrites the nameless `(m/=> normalize …)` satellite
+;; subject via a POSITIONAL :patch/replace-form whose target is a file-position
+;; {:file :line}. The satellite tracks its renamed subject so the malli contract
+;; is not orphaned.
+;;
+;; Two harness supports this case pins (both in fixture.clj):
+;;   1. localize-op remaps the positional target's :file onto the temp tree —
+;;      else the op would edit before/ instead of the throwaway copy.
+;;   2. before-index skips the m/=> satellite (its :name is the SUBJECT symbol)
+;;      so it does not shadow `normalize`'s real defn on the same qn.
+{:action  {:adt/type    :Action
+           :adt/variant :action/rename-symbol
+           :qn          "shop.orders/normalize"
+           :new-name    "canonicalize"}
+ :resolve true}

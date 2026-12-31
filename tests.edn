@@ -1,0 +1,14 @@
+;; kaocha configuration (clojure -M:test -m kaocha.runner).
+;;
+;; Tests tagged ^:slow are skipped by default: the card-claim mutation golden
+;; (hive-knowledge.kanban.claim-model-test) model-checks every guard mutant and
+;; takes minutes. Run them on demand, and only them:
+;;
+;;   clojure -M:test -m kaocha.runner --skip-meta nothing --focus-meta :slow
+;;
+;; (--skip-meta replaces the :kaocha.filter/skip-meta below for that run; the focus then
+;; selects the slow tests alone.)
+#kaocha/v1
+{:tests [{:id :unit
+          :test-paths ["test"]
+          :kaocha.filter/skip-meta [:slow]}]}

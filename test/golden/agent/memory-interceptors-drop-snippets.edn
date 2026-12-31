@@ -1,0 +1,27 @@
+{:case-0
+ {:out
+  "{\"results\":[{\"id\":\"1\",\"type\":\"axiom\"},{\"id\":\"1\",\"type\":\"axiom\"}]}",
+  :in
+  ("{\"results\":[{\"id\":\"1\",\"type\":\"axiom\"},{\"id\":\"3\",\"type\":\"snippet\"},{\"id\":\"1\",\"type\":\"axiom\"}]}"
+   nil)},
+ :case-1
+ {:out "{\"results\":[{\"id\":\"3\",\"type\":\"note\"}]}",
+  :in ("{\"results\":[{\"id\":\"3\",\"type\":\"note\"}]}" 1)},
+ :case-2
+ {:out
+  "[{\"id\":\"3\",\"type\":\"axiom\"},{\"id\":\"3\",\"type\":\"axiom\"},{\"id\":\"3\",\"type\":\"note\"}]",
+  :in
+  ("[{\"id\":\"3\",\"type\":\"axiom\"},{\"id\":\"3\",\"type\":\"axiom\"},{\"id\":\"1\",\"type\":\"snippet\"},{\"id\":\"3\",\"type\":\"note\"}]"
+   nil)},
+ :case-3
+ {:out "[{\"id\":\"2\",\"type\":\"axiom\"}]",
+  :in ("[{\"id\":\"2\",\"type\":\"axiom\"}]" 2)},
+ :case-4 {:out nil, :in ("42" nil)},
+ :case-5 {:out "{\"results\":[]}", :in ("{\"results\":[]}" nil)},
+ :case-6 {:out "[]", :in ("[]" nil)},
+ :case-7
+ {:out
+  "{\"results\":[{\"id\":\"2\",\"type\":\"axiom\"},{\"id\":\"3\",\"type\":\"note\"}]}",
+  :in
+  ("{\"results\":[{\"id\":\"2\",\"type\":\"axiom\"},{\"id\":\"3\",\"type\":\"snippet\"},{\"id\":\"3\",\"type\":\"note\"}]}"
+   nil)}}

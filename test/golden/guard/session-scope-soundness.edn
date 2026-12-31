@@ -1,0 +1,15 @@
+{:all
+ {:call {:cwd "/w/ws", :input {:scope "all"}},
+  :found [{:kind :all, :value "all"}]},
+ :foreign
+ {:call {:cwd "/w/ws", :input {:project_id "other"}},
+  :found [{:kind :project, :value "other"}]},
+ :inside
+ {:call {:cwd "/w/ws/a", :input {:file_path "/w/ws/a/f.clj"}},
+  :found []},
+ :outside
+ {:call {:cwd "/w/ws/a", :input {:file_path "/w/other/b/f.clj"}},
+  :found [{:kind :path, :value "/w/other/b/f.clj"}]},
+ :worktree
+ {:call {:cwd "/w/ws/a", :input {:command "cd /w/wt/a-fix/src && ls"}},
+  :found []}}

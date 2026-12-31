@@ -1,0 +1,34 @@
+{;; hive-working-memory: the datalevin adapter behind the hive-spi
+ ;; working-memory ports (hive-spi.working-memory.ports/IWorkingMemoryStore).
+ ;;
+ ;; A module of hive-knowledge with its own deps, so the hive-knowledge core
+ ;; jar does not change by carrying it. The store lives in a DEDICATED
+ ;; directory chosen by the host (hive-working-memory.config/open-store),
+ ;; never in a KG slot; nothing is opened at namespace load.
+ :paths ["src"]
+
+
+ :deps {org.clojure/clojure {:mvn/version "1.12.6"}
+
+        ;; The contract: ports, entry helpers, lifecycle table, conformance
+        ;; suite. Same pin as the hive-knowledge root deps.edn.
+        io.github.hive-agi/hive-spi {:mvn/version "1.4.21"}
+
+        ;; datalevin arrives THROUGH hive-datalevin, which owns its version
+        ;; (0.2.3 -> datalevin 1.2.7). This module never names datalevin
+        ;; itself: a second pin here could split the fleet, which is what the
+        ;; hive-mcp local.deps.edn comment warns about.
+        io.github.hive-agi/hive-datalevin {:mvn/version "0.2.3"}}
+
+ :aliases
+ {;; datalevin (LMDB through the JDK's foreign memory and nio) needs these
+  ;; opens; the hive-mcp :mcp alias carries the same java.nio one.
+  :jvm {:jvm-opts ["--add-opens=java.base/java.nio=ALL-UNNAMED"
+                   "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED"
+                   "--enable-native-access=ALL-UNNAMED"]}
+
+  ;; Scoped to this module: clojure -J-Xmx2g -M:jvm:test
+  :test {:extra-paths ["test"]
+         :extra-deps {io.github.cognitect-labs/test-runner
+                      {:git/tag "v0.5.1" :git/sha "dfb30dd"}}
+         :main-opts ["-m" "cognitect.test-runner" "-d" "test"]}}}

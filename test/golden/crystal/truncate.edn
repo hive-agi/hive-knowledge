@@ -1,0 +1,8 @@
+{:case-0 {:out "", :in ("" 0)},
+ :case-1 {:out "6", :in ("6" 1)},
+ :case-2 {:out "", :in ("" 1)},
+ :case-3 {:out "4", :in ("4" 1)},
+ :case-4 {:out "", :in ("24b7" 0)},
+ :case-5 {:out "Uo", :in ("Uo" 3)},
+ :case-6 {:out "8", :in ("8" 1)},
+ :case-7 {:out "z", :in ("z5b" 1)}}

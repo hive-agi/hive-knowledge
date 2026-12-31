@@ -1,0 +1,69 @@
+{:budget-1
+ {:ctx
+  #:proposal{:incumbent
+             {:schema :full, :carto :off, :lessons :none, :desc :a},
+             :factors
+             {:schema [:full :compact],
+              :carto [:off :on],
+              :lessons [:none :some],
+              :desc [:a :b]},
+             :refuted #{},
+             :budget 1,
+             :history
+             [{:schema :full, :carto :off, :lessons :none, :desc :a}
+              {:schema :compact,
+               :carto :on,
+               :lessons :none,
+               :desc :a}],
+             :constraints
+             [#:constraint{:when {:schema :compact},
+                           :then {:carto :on}}]},
+  :result
+  {:ok
+   [{:schema :full, :carto :off, :lessons :none, :desc :b}
+    {:schema :full, :carto :off, :lessons :some, :desc :a}
+    {:schema :full, :carto :on, :lessons :none, :desc :a}]}},
+ :refuted
+ {:ctx
+  #:proposal{:incumbent
+             {:schema :full, :carto :off, :lessons :none, :desc :a},
+             :factors
+             {:schema [:full :compact],
+              :carto [:off :on],
+              :lessons [:none :some],
+              :desc [:a :b]},
+             :refuted
+             #{{:schema :full, :carto :off, :lessons :none, :desc :b}},
+             :budget 1},
+  :result
+  {:ok
+   [{:schema :compact, :carto :off, :lessons :none, :desc :a}
+    {:schema :full, :carto :on, :lessons :none, :desc :a}
+    {:schema :full, :carto :off, :lessons :some, :desc :a}]}},
+ :unbounded
+ {:ctx
+  #:proposal{:incumbent
+             {:schema :full, :carto :off, :lessons :none, :desc :a},
+             :factors
+             {:schema [:full :compact],
+              :carto [:off :on],
+              :lessons [:none :some],
+              :desc [:a :b]},
+             :refuted #{}},
+  :result
+  {:ok
+   [{:schema :compact, :carto :off, :lessons :none, :desc :a}
+    {:schema :full, :carto :on, :lessons :none, :desc :a}
+    {:schema :full, :carto :off, :lessons :none, :desc :b}
+    {:schema :full, :carto :off, :lessons :some, :desc :a}
+    {:schema :compact, :carto :on, :lessons :none, :desc :a}
+    {:schema :compact, :carto :off, :lessons :none, :desc :b}
+    {:schema :compact, :carto :off, :lessons :some, :desc :a}
+    {:schema :full, :carto :on, :lessons :none, :desc :b}
+    {:schema :full, :carto :on, :lessons :some, :desc :a}
+    {:schema :full, :carto :off, :lessons :some, :desc :b}
+    {:schema :compact, :carto :on, :lessons :none, :desc :b}
+    {:schema :compact, :carto :on, :lessons :some, :desc :a}
+    {:schema :compact, :carto :off, :lessons :some, :desc :b}
+    {:schema :full, :carto :on, :lessons :some, :desc :b}
+    {:schema :compact, :carto :on, :lessons :some, :desc :b}]}}}

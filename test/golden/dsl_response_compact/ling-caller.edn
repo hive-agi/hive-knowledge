@@ -1,0 +1,8 @@
+{:case-0 {:out nil, :in nil},
+ :case-1 {:out nil, :in -1},
+ :case-2 {:out nil, :in "coordinatorw"},
+ :case-3 {:out true, :in "swarm-76"},
+ :case-4 {:out nil, :in 1},
+ :case-5 {:out nil, :in 0},
+ :case-6 {:out nil, :in -14},
+ :case-7 {:out nil, :in nil}}

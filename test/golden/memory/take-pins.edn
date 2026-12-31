@@ -1,0 +1,8 @@
+{:empty [{} []],
+ :mixed
+ [{:operations [{:content "x"} {:content "y"}]}
+  [{:requested :medium} {:requested :short, :index 1}]],
+ :one-op-marker
+ [{:operations [{:content "a"}]} [{:requested :long, :index 0}]],
+ :top-marker [{} [{:requested :short}]],
+ :unrelated-keys [{:content "keep", :tags ["a"]} []]}

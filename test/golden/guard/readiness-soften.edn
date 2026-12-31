@@ -1,0 +1,16 @@
+{:deny-missing
+ #:guard{:verdict :warn,
+         :reason
+         "use the tier\n\nThe prescribed alternative is not ready, so this is a warning, not a refusal. Ask the user to install it:\n  - bin cargo: rustup default stable",
+         :rule-id :t/deny,
+         :citations ["20260529133309-1805d6d4"],
+         :enforcing? true,
+         :softened-from :deny,
+         :unready [[:bin "cargo"]]},
+ :deny-none
+ #:guard{:verdict :deny,
+         :reason "use the tier",
+         :rule-id :t/deny,
+         :citations ["20260529133309-1805d6d4"],
+         :enforcing? true},
+ :warn-missing #:guard{:verdict :warn, :reason "w"}}

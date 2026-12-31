@@ -1,0 +1,8 @@
+{:case-0 {:out nil, :in {}},
+ :case-1 {:out :compact, :in {:compact true, :_caller_id -1}},
+ :case-2 {:out nil, :in {}},
+ :case-3 {:out nil, :in {:_caller_id nil}},
+ :case-4 {:out :compact, :in {:compact :compact}},
+ :case-5 {:out nil, :in {}},
+ :case-6 {:out nil, :in {}},
+ :case-7 {:out nil, :in {}}}

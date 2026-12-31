@@ -1,0 +1,42 @@
+{:case-0
+ {:out {:valid? true, :errors nil},
+  :in
+  {:role :coordinator,
+   :phases [{:id :., :allowed-tools #{"c"}}],
+   :budget {:max-turns 1},
+   :description nil}},
+ :case-1 {:out {:valid? false, :errors ["invalid type"]}, :in "6"},
+ :case-2 {:out {:valid? false, :errors ["invalid type"]}, :in nil},
+ :case-3 {:out {:valid? false, :errors ["invalid type"]}, :in "4"},
+ :case-4
+ {:out
+  {:valid? false,
+   :errors
+   {:role ["should be either :coordinator, :ling or :child-ling"],
+    :phases ["missing required key"],
+    :budget ["missing required key"]}},
+  :in {:role :oD-}},
+ :case-5
+ {:out
+  {:valid? false,
+   :errors
+   {:role ["should be either :coordinator, :ling or :child-ling"],
+    :phases ["missing required key"],
+    :budget ["missing required key"]}},
+  :in {:role :!n+}},
+ :case-6
+ {:out
+  {:valid? false,
+   :errors
+   {:role ["should be either :coordinator, :ling or :child-ling"],
+    :phases ["missing required key"],
+    :budget ["missing required key"]}},
+  :in {:role :g}},
+ :case-7
+ {:out
+  {:valid? false,
+   :errors
+   {:role ["should be either :coordinator, :ling or :child-ling"],
+    :phases ["missing required key"],
+    :budget ["missing required key"]}},
+  :in {:role :M}}}

@@ -1,0 +1,7 @@
+{:evidence
+ [{:protocol-ns my.protocols,
+   :protocol-name Greetable,
+   :impl-ns my.impl,
+   :impl-name FriendlyGreeter,
+   :impl-kind :defrecord}],
+ :plain-lsp []}

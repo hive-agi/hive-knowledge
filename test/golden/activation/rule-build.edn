@@ -1,0 +1,72 @@
+{:case-0
+ {:out
+  {:adt/variant :rule/active,
+   :adt/type :ActivationRule,
+   :id :b,
+   :when {},
+   :then {},
+   :cooldown 20},
+  :in {:id :b, :when {}}},
+ :case-1
+ {:out
+  {:adt/variant :rule/active,
+   :adt/type :ActivationRule,
+   :id :b,
+   :when {:tool #{}},
+   :then {},
+   :cooldown 20},
+  :in {:id :b, :when {:tool #{}}, :then nil}},
+ :case-2
+ {:out
+  {:adt/variant :rule/active,
+   :adt/type :ActivationRule,
+   :id :a,
+   :when {},
+   :then {},
+   :cooldown 1},
+  :in {:id :a, :when nil, :cooldown 1}},
+ :case-3
+ {:out
+  {:adt/variant :rule/active,
+   :adt/type :ActivationRule,
+   :id :a,
+   :when {},
+   :then {},
+   :cooldown 20},
+  :in {:id :a, :cooldown nil}},
+ :case-4
+ {:out
+  {:adt/variant :rule/active,
+   :adt/type :ActivationRule,
+   :id :a,
+   :when {},
+   :then {},
+   :cooldown 1},
+  :in {:id :a, :when nil, :cooldown 1}},
+ :case-5
+ {:out
+  {:adt/variant :rule/active,
+   :adt/type :ActivationRule,
+   :id :a,
+   :when {},
+   :then {},
+   :cooldown 1},
+  :in {:id :a, :when nil, :cooldown 1}},
+ :case-6
+ {:out
+  {:adt/variant :rule/active,
+   :adt/type :ActivationRule,
+   :id :a,
+   :when {},
+   :then {},
+   :cooldown 20},
+  :in {:id :a, :then {}, :cooldown nil}},
+ :case-7
+ {:out
+  {:adt/variant :rule/active,
+   :adt/type :ActivationRule,
+   :id :b,
+   :when {},
+   :then {},
+   :cooldown 20},
+  :in {:id :b, :then nil}}}

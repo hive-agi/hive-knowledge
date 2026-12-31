@@ -1,0 +1,7 @@
+{:count 2,
+ :ordered-ids [:a :b],
+ :cooldowns [5 20],
+ :after-deregister [:b],
+ :no-id :refused,
+ :unknown-key :refused,
+ :replaced [[:b 7]]}

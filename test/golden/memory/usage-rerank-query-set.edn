@@ -1,0 +1,16 @@
+{"memory rerank usage usefulness"
+ {:off ["m-rerank" "m-decay" "m-axiom" "m-kanban"],
+  :on ["m-rerank" "m-axiom" "m-decay" "m-kanban"],
+  :usage
+  {"m-axiom" 1.714643,
+   "m-decay" 1.039785,
+   "m-kanban" 0.182782,
+   "m-rerank" 1.600434}},
+ "nrepl port 7910 guard worktree"
+ {:off ["p-guard" "p-nrepl" "p-old"],
+  :on ["p-guard" "p-nrepl" "p-old"],
+  :usage {"p-guard" 1.769279, "p-nrepl" 0.99845, "p-old" 0.374582}},
+ "workspace claims settle card"
+ {:off ["w-claim" "w-settle" "w-stale"],
+  :on ["w-claim" "w-settle" "w-stale"],
+  :usage {"w-claim" 1.535251, "w-settle" 1.24059, "w-stale" 0.090058}}}

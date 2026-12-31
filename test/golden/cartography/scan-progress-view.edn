@@ -1,0 +1,45 @@
+{:collect-half
+ {:phase-elapsed-ms 14000,
+  :progress-pct 49,
+  :rate-files-per-sec 4.9,
+  :eta-ms 14081,
+  :message "collect: 68/137 files (49%), 4.9 f/s, ETA ~14s"},
+ :collect-nearly-done
+ {:phase-elapsed-ms 19000,
+  :progress-pct 94,
+  :rate-files-per-sec 6.8,
+  :eta-ms 1029,
+  :message "collect: 130/137 files (94%), 6.8 f/s, ETA ~1s"},
+ :collect-no-total
+ {:phase-elapsed-ms 2000,
+  :rate-files-per-sec 2.5,
+  :message "collect: 5 files seen (2s elapsed)"},
+ :collect-quarter
+ {:phase-elapsed-ms 10000,
+  :progress-pct 24,
+  :rate-files-per-sec 3.4,
+  :eta-ms 30294,
+  :message "collect: 34/137 files (24%), 3.4 f/s, ETA ~30s"},
+ :collect-zero-elapsed
+ {:phase-elapsed-ms 0,
+  :progress-pct 5,
+  :message "collect: 5 files seen (0s elapsed)"},
+ :done-phase
+ {:phase-elapsed-ms 500, :progress-pct 100, :message "done"},
+ :hashes-phase
+ {:phase-elapsed-ms 1200,
+  :progress-pct 100,
+  :message "hashes: storing content hashes (1s elapsed)"},
+ :index-phase
+ {:phase-elapsed-ms 3000,
+  :progress-pct 100,
+  :message "index: embedding forms (3s elapsed)"},
+ :kg-phase
+ {:phase-elapsed-ms 2500,
+  :progress-pct 100,
+  :message "kg: writing edges (2s elapsed)"},
+ :lsp-early
+ {:phase-elapsed-ms 5000,
+  :message "lsp: resolving project index (5s elapsed)"},
+ :missing-phase-start
+ {:progress-pct 5, :message "collect: 5 files seen"}}

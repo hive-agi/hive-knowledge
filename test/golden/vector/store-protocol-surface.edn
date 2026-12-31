@@ -1,0 +1,8 @@
+{:sentinel :hive-knowledge.vector.store/v1,
+ :methods
+ {:add! [["this" "entry"]],
+  :delete! [["this" "id"]],
+  :get-by-id [["this" "id"]],
+  :query-by-tags [["this" "tags" "opts"]],
+  :search [["this" "query-vec" "opts"]],
+  :update! [["this" "id" "entry"]]}}

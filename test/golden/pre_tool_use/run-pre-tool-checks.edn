@@ -1,0 +1,25 @@
+{"[:allow :allow]" {:allowed true, :reason nil, :hook nil, :calls 2},
+ "[:allow :deny :allow]"
+ {:allowed false, :reason "no file_write", :hook "StubHook", :calls 2},
+ "[:allow :malformed :deny]"
+ {:allowed false,
+  :reason
+  "Hook class hive_knowledge.pre_tool_use_test.StubHook returned malformed verdict (missing :allowed key)",
+  :hook "StubHook",
+  :calls 2},
+ "[:allow]" {:allowed true, :reason nil, :hook nil, :calls 1},
+ "[:deny]"
+ {:allowed false, :reason "no file_write", :hook "StubHook", :calls 1},
+ "[:malformed]"
+ {:allowed false,
+  :reason
+  "Hook class hive_knowledge.pre_tool_use_test.StubHook returned malformed verdict (missing :allowed key)",
+  :hook "StubHook",
+  :calls 1},
+ "[:throw :allow]"
+ {:allowed false,
+  :reason
+  "Hook class hive_knowledge.pre_tool_use_test.StubHook threw: boom",
+  :hook "StubHook",
+  :calls 1},
+ "[]" {:allowed true, :reason nil, :hook nil, :calls 0}}

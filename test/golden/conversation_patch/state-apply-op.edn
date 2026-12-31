@@ -1,0 +1,141 @@
+{:case-0
+ {:out {:error :non-atomic-op, :variant :conv-patch/concat},
+  :in
+  ({:msgs
+    {"m3" {:role :user, :content "a", :parent nil, :annotations {}}},
+    :order ["m3"],
+    :head "m3"}
+   {:adt/variant :conv-patch/concat,
+    :adt/type :ConvPatch,
+    :patches
+    [{:adt/variant :conv-patch/add-msg,
+      :adt/type :ConvPatch,
+      :msg-id "m1",
+      :role :user,
+      :content "b",
+      :parent "m2"}
+     {:adt/variant :conv-patch/annotate,
+      :adt/type :ConvPatch,
+      :msg-id "m1",
+      :annotations {:k "a"}}]})},
+ :case-1
+ {:out {:error :unknown-parent, :msg-id "m2", :parent "m1"},
+  :in
+  ({:msgs {}, :order [], :head nil}
+   {:adt/variant :conv-patch/add-msg,
+    :adt/type :ConvPatch,
+    :msg-id "m2",
+    :role :user,
+    :content "a",
+    :parent "m1"})},
+ :case-2
+ {:out {:error :non-atomic-op, :variant :conv-patch/concat},
+  :in
+  ({:msgs {}, :order [], :head nil}
+   {:adt/variant :conv-patch/concat,
+    :adt/type :ConvPatch,
+    :patches
+    [{:adt/variant :conv-patch/annotate,
+      :adt/type :ConvPatch,
+      :msg-id "m3",
+      :annotations {:k "b"}}
+     {:adt/variant :conv-patch/retract-msg,
+      :adt/type :ConvPatch,
+      :msg-id "m1"}
+     {:adt/variant :conv-patch/add-msg,
+      :adt/type :ConvPatch,
+      :msg-id "m1",
+      :role :user,
+      :content "a",
+      :parent nil}
+     {:adt/variant :conv-patch/amend-msg,
+      :adt/type :ConvPatch,
+      :msg-id "m3",
+      :merge {:k "a"}}
+     {:adt/variant :conv-patch/add-msg,
+      :adt/type :ConvPatch,
+      :msg-id "m1",
+      :role :user,
+      :content "b",
+      :parent "m2"}]})},
+ :case-3
+ {:out {:error :unknown-msg-id, :msg-id "m1", :op :amend},
+  :in
+  ({:msgs
+    {"m3" {:role :user, :content "b", :parent nil, :annotations {}}},
+    :order ["m3"],
+    :head "m3"}
+   {:adt/variant :conv-patch/amend-msg,
+    :adt/type :ConvPatch,
+    :msg-id "m1",
+    :merge {:k "a"}})},
+ :case-4
+ {:out {:error :non-atomic-op, :variant :conv-patch/concat},
+  :in
+  ({:msgs
+    {"m2" {:role :user, :content "a", :parent nil, :annotations {}}},
+    :order ["m2"],
+    :head "m2"}
+   {:adt/variant :conv-patch/concat,
+    :adt/type :ConvPatch,
+    :patches
+    [{:adt/variant :conv-patch/replace-msg,
+      :adt/type :ConvPatch,
+      :msg-id "m2",
+      :new-content "a"}
+     {:adt/variant :conv-patch/amend-msg,
+      :adt/type :ConvPatch,
+      :msg-id "m2",
+      :merge {:k "b"}}
+     {:adt/variant :conv-patch/amend-msg,
+      :adt/type :ConvPatch,
+      :msg-id "m3",
+      :merge {:k "a"}}
+     {:adt/variant :conv-patch/retract-msg,
+      :adt/type :ConvPatch,
+      :msg-id "m2"}]})},
+ :case-5
+ {:out {:error :non-atomic-op, :variant :conv-patch/concat},
+  :in
+  ({:msgs {}, :order [], :head nil}
+   {:adt/variant :conv-patch/concat,
+    :adt/type :ConvPatch,
+    :patches
+    [{:adt/variant :conv-patch/amend-msg,
+      :adt/type :ConvPatch,
+      :msg-id "m2",
+      :merge {:k "a"}}
+     {:adt/variant :conv-patch/replace-msg,
+      :adt/type :ConvPatch,
+      :msg-id "m1",
+      :new-content "b"}
+     {:adt/variant :conv-patch/annotate,
+      :adt/type :ConvPatch,
+      :msg-id "m2",
+      :annotations {:k "a"}}
+     {:adt/variant :conv-patch/retract-msg,
+      :adt/type :ConvPatch,
+      :msg-id "m2"}]})},
+ :case-6
+ {:out
+  {:ok
+   {:state
+    {:msgs
+     {"m3" {:role :user, :content "b", :parent nil, :annotations {}}},
+     :order ["m3"],
+     :head "m3"}}},
+  :in
+  ({:msgs {}, :order [], :head nil}
+   {:adt/variant :conv-patch/add-msg,
+    :adt/type :ConvPatch,
+    :msg-id "m3",
+    :role :user,
+    :content "b",
+    :parent nil})},
+ :case-7
+ {:out {:error :unknown-msg-id, :msg-id "m1", :op :retract},
+  :in
+  ({:msgs {}, :order [], :head nil}
+   {:adt/variant :conv-patch/retract-msg,
+    :adt/type :ConvPatch,
+    :msg-id "m1"})}}

@@ -1,0 +1,7 @@
+{:any ["a"],
+ :by-worktree ["tool-name"],
+ :empty-new [],
+ :named ["mine"],
+ :nil-pending [],
+ :none-named [],
+ :worktree-slash ["b"]}

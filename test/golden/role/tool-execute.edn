@@ -1,0 +1,59 @@
+{:get-bare
+ {:ok? true,
+  :data
+  {:role
+   #:role{:id :role/reviewer,
+          :name "Reviewer",
+          :system-prompt "Review carefully",
+          :tags ["qa"]}}},
+ :get-blank
+ {:ok? false, :error "get needs a valid `role` id (e.g. reviewer)"},
+ :get-missing
+ {:ok? false, :error "role not found: ghost", :not-found? true},
+ :get-qualified
+ {:ok? true,
+  :data
+  {:role
+   #:role{:id :role/reviewer,
+          :name "Reviewer",
+          :system-prompt "Review carefully",
+          :tags ["qa"]}}},
+ :list
+ {:ok? true,
+  :data
+  {:count 1,
+   :roles
+   [#:role{:id :role/reviewer, :name "Reviewer", :tags ["qa"]}]}},
+ :list-tags
+ {:ok? true,
+  :data
+  {:count 1,
+   :roles
+   [#:role{:id :role/reviewer, :name "Reviewer", :tags ["qa"]}]}},
+ :preview
+ {:ok? true,
+  :data
+  {:overlay
+   {:ref :role/reviewer,
+    :step {:model :opus},
+    :ctx {:task "t"},
+    :context-bundle {:text "bundle", :entry-count 2}}}},
+ :preview-card
+ {:ok? true,
+  :data
+  {:overlay
+   {:ref #:role{:id :role/draft, :name "Draft"},
+    :step {},
+    :ctx {},
+    :context-bundle {:text "bundle", :entry-count 2}}}},
+ :preview-missing
+ {:ok? false, :error "role not found: ghost", :not-found? true},
+ :put-confirmed
+ {:ok? true, :data {:stored? true, :role/id :role/x, :revision 1}},
+ :put-invalid {:ok? false, :error "not a valid RoleCard"},
+ :put-unconfirmed
+ {:ok? false,
+  :error
+  "put supersedes the active card for its id; nothing was stored. Repeat with i_mean_it=true to confirm.",
+  :confirmation-required? true},
+ :unknown {:ok? false, :error "unknown role command: bogus"}}

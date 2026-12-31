@@ -1,0 +1,12 @@
+{:installed 10,
+ :rules
+ [[:addon-boundary 30 2 :floor ["iaddon"]]
+  [:carto-first 30 2 :floor ["carto-manual"]]
+  [:deps-hygiene 30 2 :floor ["deps"]]
+  [:fleet-routing 40 2 :floor ["fleet-index"]]
+  [:k8s-manifest 30 2 :floor ["k8s"]]
+  [:release-path 25 2 :floor ["release"]]
+  [:schema-contract 30 2 :floor ["malli"]]
+  [:secrets-surface 15 2 :floor ["secrets"]]
+  [:structural-edit 20 2 :floor ["carto"]]
+  [:test-discipline 25 2 :floor ["testing"]]]}

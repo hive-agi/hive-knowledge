@@ -1,0 +1,43 @@
+{:all-rule
+ {:expires-at 9,
+  :rule "all",
+  :channel "test",
+  :asked-at 1,
+  :granted? true,
+  :approver "operator@stub-dialog",
+  :approved-via "stub-dialog",
+  :answered-at 2,
+  :surface "stub-dialog",
+  :session "s"},
+ :granted
+ {:expires-at 12345,
+  :rule "guard/foo",
+  :channel "test",
+  :asked-at 1,
+  :granted? true,
+  :approver "operator@stub-dialog",
+  :approved-via "stub-dialog",
+  :answered-at 2,
+  :surface "stub-dialog",
+  :session "s"},
+ :no-evidence
+ {:granted? false,
+  :error "guard/waiver-refused",
+  :reason "no-evidence",
+  :message
+  "the waiver came back without evidence that the operator was asked and said yes; nothing is granted"},
+ :refused
+ {:granted? false,
+  :error "guard/waiver-invalid",
+  :reason "guard/waiver-invalid",
+  :message "bad"},
+ :throws
+ {:granted? false,
+  :error "guard/waiver-refused",
+  :reason "channel-failed",
+  :message "boom"},
+ :unavailable
+ {:granted? false,
+  :error "waiver-unavailable",
+  :reason "no-surface",
+  :message "no waiver channel is mounted"}}

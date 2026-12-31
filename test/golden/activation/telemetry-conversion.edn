@@ -1,0 +1,68 @@
+{:snapshot
+ {"cold"
+  {:offers 1,
+   :callers ["c1"],
+   :first-turn 1,
+   :access-at-first-offer 2},
+  "gone"
+  {:offers 1,
+   :callers ["c1"],
+   :first-turn 1,
+   :access-at-first-offer 0},
+  "no-base"
+  {:offers 1,
+   :callers ["c1"],
+   :first-turn 1,
+   :access-at-first-offer nil},
+  "read"
+  {:offers 2,
+   :callers ["c1" "c2"],
+   :first-turn 1,
+   :access-at-first-offer 2}},
+ :report
+ [{:id "cold",
+   :offers 1,
+   :first-turn 1,
+   :callers 1,
+   :access-at-first-offer 2,
+   :access-now 2,
+   :unknown? false,
+   :converted? false}
+  {:id "gone",
+   :offers 1,
+   :first-turn 1,
+   :callers 1,
+   :access-at-first-offer 0,
+   :access-now nil,
+   :unknown? true,
+   :converted? false}
+  {:id "no-base",
+   :offers 1,
+   :first-turn 1,
+   :callers 1,
+   :access-at-first-offer nil,
+   :access-now 1,
+   :unknown? true,
+   :converted? false}
+  {:id "read",
+   :offers 2,
+   :first-turn 1,
+   :callers 2,
+   :access-at-first-offer 2,
+   :access-now 5,
+   :unknown? false,
+   :converted? true}],
+ :summary
+ {:offered-ids 4,
+  :measurable 2,
+  :unknown 2,
+  :converted 1,
+  :total-offers 5,
+  :rate 0.5},
+ :empty
+ {:offered-ids 0,
+  :measurable 0,
+  :unknown 0,
+  :converted 0,
+  :total-offers 0,
+  :rate nil}}

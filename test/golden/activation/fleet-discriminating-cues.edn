@@ -1,0 +1,27 @@
+{:case-0 {:out {}, :in {}},
+ :case-1 {:out {"p1" #{}}, :in {"p1" #{}}},
+ :case-2
+ {:out {"p3" #{}, "p1" #{"gamma"}},
+  :in {"p3" #{}, "p1" #{"gamma" "the"}}},
+ :case-3
+ {:out {"p5" #{}, "p1" #{"alpha"}}, :in {"p5" #{}, "p1" #{"alpha"}}},
+ :case-4
+ {:out {"p3" #{"gamma" "beta"}}, :in {"p3" #{"gamma" "beta" "the"}}},
+ :case-5
+ {:out
+  {"p3" #{"gamma" "alpha" "beta"}, "p1" #{"gamma" "alpha" "beta"}},
+  :in
+  {"p3" #{"gamma" "alpha" "beta" "the"},
+   "p1" #{"gamma" "alpha" "beta" "the"}}},
+ :case-6
+ {:out
+  {"p4" #{"alpha" "beta"},
+   "p2" #{"gamma" "alpha" "beta"},
+   "p5" #{"gamma" "alpha"}},
+  :in
+  {"p4" #{"alpha" "beta"},
+   "p2" #{"gamma" "alpha" "beta" "the"},
+   "p5" #{"gamma" "alpha"}}},
+ :case-7
+ {:out {"p2" #{"gamma" "alpha" "beta"}, "p3" #{}},
+  :in {"p2" #{"gamma" "alpha" "beta" "the"}, "p3" #{}}}}

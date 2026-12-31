@@ -1,0 +1,18 @@
+{:case-0
+ {:out {:content "", :tokens 0, :truncated? false}, :in (nil 0)},
+ :case-1
+ {:out {:content "1o2B", :tokens 1, :truncated? true},
+  :in ("1o2BjJ1578qr20" 1)},
+ :case-2
+ {:out {:content "", :tokens 0, :truncated? false}, :in (nil 1)},
+ :case-3
+ {:out {:content "", :tokens 0, :truncated? false}, :in (nil 1)},
+ :case-4
+ {:out {:content "", :tokens 0, :truncated? true},
+  :in ("3qvkKpiwo0PnW3P5PP78J9YlwZMy728d7T8t41Dc37jJxH1" 0)},
+ :case-5
+ {:out {:content "", :tokens 0, :truncated? false}, :in (nil 3)},
+ :case-6
+ {:out {:content "", :tokens 0, :truncated? false}, :in (nil 1)},
+ :case-7
+ {:out {:content "", :tokens 0, :truncated? false}, :in (nil 1)}}

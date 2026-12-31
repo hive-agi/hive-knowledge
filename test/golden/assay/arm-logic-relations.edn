@@ -1,0 +1,8 @@
+{:armo 4,
+ :valid [{:schema :compact, :carto :off} {:schema :full, :carto :off}],
+ :budget-0 1,
+ :budget-nil 4,
+ :not-refuted 3,
+ :unexplored [:carto],
+ :overlay ({:x 1, :schema :compact}),
+ :candidates 2}

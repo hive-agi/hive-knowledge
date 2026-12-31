@@ -1,0 +1,23 @@
+{:case-0
+ {:out {:code-matches [], :memory-seeds [], :seed-scores {}},
+  :in ({})},
+ :case-1
+ {:out {:code-matches [], :memory-seeds [], :seed-scores {}},
+  :in ({:depth nil, :query [\<]})},
+ :case-2
+ {:out {:code-matches [], :memory-seeds [], :seed-scores {}},
+  :in ({})},
+ :case-3
+ {:out {:code-matches [], :memory-seeds [], :seed-scores {}},
+  :in ({:query nil})},
+ :case-4
+ {:out {:code-matches [], :memory-seeds [], :seed-scores {}},
+  :in ({:depth :medium})},
+ :case-5
+ {:out {:code-matches [], :memory-seeds [], :seed-scores {}},
+  :in ({})},
+ :case-6
+ {:out {:code-matches [], :memory-seeds [], :seed-scores {}},
+  :in ({})},
+ :case-7
+ {:out {:code-matches [], :memory-seeds [], :seed-scores {}}, :in ({})}}

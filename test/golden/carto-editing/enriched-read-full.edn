@@ -1,0 +1,8 @@
+{:top-level-keys #{:form-count :file :mode :stale? :forms},
+ :mode :full,
+ :form-count 2,
+ :first-form-keys
+ #{:callers :callees :content :staleness :id :implements :qn},
+ :has-content? true,
+ :has-staleness? true,
+ :staleness-vals #{:fresh}}

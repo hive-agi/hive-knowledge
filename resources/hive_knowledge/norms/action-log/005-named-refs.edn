@@ -1,0 +1,10 @@
+{:tx-data
+ [{:db/ident       :ref/name
+   :db/valueType   :db.type/string
+   :db/unique      :db.unique/identity
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Named ref over the ActionLog (e.g. \"HEAD\", or a merge target branch). Unique identity so set-ref! is an idempotent upsert. CARTO-RBT-A1."}
+  {:db/ident       :ref/commit-id
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Commit id this ref points at; empty string for an unborn ref."}]}

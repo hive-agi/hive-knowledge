@@ -1,0 +1,10 @@
+{:bare :role/reviewer,
+ :blank nil,
+ :double-ns nil,
+ :empty nil,
+ :inline-map #:role{:id :role/x},
+ :just-prefix nil,
+ :keyword :role/qa,
+ :nil nil,
+ :prefixed :role/reviewer,
+ :trailing-space nil}

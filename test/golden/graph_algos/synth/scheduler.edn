@@ -1,0 +1,8 @@
+{:unmeasured :budget/unmeasured,
+ :trigger {:ok {:loop :kcore}},
+ :unknown :unknown-loop,
+ :status
+ {:period-ms 900000, :budget-ms 6000, :suspended? false, :cron "cron"},
+ :resume {:ok {:resumed :kcore}},
+ :resume-bad :unknown-loop,
+ :stop-idle {:ok {:stopped false}}}

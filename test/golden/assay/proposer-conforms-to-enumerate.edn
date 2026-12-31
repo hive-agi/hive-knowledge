@@ -1,0 +1,70 @@
+{:case-0
+ {:out {:ok []},
+  :in
+  #:proposal{:incumbent {:- 0},
+             :factors
+             {:? [:? 0 true], :_ [false -1], :+ [:. false -1]},
+             :refuted #{{}},
+             :budget 0,
+             :limit 2}},
+ :case-1
+ {:out {:ok []},
+  :in
+  #:proposal{:incumbent {:c4 true, :t -1},
+             :factors {:a [-1 true true], :l [0]},
+             :refuted #{{:z :aG, :.i :z} {:B 0, :-? false}},
+             :budget 0,
+             :limit 2}},
+ :case-2
+ {:out {:ok []},
+  :in
+  #:proposal{:incumbent {},
+             :factors {:f [:_], :O [:!8 :s]},
+             :refuted #{},
+             :budget 0,
+             :limit 2}},
+ :case-3
+ {:out {:ok []},
+  :in
+  #:proposal{:incumbent {:Y :k!},
+             :factors {},
+             :refuted #{{:N 0, :Y+ 1}},
+             :budget 2}},
+ :case-4
+ {:out
+  {:ok
+   [{:D* 0, :A true, :u9 false, :-- true}
+    {:D* 0, :A true, :u9 false, :+ false}
+    {:D* 0, :A true, :u9 false, :y?_ true}
+    {:D* 0, :A true, :u9 false, :+ -1}
+    {:D* 0, :A true, :u9 false, :y?_ :+-}]},
+  :in
+  #:proposal{:incumbent {:D* 0, :A true, :u9 false},
+             :factors
+             {:-- [true], :y?_ [true true :+-], :+ [false -1]},
+             :refuted #{},
+             :budget 1}},
+ :case-5
+ {:out {:ok [{:* 0, :A true} {:* 0, :vz -1} {:* 0, :vz :-Pr}]},
+  :in
+  #:proposal{:incumbent {:* 0},
+             :factors {:vz [-1 :-Pr], :A [true]},
+             :refuted #{{:a -4, :_Yn :T?, :Ye true}},
+             :budget 1,
+             :limit 8}},
+ :case-6
+ {:out {:ok []},
+  :in
+  #:proposal{:incumbent {},
+             :factors {},
+             :refuted
+             #{{:B9 false, :hs 5, :fX :J51} {:- :.2, :c :v, :. :h}},
+             :budget 1,
+             :limit 4}},
+ :case-7
+ {:out {:ok []},
+  :in
+  #:proposal{:incumbent {:I!? -2},
+             :factors {},
+             :refuted #{{:os0 :r, :X!2 :K8+*} {}},
+             :budget 2}}}

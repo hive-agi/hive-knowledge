@@ -1,0 +1,168 @@
+{:case-0
+ {:out
+  {:type :hive-knowledge.enrichment.data/l2-relations,
+   :subgraph {"" 0.5},
+   :similar [],
+   :clusters
+   [{:cluster-id "", :nodes [{:id "", :score 0.5}], :size 1}],
+   :bridges []},
+  :in
+  ({:ns-graph {}, :call-sites []}
+   [{:from "", :to "", :relation :implements, :confidence 1.0}
+    {:from "", :to "", :relation :refines, :confidence 0.5}
+    {:from "", :to "", :relation :depends-on, :confidence 1.0}
+    {:from "", :to "", :relation :refines, :confidence 0.5}
+    {:from "", :to "", :relation :refines, :confidence 0.5}]
+   {"" 0.5})},
+ :case-1
+ {:out
+  {:type :hive-knowledge.enrichment.data/l2-relations,
+   :subgraph
+   {"" 1.0,
+    "F" 1.0,
+    "iF" 1.0,
+    "x" 0.6375,
+    "84" 0.5,
+    "1" 0.4462499999999999,
+    "2" 0.425},
+   :similar [],
+   :clusters
+   [{:cluster-id "",
+     :nodes
+     [{:id "", :score 1.0}
+      {:id "1", :score 0.4462499999999999}
+      {:id "2", :score 0.425}
+      {:id "x", :score 0.6375}],
+     :size 4}
+    {:cluster-id "84", :nodes [{:id "84", :score 0.5}], :size 1}
+    {:cluster-id "F", :nodes [{:id "F", :score 1.0}], :size 1}
+    {:cluster-id "iF", :nodes [{:id "iF", :score 1.0}], :size 1}],
+   :bridges []},
+  :in
+  ({:call-sites [{:caller "S", :callee "e"}]}
+   [{:from "1", :to "", :relation :depends-on, :confidence 0.75}
+    {:from "", :to "", :relation :implements, :confidence 1.0}
+    {:from "", :to "x", :relation :implements, :confidence 0.75}
+    {:from "", :to "2", :relation :implements, :confidence 0.5}]
+   {"84" 0.5, "F" 1.0, "" 1.0, "x" 0.5, "iF" 1.0})},
+ :case-2
+ {:out
+  {:type :hive-knowledge.enrichment.data/l2-relations,
+   :subgraph
+   {"" 1.0, "K" 1.0, "m0" 0.85, "yn" 0.625, "5b" 0.5355, "r" 0.5},
+   :similar [],
+   :clusters
+   [{:cluster-id "",
+     :nodes
+     [{:id "", :score 1.0}
+      {:id "5b", :score 0.5355}
+      {:id "m0", :score 0.85}],
+     :size 3}
+    {:cluster-id "K", :nodes [{:id "K", :score 1.0}], :size 1}
+    {:cluster-id "r", :nodes [{:id "r", :score 0.5}], :size 1}
+    {:cluster-id "yn", :nodes [{:id "yn", :score 0.625}], :size 1}],
+   :bridges []},
+  :in
+  ({:ns-graph {"8" {:imports [""]}, "5b" {:requires ["" ""]}}}
+   [{:from "M3", :to "B5", :relation :depends-on, :confidence 0.75}
+    {:from "m0", :to "", :relation :implements, :confidence 1.0}
+    {:from "", :to "", :relation :depends-on, :confidence 1.0}
+    {:from "i", :to "wj", :relation :implements, :confidence 0.5}]
+   {"" 1.0, "yn" 0.625, "r" 0.5, "K" 1.0})},
+ :case-3
+ {:out
+  {:type :hive-knowledge.enrichment.data/l2-relations,
+   :subgraph
+   {"" 1.0,
+    "B" 1.0,
+    "86b" 0.5,
+    "2kv" 0.5,
+    "2" 0.4759999999999999,
+    "5d" 0.4759999999999999},
+   :similar [],
+   :clusters
+   [{:cluster-id "",
+     :nodes
+     [{:id "", :score 1.0}
+      {:id "2", :score 0.4759999999999999}
+      {:id "5d", :score 0.4759999999999999}],
+     :size 3}
+    {:cluster-id "2kv", :nodes [{:id "2kv", :score 0.5}], :size 1}
+    {:cluster-id "86b", :nodes [{:id "86b", :score 0.5}], :size 1}
+    {:cluster-id "B", :nodes [{:id "B", :score 1.0}], :size 1}],
+   :bridges []},
+  :in
+  ({:call-sites
+    [{:caller "", :callee "2"}
+     {:caller "", :callee "5d"}
+     {:caller "xs5", :callee "9u8"}]}
+   []
+   {"86b" 0.5, "B" 1.0, "" 1.0, "2kv" 0.5})},
+ :case-4
+ {:out
+  {:type :hive-knowledge.enrichment.data/l2-relations,
+   :subgraph {"CeJ" 0.8125},
+   :similar [],
+   :clusters
+   [{:cluster-id "CeJ", :nodes [{:id "CeJ", :score 0.8125}], :size 1}],
+   :bridges []},
+  :in
+  ({:ns-graph {}}
+   [{:from "8R", :to "T", :relation :depends-on, :confidence 1.0}
+    {:from "N1h", :to "66F", :relation :implements, :confidence 0.5625}
+    {:from "Ps1", :to "NZe0", :relation :refines, :confidence 1.0}
+    {:from "u", :to "Pm", :relation :depends-on, :confidence 0.5}
+    {:from "hK8", :to "W", :relation :implements, :confidence 0.75}
+    {:from "Z32", :to "2O", :relation :implements, :confidence 1.0}]
+   {"CeJ" 0.8125})},
+ :case-5
+ {:out
+  {:type :hive-knowledge.enrichment.data/l2-relations,
+   :subgraph {},
+   :similar [],
+   :clusters [],
+   :bridges []},
+  :in
+  ({}
+   [{:from "xISb4",
+     :to "E2",
+     :relation :depends-on,
+     :confidence 0.90625}
+    {:from "a", :to "WZ", :relation :implements, :confidence 0.953125}
+    {:from "qC6", :to "S", :relation :implements, :confidence 1.0}
+    {:from "", :to "9q4", :relation :depends-on, :confidence 0.875}]
+   {})},
+ :case-6
+ {:out
+  {:type :hive-knowledge.enrichment.data/l2-relations,
+   :subgraph {"jk" 1.0},
+   :similar [],
+   :clusters
+   [{:cluster-id "jk", :nodes [{:id "jk", :score 1.0}], :size 1}],
+   :bridges []},
+  :in
+  ({:call-sites
+    [{:caller "", :callee "9r5L"}
+     {:caller "IfF", :callee "SX3lY"}
+     {:caller "v7BiF", :callee "7SFyi"}]}
+   [{:from "865", :to "", :relation :depends-on, :confidence 1.0}]
+   {"jk" 1.0})},
+ :case-7
+ {:out
+  {:type :hive-knowledge.enrichment.data/l2-relations,
+   :subgraph {},
+   :similar [],
+   :clusters [],
+   :bridges []},
+  :in
+  ({:ns-graph
+    {"lk24" {:imports ["as261f4" "41t1" "H7S7OcJ"]},
+     "sMq60W" {:imports ["FMFmUi" "YX"]},
+     "jC5MI" {:imports ["OJ" "BV" "Re6jKr" "IDp1" "xAm47N" "" "CJS"]},
+     "ub5" {},
+     "714b" {:requires ["" "" "d55th" "q5I2" "Vd" "r"]},
+     "Q8vp1H"
+     {:requires ["YP7r0" "XK" "K0y9D4m" "5" "0xAs8ae" "6qv" "L6d9wW9"],
+      :imports ["82"]}}}
+   []
+   {})}}

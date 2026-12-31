@@ -1,0 +1,77 @@
+{:case-0
+ {:out {:regressions [], :introduced-types #{}, :regressed? false},
+  :in ([] [])},
+ :case-1
+ {:out
+  {:regressions [{:filename "b.clj", :row 1, :type :syntax}],
+   :introduced-types #{:syntax},
+   :regressed? true},
+  :in
+  ([{:filename "b.clj", :row 2, :type :syntax}]
+   [{:filename "b.clj", :row 1, :type :syntax}])},
+ :case-2
+ {:out
+  {:regressions
+   [{:filename "b.clj", :row 1, :type "conflicting-fn-arity"}],
+   :introduced-types #{"conflicting-fn-arity"},
+   :regressed? true},
+  :in
+  ([] [{:filename "b.clj", :row 1, :type "conflicting-fn-arity"}])},
+ :case-3
+ {:out
+  {:regressions
+   [{:filename "b.clj", :row 1, :type :syntax}
+    {:filename "a.clj", :row 1, :type :syntax}],
+   :introduced-types #{:syntax},
+   :regressed? true},
+  :in
+  ([{:filename "a.clj", :row 2, :type :syntax}]
+   [{:filename "b.clj", :row 1, :type :syntax}
+    {:filename "a.clj", :row 1, :type :syntax}])},
+ :case-4
+ {:out
+  {:regressions
+   [{:filename "b.clj", :row 2, :type :syntax}
+    {:filename "a.clj", :row 1, :type :unresolved-symbol}],
+   :introduced-types #{:unresolved-symbol :syntax},
+   :regressed? true},
+  :in
+  ([{:filename "a.clj", :row 2, :type "conflicting-fn-arity"}
+    {:filename "a.clj", :row 2, :type :unresolved-symbol}
+    {:filename "a.clj", :row 3, :type :syntax}
+    {:filename "b.clj", :row 2, :type :unresolved-symbol}]
+   [{:filename "b.clj", :row 2, :type :syntax}
+    {:filename "a.clj", :row 1, :type :unresolved-symbol}])},
+ :case-5
+ {:out
+  {:regressions
+   [{:filename "a.clj", :row 2, :type "conflicting-fn-arity"}
+    {:filename "a.clj", :row 1, :type :unresolved-symbol}],
+   :introduced-types #{"conflicting-fn-arity" :unresolved-symbol},
+   :regressed? true},
+  :in
+  ([{:filename "b.clj", :row 1, :type :syntax}
+    {:filename "b.clj", :row 1, :type :invalid-arity}]
+   [{:filename "a.clj", :row 2, :type "conflicting-fn-arity"}
+    {:filename "a.clj", :row 1, :type :unresolved-symbol}])},
+ :case-6
+ {:out
+  {:regressions
+   [{:filename "b.clj", :row 3, :type "conflicting-fn-arity"}],
+   :introduced-types #{"conflicting-fn-arity"},
+   :regressed? true},
+  :in
+  ([{:filename "b.clj", :row 4, :type :invalid-arity}]
+   [{:filename "b.clj", :row 3, :type "conflicting-fn-arity"}])},
+ :case-7
+ {:out
+  {:regressions
+   [{:filename "b.clj", :row 4, :type "conflicting-fn-arity"}],
+   :introduced-types #{"conflicting-fn-arity"},
+   :regressed? true},
+  :in
+  ([{:filename "b.clj", :row 1, :type :unresolved-symbol}
+    {:filename "b.clj", :row 3, :type "conflicting-fn-arity"}
+    {:filename "a.clj", :row 4, :type "conflicting-fn-arity"}]
+   [{:filename "b.clj", :row 4, :type "conflicting-fn-arity"}
+    {:filename "b.clj", :row 3, :type "conflicting-fn-arity"}])}}

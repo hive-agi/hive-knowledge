@@ -1,0 +1,4 @@
+{:count 3,
+ :op-count 3,
+ :files #{"app.core" "/src/app/core.clj"},
+ :flat-count 3}

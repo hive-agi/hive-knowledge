@@ -1,0 +1,4 @@
+{:both-empty #{},
+ :empty-current #{"src" "test"},
+ :grow-only #{"custom" "src" "test"},
+ :union #{"dev" "src" "test"}}

@@ -1,0 +1,104 @@
+{:case-0
+ {:out [:. :i :m :-],
+  :in
+  {:role :child-ling,
+   :phases
+   [{:id :.,
+     :allowed-tools #{"Q" "j" "6" "V" "0" "D"},
+     :description ""}
+    {:id :i,
+     :allowed-tools #{"3" "4" "Y" "R" "m"},
+     :denied-tools #{"3" "k"},
+     :description ""}
+    {:id :m, :allowed-tools #{"e" "7" "g" "h"}}
+    {:id :-, :allowed-tools #{"9" "7" "P" "k" "W"}}],
+   :budget {:max-turns 1},
+   :description nil}},
+ :case-1
+ {:out [:r :la :x5],
+  :in
+  {:role :child-ling,
+   :phases
+   [{:id :r, :allowed-tools #{"5E" "7"}}
+    {:id :la, :allowed-tools #{}, :description nil}
+    {:id :x5,
+     :allowed-tools #{"W"},
+     :denied-tools #{},
+     :description "C"}],
+   :budget {:max-turns 2},
+   :immutable-prohibitions #{},
+   :description ""}},
+ :case-2
+ {:out [:+? :cl :V],
+  :in
+  {:role :coordinator,
+   :phases
+   [{:id :+?,
+     :allowed-tools #{"mZ5" "R5" "vRC" "o" "6Da"},
+     :description "i0"}
+    {:id :cl, :allowed-tools #{"66"}, :description "sd"}
+    {:id :V,
+     :allowed-tools #{"2c" "Mc" "wt0"},
+     :denied-tools #{"M" "9m"},
+     :description nil}],
+   :budget {:max-turns 1},
+   :immutable-prohibitions #{"IRn" "Y52" "L3T" "U" "O" "0zP"},
+   :description nil}},
+ :case-3
+ {:out [:H],
+  :in
+  {:role :ling,
+   :phases [{:id :H, :allowed-tools #{}, :description nil}],
+   :budget {:max-turns 2}}},
+ :case-4
+ {:out [:Y_ :W? :!:+ :o:x],
+  :in
+  {:role :coordinator,
+   :phases
+   [{:id :Y_, :allowed-tools #{"P86" "6"}}
+    {:id :W?,
+     :allowed-tools #{"8" "Q9u8o" "9O" "45Ff"},
+     :denied-tools #{"7eI" "dY"}}
+    {:id :!:+,
+     :allowed-tools #{"50" "Z" "M1CNN" "My" "2pDk" "3k2"},
+     :denied-tools #{"L388O" "A"}}
+    {:id :o:x,
+     :allowed-tools #{"q" "fb" "9e" "yvSog" "m1G"},
+     :denied-tools #{"GM" "nc" "ieYdn" "g6" "WrB" "2"},
+     :description nil}],
+   :budget {:max-turns 2, :max-budget-usd 2.5},
+   :immutable-prohibitions #{"b" "WpXt2"}}},
+ :case-5
+ {:out [:- :l :S5+],
+  :in
+  {:role :coordinator,
+   :phases
+   [{:id :-, :allowed-tools #{"QaD" "27"}, :description nil}
+    {:id :l,
+     :allowed-tools #{"Ce" "3uN"},
+     :denied-tools #{"0" "CxB85E"}}
+    {:id :S5+,
+     :allowed-tools #{},
+     :denied-tools #{"219" "F52TT" "41IA" "1AUWf" "L3G6"}}],
+   :budget {:max-turns 2},
+   :immutable-prohibitions #{"103Nx" "OTTN1" "1s" "v3V3N" "d3pq8o"},
+   :description "3"}},
+ :case-6
+ {:out [:t.],
+  :in
+  {:role :ling,
+   :phases [{:id :t., :allowed-tools #{}, :denied-tools #{}}],
+   :budget {:max-turns 2, :max-budget-usd nil},
+   :description "Fg"}},
+ :case-7
+ {:out [:b],
+  :in
+  {:role :child-ling,
+   :phases
+   [{:id :b,
+     :allowed-tools #{"ZvEh63c" "8w7NKCAV" "133Z3Y" "Bo"},
+     :denied-tools #{"0LGC4"},
+     :description nil}],
+   :budget {:max-turns 13},
+   :immutable-prohibitions
+   #{"du64GkqA" "uGZM" "dti44i" "c2cvvN" "1dG"}}}}

@@ -1,0 +1,19 @@
+;; Golden: guard conjuncts whose removal no invariant or goal of claim_model.clj refutes
+;; (hive-domain.mutate/unjustified with claim-model/check-machine as the checker).
+;; 9 of the 56 conjuncts:
+;;  - the five unconditional `true` guards (status moves, owner liveness events):
+;;    no law can refute a guard that has nothing to drop;
+;;  - `status != done` of claim.claim/{keep,steal,reclaim,refused}: implied by the
+;;    conjunct `holder != none` of the same guard, because the law
+;;    done-holds-no-claim makes every done state holderless. (claim.claim/take keeps
+;;    its `status != done`: a take on a done card IS refuted by effect-not-on-done.)
+;; Regenerate from a REPL with the ^:slow test's call; about 3 minutes.
+[[:claim.claim/keep [:not= [:get [:var :state] :status] :done]]
+ [:claim.claim/reclaim [:not= [:get [:var :state] :status] :done]]
+ [:claim.claim/refused [:not= [:get [:var :state] :status] :done]]
+ [:claim.claim/steal [:not= [:get [:var :state] :status] :done]]
+ [:claim/move-to-done true]
+ [:claim/move-to-review true]
+ [:claim/move-to-todo true]
+ [:claim/owner-dies true]
+ [:claim/owner-goes-dark true]]

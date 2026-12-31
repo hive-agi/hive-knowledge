@@ -1,0 +1,33 @@
+[{:rule/id      :guard/regex-via-pattern-no-literal-in-new-source
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["mcp__hive__code"]
+                 :match/input-pattern "^(?![\\s\\S]*pattern-exempt:)[\\s\\S]*?(?:#\\\\\"|\\(\\s*re-(?:find|matches|seq|pattern|groups)[\\s)])"
+                 :match/pred :pred/input-kv-re
+                 :match/input-kv-re {:command "carto[ _]create[-_]file"
+                                     :path "(?!.*/(?:test|test-[^/]+|dev|bench)/)(?!.*/hive-system/src/hive_system/pattern/).*\\.(?:clj[cs]?|bb)"}}
+  :rule/verdict :deny
+  :rule/reason  "this new Clojure source writes a regex as a #\"...\" literal or calls re-find / re-matches / re-seq / re-pattern directly. Regex goes through hive-system.pattern: write the expression as a construct and register it once by id (hive-system.pattern.construct.api/register! {:pattern/id :my.ns/name} [:cat \"open\" [:* :whitespace] \"(\" [:capture [:+ [:not \\\"]]]]), then match? / scan / find-first by id through hive-system.pattern.core. Class entries are chars ([:class \\' \\\"]), not strings. Better still, keep the value as data or use a structured parser (hive-shape-bash for shell, edn/read, malli). Example: hive-knowledge.guard.interpreter-reads. A literal that genuinely cannot be a construct needs a `;; pattern-exempt: <reason>` comment in the same content. Tests, dev and bench files, and hive-system's own pattern subsystem, are not judged."}
+ {:rule/id      :guard/regex-via-pattern-no-literal-in-native-write
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["Write" "mcp__emacs__write_file"]
+                 :match/input-pattern "^(?![\\s\\S]*pattern-exempt:)[\\s\\S]*?(?:#\\\\\"|\\(\\s*re-(?:find|matches|seq|pattern|groups)[\\s)])"
+                 :match/pred :pred/input-kv-re
+                 :match/input-kv-re {:file_path "(?!.*/(?:test|test-[^/]+|dev|bench)/)(?!.*/hive-system/src/hive_system/pattern/).*\\.(?:clj[cs]?|bb)"}}
+  :rule/verdict :deny
+  :rule/reason  "this Write puts a #\"...\" regex literal or a raw re-find / re-matches / re-seq / re-pattern call into a Clojure source. Regex goes through hive-system.pattern: a construct registered once by id (hive-system.pattern.construct.api/register!), matched by id through hive-system.pattern.core (match? / scan / find-first). See hive-knowledge.guard.interpreter-reads. A literal that genuinely cannot be a construct needs a `;; pattern-exempt: <reason>` comment."}
+ {:rule/id      :guard/regex-via-pattern-edit-with-literal
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["mcp__hive__code"]
+                 :match/input-pattern "^(?![\\s\\S]*pattern-exempt:)[\\s\\S]*?(?:#\\\\\"|\\(\\s*re-(?:find|matches|seq|pattern|groups)[\\s)])"
+                 :match/pred :pred/input-kv-re
+                 :match/input-kv-re {:command "carto[ _](?:write[-_]form|insert[-_]form|refactor[-_]tx|rewrite)"}}
+  :rule/verdict :warn
+  :rule/reason  "this edit carries a #\"...\" regex literal or a raw re-find / re-matches / re-seq / re-pattern call. If you wrote it, move it to hive-system.pattern: a construct registered once by id (hive-system.pattern.construct.api/register!), matched by id through hive-system.pattern.core; see hive-knowledge.guard.interpreter-reads. If it is a legacy literal the form already had, consider converting it while you are here, in a small namespace of its own if the file is oversized. Warn, not deny, because rewriting a form that already holds a literal must stay possible."}
+ {:rule/id      :guard/regex-via-pattern-native-edit-with-literal
+  :rule/phases  #{:pre-tool}
+  :rule/match   {:match/tool ["Edit"]
+                 :match/pred :pred/input-kv-re
+                 :match/input-kv-re {:file_path "(?!.*/(?:test|test-[^/]+|dev|bench)/)(?!.*/hive-system/src/hive_system/pattern/).*\\.(?:clj[cs]?|bb)"
+                                     :new_string "(?s)(?!.*pattern-exempt:).*(?:#\\x22|\\(\\s*re-(?:find|matches|seq|pattern|groups)[\\s)]).*"}}
+  :rule/verdict :warn
+  :rule/reason  "this Edit puts a #\"...\" regex literal or a raw re-find / re-matches / re-seq / re-pattern call into a Clojure source. Regex goes through hive-system.pattern: a construct registered once by id (hive-system.pattern.construct.api/register!), matched by id through hive-system.pattern.core; see hive-guard.core.interpreter-reads. Only the NEW text is judged, so removing a literal never warns. Warn, not deny: an Edit that keeps a legacy literal in place must stay possible."}]

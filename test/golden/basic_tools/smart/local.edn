@@ -1,0 +1,5 @@
+{:missing "File not found: /nonexistent/covf/x.txt",
+ :read "     2→line two",
+ :grep "x:1:y",
+ :glob "a.txt",
+ :search "No results found."}

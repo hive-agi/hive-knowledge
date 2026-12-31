@@ -1,0 +1,33 @@
+{:effectful-meta
+ [{:qn "demo/save-config",
+   :rule :effects,
+   :confidence 0.7,
+   :proposed-meta {:effects #{:io :state}}}],
+ :empty [],
+ :map-builder
+ [{:qn "demo/build-config",
+   :rule :map-builder,
+   :confidence 0.95,
+   :proposed-spec [:=> [:cat] :map]}],
+ :pure-leaf-meta
+ [{:qn "demo/identity-fn",
+   :rule :pure-leaf,
+   :confidence 0.7,
+   :proposed-meta {:pure true}}],
+ :result-conflict [],
+ :result-corrob
+ [{:qn "demo/parse-int",
+   :rule :result-return,
+   :confidence 0.95,
+   :proposed-spec
+   [:=> [:cat] [:or [:tuple [:= :ok] :any] [:tuple [:= :err] :any]]]}
+  {:qn "demo/parse-int",
+   :rule :arg-shapes,
+   :confidence 0.65,
+   :proposed-spec [:=> [:cat :string] :any]}],
+ :result-only
+ [{:qn "demo/parse-int",
+   :rule :result-return,
+   :confidence 0.7,
+   :proposed-spec
+   [:=> [:cat] [:or [:tuple [:= :ok] :any] [:tuple [:= :err] :any]]]}]}

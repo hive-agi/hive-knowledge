@@ -1,0 +1,23 @@
+;; Missing destination is deliberately REFUSED. Generic create-file cannot
+;; prove compare-and-swap safety, so a move gets no executable patch until the
+;; target namespace exists and the resolver re-plans it.
+{:action {:adt/type    :Action
+          :adt/variant :action/move-form
+          :qn          "shop.orders/normalize"
+          :to-file     "src/shop/util.clj"}
+ :expect {:patch-error :needs-target :need :existing-target-file}
+ :ctx {:source  {"shop.orders/normalize" "(defn normalize [s]\n  (clojure.string/trim s))"}
+       :proposed {"shop.orders/normalize" "(defn normalize [s]\n  (clojure.string/trim s))"}
+       :file-of {"shop.orders/normalize" "src/shop/orders.clj"}
+       :effect-set {"shop.orders/normalize" #{}}
+       :requires {"shop.orders/normalize" #{}}
+       :move/to-ns "shop.util"
+       :move/target {:status :missing :file "src/shop/util.clj" :ns "shop.util"}
+       :move/requirements {:status :resolved
+                           :all #{}
+                           :source-specs []
+                           :target-specs []
+                           :present-specs []
+                           :add-specs []
+                           :conflicts []
+                           :missing-source-nses #{}}}}

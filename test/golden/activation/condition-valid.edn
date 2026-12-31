@@ -1,0 +1,8 @@
+{:case-0 {:out true, :in {:tool #{}}},
+ :case-1 {:out false, :in {:tool #{"code"}, :bogus 1}},
+ :case-2 {:out true, :in {:tool #{}}},
+ :case-3 {:out false, :in {:tool #{"code"}, :bogus 2}},
+ :case-4 {:out true, :in {:tool #{"fs" "code"}}},
+ :case-5 {:out true, :in {:tool #{"fs" "code"}}},
+ :case-6 {:out true, :in {:tool #{"code"}}},
+ :case-7 {:out true, :in {:tool #{"fs" "code"}}}}

@@ -1,0 +1,61 @@
+# Clojure
+target/
+.cpcache/
+.nrepl-port
+*.jar
+classes/
+# Stray top-level AOT/compile output (root-anchored so resources/META-INF ships)
+/META-INF/
+
+# IDE / Editor
+.lsp/
+# clj-kondo: track config.edn + hooks/, ignore generated files
+.clj-kondo/.cache/
+.clj-kondo/.lock
+.clj-kondo/imports/
+.clj-kondo/inline-configs/
+.calva/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local dev
+.env
+.env.local
+deps.local.edn
+
+# local.deps.edn is a developer's own dependency overlay; it never ships.
+local.deps.edn
+
+# NOT ignored: resources/META-INF/hive-addons/
+#
+# That rule was inherited from hive-mcp, where it is correct -- the HOST writes
+# manifests for the addons it discovers on its own classpath, and those are
+# local scratch. hive-knowledge is an ADDON. Its manifest is the whole
+# self-registration mechanism, and ignoring it meant the file existed on every
+# developer's disk and in target/classes, reached no CI checkout, and was
+# therefore absent from every published jar -- including 0.5.525. Every local
+# test passed the entire time, because locally the file is there.
+# hive-carto, hive-shape and hive-ingestor all track theirs. [KN-NO-MANIFEST]
+
+# Runtime KG storage (datahike / datalevin)
+data/
+
+# Backup files
+*.bak
+
+# clj-kondo: also ignore caches generated in source/test subfolders
+# (carto/clj-kondo runs create nested .clj-kondo/ trees)
+**/.clj-kondo/.cache/
+**/.clj-kondo/.lock
+**/.clj-kondo/imports/
+**/.clj-kondo/inline-configs/
+*.elc
+.lsp/.cache/
+
+# Runtime artifacts
+kondo-sweep.tsv
+lint-as-config

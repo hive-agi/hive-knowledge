@@ -1,0 +1,58 @@
+{:case-0
+ {:out [{:context :user-feedback, :count 1}],
+  :in ([{:context :user-feedback, :count 1}] [])},
+ :case-1
+ {:out
+  [{:context :behavioral-failure, :count 1}
+   {:context :behavioral-success, :count 1}
+   {:context :cross-session, :count 1}],
+  :in
+  ([{:context :behavioral-failure, :count 1}
+    {:context :behavioral-success, :count 1}]
+   [{:context :cross-session}])},
+ :case-2
+ {:out [{:context :explicit-reference, :count 1}],
+  :in ([] [{:context :explicit-reference}])},
+ :case-3
+ {:out
+  [{:context :behavioral-success, :count 1}
+   {:context :catchup-structural, :count 1}
+   {:context :cross-project, :count 0}],
+  :in
+  ([{:context :cross-project, :count 0}]
+   [{:context :behavioral-success} {:context :catchup-structural}])},
+ :case-4
+ {:out
+  [{:context :behavioral-success, :count 4}
+   {:context :catchup-structural, :count 3}
+   {:context :behavioral-correction, :count 2}
+   {:context :wrap-structural, :count 0}
+   {:context :cross-project, :count 0}],
+  :in
+  ([{:context :wrap-structural, :count 0}
+    {:context :cross-project, :count 0}
+    {:context :catchup-structural, :count 3}
+    {:context :behavioral-success, :count 4}]
+   [{:context :behavioral-correction}
+    {:context :behavioral-correction}])},
+ :case-5
+ {:out
+  [{:context :behavioral-success, :count 9}
+   {:context :user-feedback, :count 1}
+   {:context :behavioral-failure, :count 1}],
+  :in
+  ([{:context :behavioral-success, :count 9}
+    {:context :user-feedback, :count 0}]
+   [{:context :behavioral-failure} {:context :user-feedback}])},
+ :case-6
+ {:out [{:context :behavioral-correction, :count 1}],
+  :in ([] [{:context :behavioral-correction}])},
+ :case-7
+ {:out
+  [{:context :behavioral-correction, :count 23}
+   {:context :wrap-structural, :count 5}
+   {:context :catchup-structural, :count 1}],
+  :in
+  ([{:context :behavioral-correction, :count 23}
+    {:context :wrap-structural, :count 4}]
+   [{:context :wrap-structural} {:context :catchup-structural}])}}

@@ -1,0 +1,10 @@
+;; DERIVED rename across a def + two callers, with a docstring + comment in
+;; play. No bodies supplied — the harness derives :lowered from before/ via
+;; rewrite-clj. Pins that the comment/docstring/format survive byte-exact and
+;; every call site (in-stock?, reserve) is rewritten.
+{:action {:adt/type    :Action
+          :adt/variant :action/rename-symbol
+          :qn          "shop.inventory/sku-key"
+          :new-name    "lookup-key"}
+ :derive :rename
+ :ctx {:file-of {"shop.inventory/sku-key" "src/shop/inventory.clj"}}}

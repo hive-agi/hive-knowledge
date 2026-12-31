@@ -1,0 +1,26 @@
+{:case-0
+ {:out "/p/.clj-kondo/imports/metosin/malli-types-clj/config.edn",
+  :in ("/p")},
+ :case-1
+ {:out "rel/.clj-kondo/imports/metosin/malli-types-clj/config.edn",
+  :in ("rel")},
+ :case-2
+ {:out
+  "/home/x/proj/.clj-kondo/imports/metosin/malli-types-clj/config.edn",
+  :in ("/home/x/proj")},
+ :case-3
+ {:out "/p/.clj-kondo/imports/metosin/malli-types-clj/config.edn",
+  :in ("/p")},
+ :case-4
+ {:out "/p/.clj-kondo/imports/metosin/malli-types-clj/config.edn",
+  :in ("/p")},
+ :case-5
+ {:out "rel/.clj-kondo/imports/metosin/malli-types-clj/config.edn",
+  :in ("rel")},
+ :case-6
+ {:out
+  "/home/x/proj/.clj-kondo/imports/metosin/malli-types-clj/config.edn",
+  :in ("/home/x/proj")},
+ :case-7
+ {:out "/p/.clj-kondo/imports/metosin/malli-types-clj/config.edn",
+  :in ("/p")}}

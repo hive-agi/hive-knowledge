@@ -1,0 +1,18 @@
+{:ok? true,
+ :error-present? false,
+ :internal-edges
+ [["hive-mcp.emacs.daemon-selection/best-daemon"
+   "hive-mcp.emacs.daemon-selection/rank-daemons"]
+  ["hive-mcp.emacs.daemon-selection/rank-daemons"
+   "hive-mcp.emacs.daemon-selection/score-daemon"]],
+ :outbound-edges
+ [["hive-mcp.emacs.daemon-selection/score-daemon"
+   "hive-mcp.emacs.client/eval-elisp"]],
+ :inbound-edges
+ [["hive-mcp.emacs.daemon-selection/select-daemon"
+   "hive-mcp.emacs.daemon-selection/best-daemon"]
+  ["hive-mcp.emacs.daemon-store/all-daemons"
+   "hive-mcp.emacs.daemon-selection/best-daemon"]],
+ :requires-needed ["hive-mcp.emacs.client"],
+ :callers-to-update
+ ["hive-mcp.emacs.daemon-selection" "hive-mcp.emacs.daemon-store"]}

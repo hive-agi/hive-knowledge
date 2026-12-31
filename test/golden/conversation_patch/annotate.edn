@@ -1,0 +1,56 @@
+{:case-0
+ {:out
+  {:adt/variant :conv-patch/annotate,
+   :adt/type :ConvPatch,
+   :msg-id "",
+   :annotations {}},
+  :in ("" {})},
+ :case-1
+ {:out
+  {:adt/variant :conv-patch/annotate,
+   :adt/type :ConvPatch,
+   :msg-id "6",
+   :annotations {:a "R", :l "", :- ""}},
+  :in ("6" {:a "R", :l "", :- ""})},
+ :case-2
+ {:out
+  {:adt/variant :conv-patch/annotate,
+   :adt/type :ConvPatch,
+   :msg-id "",
+   :annotations {:-. ""}},
+  :in ("" {:-. ""})},
+ :case-3
+ {:out
+  {:adt/variant :conv-patch/annotate,
+   :adt/type :ConvPatch,
+   :msg-id "4",
+   :annotations {:O6 "", :Hf ""}},
+  :in ("4" {:O6 "", :Hf ""})},
+ :case-4
+ {:out
+  {:adt/variant :conv-patch/annotate,
+   :adt/type :ConvPatch,
+   :msg-id "24b7",
+   :annotations {:?_ "o4"}},
+  :in ("24b7" {:?_ "o4"})},
+ :case-5
+ {:out
+  {:adt/variant :conv-patch/annotate,
+   :adt/type :ConvPatch,
+   :msg-id "Uo",
+   :annotations {:c3 "T1"}},
+  :in ("Uo" {:c3 "T1"})},
+ :case-6
+ {:out
+  {:adt/variant :conv-patch/annotate,
+   :adt/type :ConvPatch,
+   :msg-id "8",
+   :annotations {:B3 "l0ws7g"}},
+  :in ("8" {:B3 "l0ws7g"})},
+ :case-7
+ {:out
+  {:adt/variant :conv-patch/annotate,
+   :adt/type :ConvPatch,
+   :msg-id "z5b",
+   :annotations {:teD6 "95A9"}},
+  :in ("z5b" {:teD6 "95A9"})}}

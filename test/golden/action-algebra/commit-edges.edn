@@ -1,0 +1,35 @@
+{:child
+ [#:kg-edge{:id "commit-edge:follows:c2->c1",
+            :from "c2",
+            :to "c1",
+            :relation :commit/follows,
+            :scope "s"}
+  #:kg-edge{:id "commit-edge:touches-qn:c2->a/f",
+            :from "c2",
+            :to "a/f",
+            :relation :commit/touches-qn,
+            :scope "s"}],
+ :dedup-qns
+ [#:kg-edge{:id "commit-edge:touches-qn:c5->a/f",
+            :from "c5",
+            :to "a/f",
+            :relation :commit/touches-qn,
+            :scope "s"}],
+ :empty-root [],
+ :no-qns
+ [#:kg-edge{:id "commit-edge:follows:c3->c1",
+            :from "c3",
+            :to "c1",
+            :relation :commit/follows,
+            :scope "s"}],
+ :root
+ [#:kg-edge{:id "commit-edge:touches-qn:c1->a/f",
+            :from "c1",
+            :to "a/f",
+            :relation :commit/touches-qn,
+            :scope "s"}
+  #:kg-edge{:id "commit-edge:touches-qn:c1->a/g",
+            :from "c1",
+            :to "a/g",
+            :relation :commit/touches-qn,
+            :scope "s"}]}

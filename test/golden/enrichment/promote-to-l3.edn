@@ -1,0 +1,70 @@
+{:case-0
+ {:out
+  {:type :hive-knowledge.enrichment.data/l3-context,
+   :decisions [],
+   :conventions [],
+   :axioms [],
+   :exemplars []},
+  :in ({:query ""} {:forms []} {})},
+ :case-1
+ {:out
+  {:type :hive-knowledge.enrichment.data/l3-context,
+   :decisions [],
+   :conventions [],
+   :axioms [],
+   :exemplars []},
+  :in ({:query "", :scope []} {:forms [{}]} {:subgraph {[] 1.0}})},
+ :case-2
+ {:out
+  {:type :hive-knowledge.enrichment.data/l3-context,
+   :decisions [],
+   :conventions [],
+   :axioms [],
+   :exemplars []},
+  :in
+  ({:query "sJ", :scope (), :project-id #{:T!/O}}
+   {:forms []}
+   {:subgraph {}})},
+ :case-3
+ {:out
+  {:type :hive-knowledge.enrichment.data/l3-context,
+   :decisions [],
+   :conventions [],
+   :axioms [],
+   :exemplars []},
+  :in ({:query "", :scope nil} {} {:subgraph {nil 1.5}})},
+ :case-4
+ {:out
+  {:type :hive-knowledge.enrichment.data/l3-context,
+   :decisions [],
+   :conventions [],
+   :axioms [],
+   :exemplars []},
+  :in ({:query "3qE", :project-id nil} {:forms []} {})},
+ :case-5
+ {:out
+  {:type :hive-knowledge.enrichment.data/l3-context,
+   :decisions [],
+   :conventions [],
+   :axioms [],
+   :exemplars []},
+  :in
+  ({:query "", :scope {"y:2'b" :.N7}, :project-id nil}
+   {:forms [{} {}]}
+   {})},
+ :case-6
+ {:out
+  {:type :hive-knowledge.enrichment.data/l3-context,
+   :decisions [],
+   :conventions [],
+   :axioms [],
+   :exemplars []},
+  :in ({:query ""} {} {})},
+ :case-7
+ {:out
+  {:type :hive-knowledge.enrichment.data/l3-context,
+   :decisions [],
+   :conventions [],
+   :axioms [],
+   :exemplars []},
+  :in ({:query "i8an"} {} {})}}

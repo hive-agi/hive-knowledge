@@ -1,0 +1,66 @@
+{:case-0
+ {:out [{:id "d", :tags []} {:id "a", :project-id nil} {:id "a"}],
+  :in ([{:id "a", :project-id nil} {:id "a"}] [{:id "d", :tags []}])},
+ :case-1
+ {:out
+  [{:id "d", :tags nil}
+   {:tags ["fp" "fp"]}
+   {:id "c", :project-id nil}
+   {:id "b", :tags ["clojure"], :project-id ""}
+   {:tags ["misc"], :project-id nil}
+   {:id "a", :project-id nil}
+   {:tags nil, :project-id nil}],
+  :in
+  ([{:tags ["misc"], :project-id nil}
+    {:id "a", :project-id nil}
+    {:tags nil, :project-id nil}]
+   [{:id "d", :tags nil}
+    {:tags ["fp" "fp"]}
+    {:id "c", :project-id nil}
+    {:id "b", :tags ["clojure"], :project-id ""}
+    {:id "a", :project-id "3"}])},
+ :case-2
+ {:out [{} {:id "c", :tags nil}], :in ([] [{} {:id "c", :tags nil}])},
+ :case-3
+ {:out [{} {:id "d", :tags nil, :project-id nil} {:id "b"}],
+  :in
+  ([{:id "b"}]
+   [{}
+    {:id "d", :tags nil, :project-id nil}
+    {:id "b", :project-id "jt7"}])},
+ :case-4
+ {:out
+  [{:id "b"}
+   {:id "d", :tags ["clojure"]}
+   {:tags ["misc" "clojure"]}
+   {}
+   {:tags nil, :project-id nil}
+   {}
+   {:project-id nil}],
+  :in
+  ([{:tags ["misc" "clojure"]}
+    {}
+    {:tags nil, :project-id nil}
+    {}
+    {:project-id nil}]
+   [{:id "b"} {:id "d", :tags ["clojure"]}])},
+ :case-5
+ {:out
+  [{:id "b", :tags nil}
+   {:id "c"}
+   {:id "d", :project-id nil}
+   {:tags nil}],
+  :in
+  ([{:id "d", :project-id nil} {:tags nil}]
+   [{:id "b", :tags nil} {:id "c"}])},
+ :case-6
+ {:out [{:tags [], :project-id "Ovm53"} {:id "d"}],
+  :in ([{:id "d"}] [{:tags [], :project-id "Ovm53"}])},
+ :case-7
+ {:out
+  [{:id "d", :project-id ""}
+   {:id "b", :project-id "8h"}
+   {:project-id nil}],
+  :in
+  ([{:id "b", :project-id "8h"} {:project-id nil}]
+   [{:id "d", :project-id ""}])}}

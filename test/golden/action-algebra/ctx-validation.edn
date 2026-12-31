@@ -1,0 +1,8 @@
+{:bad-callers {:valid? false, :error :ctx/invalid},
+ :bad-effects {:valid? false, :error :ctx/invalid},
+ :bad-proposed {:valid? false, :error :ctx/invalid},
+ :bad-pure-tier {:valid? false, :error :ctx/invalid},
+ :bad-tier {:valid? false, :error :ctx/invalid},
+ :empty {:valid? true, :error nil},
+ :full-valid {:valid? true, :error nil},
+ :open-extras {:valid? true, :error nil}}

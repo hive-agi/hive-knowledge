@@ -1,0 +1,6 @@
+{:fetch-none nil,
+ :gather-none nil,
+ :opts {:ctx-refs {}, :kg-node-ids [], :scope "s"},
+ :opts-fn? true,
+ :reconstructed
+ "## Reconstructed Context (Compressed)\n\n---\n*Context: 0 ref categories*"}

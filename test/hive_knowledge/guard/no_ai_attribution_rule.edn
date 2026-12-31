@@ -1,0 +1,11 @@
+{:rule/id      :guard/no-ai-attribution
+ :rule/phases  #{:pre-tool}
+ :rule/match   {:match/tool ["Bash" "mcp__hive__bash" "mcp__hive__git"
+                             "mcp__hive__magit" "mcp__emacs__magit_commit"
+                             "mcp__emacs__magit_push"
+                             "Write" "Edit" "MultiEdit" "mcp__hive__fs"]
+                :match/pred :pred/ai-attribution-pattern
+                :match/message-pattern
+                "(?i)Co-?Authored-?By:\\s*\\W?(Claude|AI|Assistant|Anthropic|OpenAI|ChatGPT|GPT|Codex|Copilot|Gemini)|(Generated|Created|Written|Made|Built|Assisted|Powered) (with|by|using|via)\\W{0,3}(Claude|ChatGPT|Copilot|Codex|Gemini|an? AI\\b)|claude\\.ai/(code|chat|share)|claude\\.com/claude-code|Claude-Session:|noreply@anthropic\\.com|\\x{1F916}"}
+ :rule/verdict :deny
+ :rule/reason  "no AI attribution in commits or PRs: no Co-Authored-By naming an AI, no generated-with footer, no session URL, no robot emoji. A session URL doxes a private working session; an AI co-author trailer misattributes the user's own intellectual work. Judged only in commit, tag and merge messages and PR, issue or release bodies and the drafts written to become one (a file named like kc-pr.md, PR_BODY, commit-msg.txt, COMMIT_EDITMSG; hive-knowledge.guard.attribution-scope), so a brief or README a heredoc writes is not refused."}

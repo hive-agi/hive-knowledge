@@ -1,0 +1,21 @@
+{:case-0
+ {:out false,
+  :in ({:access-count 1, :duration "ephemeral", :type "axiom"})},
+ :case-1
+ {:out true,
+  :in ({:access-count 1, :duration "short", :type "decision"})},
+ :case-2
+ {:out true, :in ({:access-count 0, :duration "short", :type "note"})},
+ :case-3
+ {:out true, :in ({:access-count 1, :duration "long", :type "note"})},
+ :case-4
+ {:out true,
+  :in ({:access-count 1, :duration "ephemeral", :type "note"})},
+ :case-5
+ {:out true, :in ({:access-count 0, :duration "short", :type "note"})},
+ :case-6
+ {:out false,
+  :in ({:access-count 14, :duration "permanent", :type "axiom"})},
+ :case-7
+ {:out false,
+  :in ({:access-count 2, :duration "ephemeral", :type "axiom"})}}

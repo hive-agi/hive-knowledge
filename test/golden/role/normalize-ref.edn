@@ -1,0 +1,6 @@
+{:bare :role/reviewer
+ :qualified :role/reviewer
+ :keyword :role/reviewer
+ :inline #:role{:id :role/reviewer :name "Reviewer"}
+ :empty nil
+ :foreign nil}

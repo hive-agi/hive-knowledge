@@ -1,0 +1,19 @@
+{:grow-alias
+ {:pid "alpha",
+  :bucket ["a-alias" "alpha"],
+  :fresh ["a-alias" "alpha"],
+  :coherent? true},
+ :grow-both
+ {:pid "alpha",
+  :bucket ["/x/alpha/y" "a-alias" "alpha"],
+  :fresh ["/x/alpha/y" "a-alias" "alpha"],
+  :coherent? true},
+ :grow-path
+ {:pid "alpha",
+  :bucket ["/x/alpha/y" "alpha"],
+  :fresh ["/x/alpha/y" "alpha"],
+  :coherent? true},
+ :no-growth
+ {:pid "alpha", :bucket ["alpha"], :fresh ["alpha"], :coherent? true},
+ :novel-pid
+ {:pid "gamma", :bucket ["gamma"], :fresh ["gamma"], :coherent? true}}

@@ -1,0 +1,31 @@
+{:case-0
+ {:out {},
+  :in {:root "/q", :paths [], :dirty? false, :healing? false}},
+ :case-1
+ {:out
+  #:kondo{:heal {:root "/p", :paths ["src" "test"], :dry-run? true}},
+  :in
+  {:root "/p", :paths ["src" "test"], :dirty? true, :healing? false}},
+ :case-2
+ {:out
+  #:kondo{:heal {:root "/p", :paths ["test" "test"], :dry-run? true}},
+  :in
+  {:root "/p", :paths ["test" "test"], :dirty? true, :healing? false}},
+ :case-3
+ {:out
+  #:kondo{:heal {:root "/p", :paths ["test" "src"], :dry-run? true}},
+  :in
+  {:root "/p", :paths ["test" "src"], :dirty? true, :healing? false}},
+ :case-4
+ {:out {}, :in {:root "/q", :paths [], :dirty? false, :healing? true}},
+ :case-5
+ {:out
+  #:kondo{:heal {:root "/p", :paths ["test" "test"], :dry-run? true}},
+  :in
+  {:root "/p", :paths ["test" "test"], :dirty? true, :healing? false}},
+ :case-6
+ {:out #:kondo{:heal {:root "/p", :paths ["src"], :dry-run? true}},
+  :in {:root "/p", :paths ["src"], :dirty? true, :healing? false}},
+ :case-7
+ {:out #:kondo{:heal {:root "/p", :paths ["src"], :dry-run? true}},
+  :in {:root "/p", :paths ["src"], :dirty? true, :healing? false}}}

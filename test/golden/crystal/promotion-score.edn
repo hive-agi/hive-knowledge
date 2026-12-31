@@ -1,0 +1,90 @@
+{:case-0 {:out {:score 0.0, :breakdown []}, :in []},
+ :case-1
+ {:out
+  {:score 0.0,
+   :breakdown
+   [{:context :behavioral-failure,
+     :weight 0.0,
+     :count 0,
+     :contribution 0.0}]},
+  :in [{:context :behavioral-failure, :count 0}]},
+ :case-2
+ {:out
+  {:score 0.0,
+   :breakdown
+   [{:context :user-feedback, :weight 5.0, :count 0, :contribution 0.0}
+    {:context :catchup-structural,
+     :weight 0.1,
+     :count 0,
+     :contribution 0.0}]},
+  :in
+  [{:context :user-feedback, :count 0}
+   {:context :catchup-structural, :count 0}]},
+ :case-3
+ {:out
+  {:score 0.1,
+   :breakdown
+   [{:context :cross-project, :weight 3.0, :count 0, :contribution 0.0}
+    {:context :catchup-structural,
+     :weight 0.1,
+     :count 1,
+     :contribution 0.1}]},
+  :in
+  [{:context :cross-project, :count 0}
+   {:context :catchup-structural, :count 1}]},
+ :case-4
+ {:out
+  {:score -2.0,
+   :breakdown
+   [{:context :behavioral-correction,
+     :weight -2.0,
+     :count 1,
+     :contribution -2.0}]},
+  :in [{:context :behavioral-correction, :count 1}]},
+ :case-5
+ {:out
+  {:score 10.1,
+   :breakdown
+   [{:context :user-feedback,
+     :weight 5.0,
+     :count 2,
+     :contribution 10.0}
+    {:context :wrap-structural,
+     :weight 0.1,
+     :count 1,
+     :contribution 0.1}]},
+  :in
+  [{:context :user-feedback, :count 2}
+   {:context :wrap-structural, :count 1}]},
+ :case-6
+ {:out
+  {:score 2.0,
+   :breakdown
+   [{:context :behavioral-failure,
+     :weight 0.0,
+     :count 5,
+     :contribution 0.0}
+    {:context :cross-session, :weight 2.0, :count 1, :contribution 2.0}
+    {:context :behavioral-failure,
+     :weight 0.0,
+     :count 2,
+     :contribution 0.0}]},
+  :in
+  [{:context :behavioral-failure, :count 5}
+   {:context :cross-session, :count 1}
+   {:context :behavioral-failure, :count 2}]},
+ :case-7
+ {:out
+  {:score 67.0,
+   :breakdown
+   [{:context :behavioral-correction,
+     :weight -2.0,
+     :count 1,
+     :contribution -2.0}
+    {:context :cross-project,
+     :weight 3.0,
+     :count 23,
+     :contribution 69.0}]},
+  :in
+  [{:context :behavioral-correction, :count 1}
+   {:context :cross-project, :count 23}]}}

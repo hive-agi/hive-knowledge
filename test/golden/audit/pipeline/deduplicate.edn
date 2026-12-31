@@ -1,0 +1,118 @@
+{:case-0 {:out [], :in []},
+ :case-1
+ {:out
+  [{:severity :info,
+    :category :lint,
+    :message "longer message",
+    :location {:file "a", :fn "g", :ns "x"}}],
+  :in
+  [{:severity :info,
+    :category :lint,
+    :message "longer message",
+    :location {:file "a", :fn "g", :ns "x"}}]},
+ :case-2
+ {:out
+  [{:severity :warning,
+    :category :cycle,
+    :message "longer message",
+    :location {:file "b", :fn "f", :ns "y"}}
+   {:severity :error,
+    :category :cycle,
+    :message "longer message",
+    :location {:file "a", :fn "g", :ns "x"}}],
+  :in
+  [{:severity :warning,
+    :category :cycle,
+    :message "longer message",
+    :location {:file "b", :fn "f", :ns "y"}}
+   {:severity :error,
+    :category :cycle,
+    :message "longer message",
+    :location {:file "a", :fn "g", :ns "x"}}]},
+ :case-3
+ {:out
+  [{:severity :warning,
+    :category :smell,
+    :message "m",
+    :location {:file "a", :fn "g", :ns "x"}}
+   {:severity :error,
+    :category :cycle,
+    :message "longer message",
+    :location {:file "b", :fn "f", :ns "x"}}],
+  :in
+  [{:severity :warning,
+    :category :smell,
+    :message "m",
+    :location {:file "a", :fn "g", :ns "x"}}
+   {:severity :error,
+    :category :cycle,
+    :message "longer message",
+    :location {:file "b", :fn "f", :ns "x"}}]},
+ :case-4
+ {:out
+  [{:severity :info,
+    :category :cycle,
+    :message "m",
+    :location {:file "a", :fn "f", :ns "x"}}],
+  :in
+  [{:severity :info,
+    :category :cycle,
+    :message "m",
+    :location {:file "a", :fn "f", :ns "x"}}]},
+ :case-5
+ {:out
+  [{:severity :error,
+    :category :cycle,
+    :message "longer message",
+    :location {:file "b", :fn "f", :ns "x"}}],
+  :in
+  [{:severity :warning,
+    :category :cycle,
+    :message "longer message",
+    :location {:file "b", :fn "f", :ns "y"}}
+   {:severity :error,
+    :category :cycle,
+    :message "longer message",
+    :location {:file "b", :fn "f", :ns "x"}}]},
+ :case-6
+ {:out
+  [{:severity :warning,
+    :category :smell,
+    :message "m",
+    :location {:file "b", :fn "g", :ns "y"}}
+   {:severity :info,
+    :category :smell,
+    :message "longer message",
+    :location {:file "a", :fn "f", :ns "y"}}],
+  :in
+  [{:severity :info,
+    :category :smell,
+    :message "longer message",
+    :location {:file "b", :fn "g", :ns "x"}}
+   {:severity :warning,
+    :category :smell,
+    :message "m",
+    :location {:file "b", :fn "g", :ns "y"}}
+   {:severity :info,
+    :category :smell,
+    :message "longer message",
+    :location {:file "a", :fn "f", :ns "y"}}]},
+ :case-7
+ {:out
+  [{:severity :info,
+    :category :lint,
+    :message "m",
+    :location {:file "a", :fn "g", :ns "x"}}
+   {:severity :warning,
+    :category :lint,
+    :message "longer message",
+    :location {:file "a", :fn "f", :ns "y"}}],
+  :in
+  [{:severity :info,
+    :category :lint,
+    :message "m",
+    :location {:file "a", :fn "g", :ns "x"}}
+   {:severity :warning,
+    :category :lint,
+    :message "longer message",
+    :location {:file "a", :fn "f", :ns "y"}}]}}

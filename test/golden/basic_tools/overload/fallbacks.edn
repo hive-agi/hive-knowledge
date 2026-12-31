@@ -1,0 +1,14 @@
+{:glob
+ {:content
+  [{:type "text", :text "No matches for pattern: zzz-covf-*.qq"}],
+  :isError true},
+ :grep
+ {:content [{:type "text", :text "grep failed for pattern: zzqq"}],
+  :isError true},
+ :edit
+ {:content
+  [{:type "text", :text "edit failed for /nonexistent-covf/x"}],
+  :isError true},
+ :read
+ {:content
+  [{:type "text", :text "File not found: /nonexistent-covf/x"}]}}

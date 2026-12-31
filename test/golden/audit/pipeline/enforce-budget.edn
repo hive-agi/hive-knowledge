@@ -1,0 +1,116 @@
+{:case-0
+ {:out [],
+  :in
+  ([{:severity :warning,
+     :category :lint,
+     :message "longer message",
+     :location {:file "a", :fn "g", :ns "x"}}]
+   230)},
+ :case-1
+ {:out [],
+  :in
+  ([{:severity :info,
+     :category :smell,
+     :message "longer message",
+     :location {:file "a", :fn "f", :ns "x"}}
+    {:severity :info,
+     :category :smell,
+     :message "m",
+     :location {:file "a", :fn "g", :ns "y"}}]
+   231)},
+ :case-2
+ {:out [],
+  :in
+  ([{:severity :warning,
+     :category :cycle,
+     :message "longer message",
+     :location {:file "b", :fn "f", :ns "y"}}]
+   231)},
+ :case-3
+ {:out [],
+  :in
+  ([{:severity :warning,
+     :category :smell,
+     :message "longer message",
+     :location {:file "b", :fn "f", :ns "x"}}
+    {:severity :info,
+     :category :lint,
+     :message "m",
+     :location {:file "b", :fn "f", :ns "y"}}]
+   231)},
+ :case-4
+ {:out
+  [{:severity :error,
+    :category :cycle,
+    :message "m",
+    :location {:file "a", :fn "f", :ns "y"}}],
+  :in
+  ([{:severity :error,
+     :category :cycle,
+     :message "m",
+     :location {:file "a", :fn "f", :ns "y"}}
+    {:severity :warning,
+     :category :smell,
+     :message "m",
+     :location {:file "b", :fn "f", :ns "x"}}
+    {:severity :error,
+     :category :smell,
+     :message "longer message",
+     :location {:file "a", :fn "g", :ns "x"}}
+    {:severity :warning,
+     :category :smell,
+     :message "m",
+     :location {:file "b", :fn "g", :ns "x"}}
+    {:severity :warning,
+     :category :smell,
+     :message "longer message",
+     :location {:file "b", :fn "f", :ns "y"}}]
+   230)},
+ :case-5
+ {:out [],
+  :in
+  ([{:severity :info,
+     :category :cycle,
+     :message "longer message",
+     :location {:file "a", :fn "g", :ns "y"}}
+    {:severity :info,
+     :category :lint,
+     :message "m",
+     :location {:file "a", :fn "g", :ns "x"}}
+    {:severity :info,
+     :category :cycle,
+     :message "m",
+     :location {:file "a", :fn "f", :ns "x"}}]
+   233)},
+ :case-6
+ {:out [],
+  :in
+  ([{:severity :info,
+     :category :lint,
+     :message "longer message",
+     :location {:file "b", :fn "f", :ns "y"}}
+    {:severity :info,
+     :category :cycle,
+     :message "longer message",
+     :location {:file "b", :fn "g", :ns "x"}}]
+   231)},
+ :case-7
+ {:out [],
+  :in
+  ([{:severity :info,
+     :category :cycle,
+     :message "longer message",
+     :location {:file "b", :fn "g", :ns "x"}}
+    {:severity :warning,
+     :category :smell,
+     :message "m",
+     :location {:file "a", :fn "g", :ns "y"}}
+    {:severity :error,
+     :category :cycle,
+     :message "m",
+     :location {:file "a", :fn "g", :ns "y"}}
+    {:severity :error,
+     :category :smell,
+     :message "longer message",
+     :location {:file "a", :fn "g", :ns "x"}}]
+   231)}}

@@ -1,0 +1,9 @@
+{:capabilities [:health-reporting :schema],
+ :schema-ext {},
+ :hooks {},
+ :tools [],
+ :health {:status :down, :details {:reason "not initialized"}},
+ :excluded-tools [],
+ :addon-id "hive.done-archive",
+ :addon-type :native,
+ :shutdown nil}

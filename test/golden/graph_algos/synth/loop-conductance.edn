@@ -1,0 +1,4 @@
+{:name :conductance,
+ :name-with-opt :conductance,
+ :nil-opts :conductance,
+ :loop-type "ConductanceLoop"}

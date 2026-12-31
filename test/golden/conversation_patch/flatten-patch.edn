@@ -1,0 +1,48 @@
+{:case-0
+ {:out [], :in #:adt{:variant :conv-patch/empty, :type :ConvPatch}},
+ :case-1
+ {:out [], :in #:adt{:variant :conv-patch/empty, :type :ConvPatch}},
+ :case-2
+ {:out [],
+  :in
+  {:adt/variant :conv-patch/concat,
+   :adt/type :ConvPatch,
+   :patches []}},
+ :case-3
+ {:out [],
+  :in
+  {:adt/variant :conv-patch/concat,
+   :adt/type :ConvPatch,
+   :patches
+   [#:adt{:variant :conv-patch/empty, :type :ConvPatch}
+    {:adt/variant :conv-patch/concat,
+     :adt/type :ConvPatch,
+     :patches []}
+    #:adt{:variant :conv-patch/empty, :type :ConvPatch}]}},
+ :case-4
+ {:out
+  [{:adt/variant :conv-patch/add-msg,
+    :adt/type :ConvPatch,
+    :msg-id "6",
+    :role :b,
+    :content :-t,
+    :parent :_}],
+  :in
+  {:adt/variant :conv-patch/add-msg,
+   :adt/type :ConvPatch,
+   :msg-id "6",
+   :role :b,
+   :content :-t,
+   :parent :_}},
+ :case-5
+ {:out [], :in #:adt{:variant :conv-patch/empty, :type :ConvPatch}},
+ :case-6
+ {:out [],
+  :in
+  {:adt/variant :conv-patch/concat,
+   :adt/type :ConvPatch,
+   :patches []}},
+ :case-7
+ {:out [],
+  :in
+  {:adt/variant :conv-patch/concat, :adt/type :ConvPatch, :patches []}}}

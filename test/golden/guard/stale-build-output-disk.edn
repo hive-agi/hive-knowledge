@@ -1,0 +1,39 @@
+{:locked-low-disk
+ {:verdict :allow,
+  :stale [],
+  :probe-errors [],
+  :disk {:free-bytes 2147483648}},
+ :small-ample-disk
+ {:verdict :allow,
+  :stale [],
+  :probe-errors [],
+  :disk {:free-bytes 53687091200}},
+ :small-low-disk
+ {:verdict :block,
+  :stale
+  [{:worktree "/wt",
+    :branch "feature",
+    :path "/wt/target",
+    :name "target",
+    :bytes 20971520,
+    :age-ms 1234,
+    :untracked? true,
+    :reason :merged-branch-build-output}],
+  :probe-errors [],
+  :disk {:free-bytes 2147483648}},
+ :small-unknown-disk {:verdict :allow, :stale [], :probe-errors []},
+ :tiny-low-disk
+ {:verdict :allow,
+  :stale [],
+  :probe-errors [],
+  :disk {:free-bytes 2147483648}},
+ :tracked-low-disk
+ {:verdict :allow,
+  :stale [],
+  :probe-errors [],
+  :disk {:free-bytes 2147483648}},
+ :unmerged-low-disk
+ {:verdict :allow,
+  :stale [],
+  :probe-errors [],
+  :disk {:free-bytes 2147483648}}}

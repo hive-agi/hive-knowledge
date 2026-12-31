@@ -1,0 +1,7 @@
+{:below 1,
+ :default 5000,
+ :max 30000,
+ :mid 1500,
+ :nil 5000,
+ :over 30000,
+ :string 2000}

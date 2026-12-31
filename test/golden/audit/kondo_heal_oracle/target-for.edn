@@ -1,0 +1,17 @@
+{:case-0 {:out nil, :in ("my.ns/foo" [[name x]])},
+ :case-1
+ {:out "clojure.core/fn",
+  :in ("clojure.core.logic/fresh" [[[] []] [[]]])},
+ :case-2 {:out "clojure.core/defn", :in ("my.ns/defthing" [[x [b]]])},
+ :case-3
+ {:out "clojure.core/let",
+  :in ("my.ns/with-x" [[[b b b] [b]] [[a] [b a]]])},
+ :case-4 {:out "clojure.core/let", :in ("my.ns/defthing" [[[b a] x]])},
+ :case-5
+ {:out "clojure.core/let",
+  :in ("my.ns/defthing" [[[a b a a b] [b a a a b]]])},
+ :case-6
+ {:out "clojure.test/deftest", :in ("my.ns/deftest-ish" [[x]])},
+ :case-7
+ {:out "clojure.core/fn",
+  :in ("clojure.core.logic/fresh" [[[b a b b a a]]])}}

@@ -1,0 +1,4 @@
+{:communities 2,
+ :iters 50,
+ :algo :label-propagation,
+ :partition [["La" "Lb" "Lc" "Ld"] ["Ra" "Rb" "Rc" "Rd"]]}

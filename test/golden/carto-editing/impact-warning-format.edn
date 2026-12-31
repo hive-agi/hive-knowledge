@@ -1,0 +1,6 @@
+{:warning-text
+ "⚠ shop.orders/process-order changed — 3 callers may need update:\n  - src/shop/checkout.clj:42 finalize\n  - src/shop/api.clj:88 handle-post\n  - test/shop/worker.clj:15 process-batch",
+ :line-count 4,
+ :has-header true,
+ :has-callers true,
+ :caller-count 3}

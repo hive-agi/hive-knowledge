@@ -1,0 +1,21 @@
+;; The hive.guard addon, mounted from its own manifest so `hot reload hive.guard`
+;; reloads the guard alone instead of answering not-mounted.
+;;
+;; File name: hive-guard's jar already ships META-INF/hive-addons/hive-guard.edn
+;; (hive.guard.projections). Two classpath entries under one resource path
+;; collide in an uberjar and shadow each other under io/resource, so this one
+;; is named after the repo that owns it.
+;;
+;; Depends on hive.knowledge: its initialize! runs the post-init hooks that
+;; register the guard's predicates, and a rule naming an unregistered predicate
+;; is dropped when the guard loads its rules.
+{:addon/id           "hive.guard"
+ :addon/kind         :addon
+ :addon/type         :native
+ :addon/init-ns      "hive-knowledge.guard.addon"
+ :addon/init-fn      "addon-ctor"
+ :addon/capabilities #{:health-reporting :tools}
+ :addon/dependencies #{"hive.knowledge"}
+ :addon/description  "The hive guard: judges tool calls against the guard rules projected from axioms, through the decide seam and the guard MCP tool."
+ :addon/maturity     :stable
+ :addon/trust-class  :foss}

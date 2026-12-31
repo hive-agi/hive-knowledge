@@ -1,0 +1,12 @@
+{:case-0 {:out "(no hivemind activity)", :in nil},
+ :case-1
+ {:out "- [] (?) S",
+  :in [{:a "", :e nil, :task "S", :t nil, :project-id nil}]},
+ :case-2 {:out "(no hivemind activity)", :in []},
+ :case-3
+ {:out "(no hivemind activity)",
+  :in [{:agent-id nil, :event-type nil, :e nil, :m nil, :p nil}]},
+ :case-4 {:out "(no hivemind activity)", :in nil},
+ :case-5 {:out "(no hivemind activity)", :in nil},
+ :case-6 {:out "(no hivemind activity)", :in nil},
+ :case-7 {:out "(no hivemind activity)", :in nil}}

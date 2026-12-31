@@ -1,0 +1,64 @@
+{:case-0
+ {:out [{:id "a", :project-id nil} {:id "a"}],
+  :in
+  ([{:id "a", :project-id nil} {:id "a"}]
+   {:project-id "", :persona-lens nil})},
+ :case-1
+ {:out
+  [{:tags ["misc"], :project-id nil}
+   {:id "a", :project-id nil}
+   {:tags nil, :project-id nil}],
+  :in
+  ([{:tags ["misc"], :project-id nil}
+    {:id "a", :project-id nil}
+    {:tags nil, :project-id nil}]
+   {:project-id "e",
+    :project-keywords nil,
+    :vocabulary nil,
+    :persona-lens
+    {:priority-tags #{"carto"},
+     :caps {:atlas 0, :axioms 0},
+     :source :kanban}})},
+ :case-2
+ {:out [],
+  :in
+  ([]
+   {:project-id nil,
+    :vocabulary #{"clojure" "misc"},
+    :persona-lens nil})},
+ :case-3 {:out [{:id "b"}], :in ([{:id "b"}] {})},
+ :case-4
+ {:out
+  [{:tags ["misc" "clojure"]}
+   {}
+   {:tags nil, :project-id nil}
+   {}
+   {:project-id nil}],
+  :in
+  ([{:tags ["misc" "clojure"]}
+    {}
+    {:tags nil, :project-id nil}
+    {}
+    {:project-id nil}]
+   {:project-id nil, :vocabulary nil})},
+ :case-5
+ {:out [{:id "d", :project-id nil} {:tags nil}],
+  :in
+  ([{:id "d", :project-id nil} {:tags nil}]
+   {:project-id nil,
+    :vocabulary #{"clojure" "library-pointer"},
+    :persona-lens {:atlas-ids #{}, :weights {}}})},
+ :case-6
+ {:out [{:id "d"}],
+  :in
+  ([{:id "d"}]
+   {:project-keywords #{"carto"},
+    :persona-lens
+    {:priority-tags #{"library-pointer"},
+     :scopes ["topic-pointer" "library-pointer"],
+     :source :persona}})},
+ :case-7
+ {:out [{:id "b", :project-id "8h"} {:project-id nil}],
+  :in
+  ([{:id "b", :project-id "8h"} {:project-id nil}]
+   {:project-keywords nil, :vocabulary #{}})}}

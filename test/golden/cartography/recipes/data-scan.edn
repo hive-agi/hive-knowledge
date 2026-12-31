@@ -1,0 +1,8 @@
+{:guard-skip [],
+ :multiple-matches
+ [{:old "(swap! a (fn [_] 1))", :new "(reset-vals! a 1)"}
+  {:old "(swap! b (fn [_] 2))", :new "(reset-vals! b 2)"}],
+ :no-match [],
+ :no-rewrite [{:old "(foo 1)", :new nil}],
+ :single-match
+ [{:old "(swap! a (fn [_] 1))", :new "(reset-vals! a 1)"}]}

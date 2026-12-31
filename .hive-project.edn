@@ -1,0 +1,30 @@
+{:project-id "hive-knowledge"
+ :parent "hive"
+ :description "Knowledge management and retrieval"
+ :language :clojure
+ :tags ["knowledge" "retrieval"]
+
+ ;; Cache layer defaults (L1 config — hive-knowledge.cache.config).
+ ;; HCR: child project .hive-project.edn overrides these values.
+ ;; See hive-knowledge.cache.config/default-cache-config for full schema.
+ :cache {:enabled? true
+         :memory   {:enabled?          true
+                    :ttl-ms            300000
+                    :max-entries       512
+                    :eviction          :lru
+                    :invalidation-mode :both
+                    :embedding-model   "default"}
+         :kanban   {:enabled?          true
+                    :ttl-ms            60000
+                    :max-entries       256
+                    :eviction          :lru
+                    :invalidation-mode :both}
+         :kg       {:enabled?          true
+                    :ttl-ms            30000
+                    :max-entries       256
+                    :eviction          :lru
+                    :invalidation-mode :both}
+         :gate     {:threshold  0.2
+                    :window     50
+                    :window-ms  30000}}
+ :carto {:source-roots ["dev" "dev-typed" "proofs" "resources" "src" "test" "test-recife"]}}

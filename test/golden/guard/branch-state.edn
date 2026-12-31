@@ -1,0 +1,6 @@
+{:fresh-no-worktree :merged-not-deleted,
+ :fresh-with-worktree :in-flight,
+ :merged-unknown-log :merged-not-deleted,
+ :merged-with-worktree :merged-not-deleted,
+ :unmerged :unmerged,
+ :unmerged-no-wt :unmerged}

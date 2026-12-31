@@ -1,0 +1,6 @@
+{:all-snippets [],
+ :empty [],
+ :query-truncates
+ [{"id" "b", "type" "axiom"} {"id" "c", "type" "note"}],
+ :search-truncates
+ [{"id" "b", "type" "axiom"} {"id" "c", "type" "note"}]}

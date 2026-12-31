@@ -1,0 +1,10 @@
+{:spread-none [],
+ :walk-none nil,
+ :hood-depth-1 ["b" "c"],
+ :ring [["c" :implements] ["b" :refines] ["d" :depends-on]],
+ :capped 1,
+ :hood-depth-2 ["b" "c" "d"],
+ :incident ["b" "c"],
+ :isolated {:seeds ["zz"], :adjacency {}, :scores {}},
+ :walk-scores {"b" 0.68, "c" 0.85, "d" 0.405},
+ :spread-from ["a" "c" "b"]}

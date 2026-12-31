@@ -1,0 +1,5 @@
+{:inner [foo when let defn],
+ :let [let defn],
+ :top [ns],
+ :kinds
+ [:macro-kind/unknown :macro-kind/generative :macro-kind/unknown]}

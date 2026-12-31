@@ -1,0 +1,56 @@
+{:tx-data
+ [{:db/ident       :disc/path
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/unique      :db.unique/identity
+   :db/doc         "File path (unique identity for the disc entity)"}
+
+  {:db/ident       :disc/content-hash
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "SHA256 hash of file content"}
+
+  {:db/ident       :disc/analyzed-at
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Timestamp of last kondo/analysis (inst)"}
+
+  {:db/ident       :disc/git-commit
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Git commit hash when analyzed"}
+
+  {:db/ident       :disc/project-id
+   :db/valueType   :db.type/string
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Project scope (for multi-project support)"}
+
+  {:db/ident       :disc/last-read-at
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Timestamp of last file read by any agent (inst)"}
+
+  {:db/ident       :disc/read-count
+   :db/valueType   :db.type/long
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Number of times this file has been read by agents"}
+
+  {:db/ident       :disc/certainty-alpha
+   :db/valueType   :db.type/double
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Beta distribution alpha parameter (float, default 5.0)"}
+
+  {:db/ident       :disc/certainty-beta
+   :db/valueType   :db.type/double
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Beta distribution beta parameter (float, default 2.0)"}
+
+  {:db/ident       :disc/volatility-class
+   :db/valueType   :db.type/keyword
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Volatility class: :stable, :moderate, or :volatile"}
+
+  {:db/ident       :disc/last-observation
+   :db/valueType   :db.type/instant
+   :db/cardinality :db.cardinality/one
+   :db/doc         "Timestamp when certainty was last updated (inst)"}]}

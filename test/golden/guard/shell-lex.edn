@@ -1,0 +1,15 @@
+{:and-or
+ [{:words ["a"], :outs [], :heredocs [], :sep nil}
+  {:words ["b"], :outs [], :heredocs [], :sep :and}
+  {:words ["c"], :outs [], :heredocs [], :sep :or}],
+ :empty [],
+ :heredoc
+ [{:words ["cat"],
+   :outs [],
+   :heredocs ["hello"],
+   :sep nil,
+   :hd? true}],
+ :pipe
+ [{:words ["echo" "hi"], :outs [], :heredocs [], :sep nil}
+  {:words ["grep" "h"], :outs ["/tmp/x"], :heredocs [], :sep :pipe}],
+ :simple [{:words ["echo" "hi"], :outs [], :heredocs [], :sep nil}]}

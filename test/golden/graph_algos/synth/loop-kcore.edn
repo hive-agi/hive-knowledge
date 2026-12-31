@@ -1,0 +1,10 @@
+{:result {:ok {:loop :kcore, :nodes 5, :degeneracy 2}},
+ :writes
+ ({:id "a", :attr :synth/k-core, :value 2}
+  {:id "b", :attr :synth/k-core, :value 2}
+  {:id "c", :attr :synth/k-core, :value 2}
+  {:id "d", :attr :synth/k-core, :value 1}
+  {:id "e", :attr :synth/k-core, :value 1}),
+ :coreness [2 2 1 0],
+ :2-core ["a" "b" "c"],
+ :1-core 5}

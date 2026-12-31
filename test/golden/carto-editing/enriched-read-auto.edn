@@ -1,0 +1,7 @@
+{:top-level-keys #{:form-count :file :mode :stale? :forms},
+ :mode :auto,
+ :form-count 2,
+ :compressed-form-keys #{:relation-summary :staleness :id :qn},
+ :raw-form-count 2,
+ :stale-type :boolean,
+ :any-edge-names? false}

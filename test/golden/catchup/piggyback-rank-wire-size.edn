@@ -1,0 +1,9 @@
+{:case-0 {:out 38, :in (:context "xRiPHKS")},
+ :case-1
+ {:out 69, :in (:context "Wg87f0zCGcM0fS5YZIhSQv0BNT6Jh2a6Isu4Se")},
+ :case-2 {:out 54, :in (:synthesis "3tr3G2PA20lN668ewrj")},
+ :case-3 {:out 66, :in (:kg-insights "w6lRd2OM0o0980W34c6qm1q8npk")},
+ :case-4 {:out 53, :in (:synthesis "9ynOIen9i4Kbz2WwY3")},
+ :case-5 {:out 52, :in (:synthesis "JpGryrCim9D3FBcWj")},
+ :case-6 {:out 49, :in (:kg-insights "8MP7k3D4N8")},
+ :case-7 {:out 43, :in (:context "Z5QAL0j27cMk")}}

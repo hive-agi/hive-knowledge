@@ -1,0 +1,37 @@
+{:case-0
+ {:out [],
+  :in
+  ([] {"a" {:data {:id "A1"}, :success true}, "b" {:success false}})},
+ :case-1
+ {:out [],
+  :in
+  ([] {"a" {:data {:id "A1"}, :success true}, "b" {:success false}})},
+ :case-2
+ {:out "$ref:zz",
+  :in
+  ("$ref:zz"
+   {"a" {:data {:id "A1"}, :success true}, "b" {:success false}})},
+ :case-3
+ {:out "A1",
+  :in
+  ("$ref:a.data.id"
+   {"a" {:data {:id "A1"}, :success true}, "b" {:success false}})},
+ :case-4
+ {:out {:k 1},
+  :in
+  ({:k 1}
+   {"a" {:data {:id "A1"}, :success true}, "b" {:success false}})},
+ :case-5
+ {:out [],
+  :in
+  ([] {"a" {:data {:id "A1"}, :success true}, "b" {:success false}})},
+ :case-6
+ {:out false,
+  :in
+  ("$ref:b.success"
+   {"a" {:data {:id "A1"}, :success true}, "b" {:success false}})},
+ :case-7
+ {:out ["x" "A1" "x" "x"],
+  :in
+  (["x" "$ref:a.data.id" "x" "x"]
+   {"a" {:data {:id "A1"}, :success true}, "b" {:success false}})}}

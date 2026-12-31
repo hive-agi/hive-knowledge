@@ -1,0 +1,12 @@
+[{:new-body
+  "(defn in-stock? [db sku]\n  (pos? (get db (lookup-key sku) 0)))",
+  :qn "shop.inventory/in-stock?",
+  :adt/variant :patch/replace-form}
+ {:new-body
+  "(defn reserve [db sku]\n  (when (in-stock? db sku)\n    (update db (lookup-key sku) dec)))",
+  :qn "shop.inventory/reserve",
+  :adt/variant :patch/replace-form}
+ {:new-body
+  "(defn lookup-key\n  \"Normalize a SKU into a lookup key.\"\n  [sku]\n  ;; case-insensitive: warehouse scanners shout\n  (clojure.string/lower-case sku))",
+  :qn "shop.inventory/sku-key",
+  :adt/variant :patch/replace-form}]

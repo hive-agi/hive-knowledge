@@ -1,0 +1,20 @@
+{:case-0 {:out "\n\n---\n\n## Session Data\n\n\n\n", :in ("" "" [])},
+ :case-1
+ {:out "6\n\n---\n\n## Session Data\n\nW\n\n### \n",
+  :in ("6" "W" [["" ""]])},
+ :case-2
+ {:out "\n\n---\n\n## Session Data\n\n3\n\n### w\n",
+  :in ("" "3" [["w" ""]])},
+ :case-3
+ {:out "4\n\n---\n\n## Session Data\n\n\n\n### \ntR\n\n### B\n55o",
+  :in ("4" "" [["" "tR"] ["B" "55o"]])},
+ :case-4
+ {:out "24b7\n\n---\n\n## Session Data\n\nm2Z2\n\n### 33x6\no69",
+  :in ("24b7" "m2Z2" [["33x6" "o69"]])},
+ :case-5
+ {:out "Uo\n\n---\n\n## Session Data\n\nih1\n\n", :in ("Uo" "ih1" [])},
+ :case-6
+ {:out "8\n\n---\n\n## Session Data\n\n8\n\n### O7svn\nulCOmI",
+  :in ("8" "8" [["O7svn" "ulCOmI"]])},
+ :case-7
+ {:out "z5b\n\n---\n\n## Session Data\n\n\n\n", :in ("z5b" "" [])}}

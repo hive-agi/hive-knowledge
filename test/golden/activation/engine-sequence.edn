@@ -1,0 +1,24 @@
+{:offers 2,
+ :block
+ [{:id "near2", :title "Title of near2", :T "note", :via "implements"}
+  {:id "near1", :title "Title of near1", :T "note", :via "refines"}],
+ :eligible [:code-rule],
+ :turn-1
+ {:pins ["p1" "p2"],
+  :frontier
+  [{:id "near2",
+    :title "Title of near2",
+    :T "note",
+    :via :implements,
+    :access 0}
+   {:id "near1",
+    :title "Title of near1",
+    :T "note",
+    :via :refines,
+    :access 0}]},
+ :non-matching {},
+ :turn-2 {},
+ :resolve-goal ["a"],
+ :turn-3 {:pins []},
+ :frontier-none [],
+ :provider {:pins ["p1" "p2"]}}

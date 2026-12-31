@@ -1,0 +1,64 @@
+{:case-0 {:out [], :in ([] {:max-public-vars 0})},
+ :case-1
+ {:out [], :in ([{:ns "c.big", :var-count 0}] {:max-public-vars 1})},
+ :case-2 {:out [], :in ([] {:max-public-vars 1})},
+ :case-3
+ {:out [], :in ([{:ns "b.util", :var-count 0}] {:max-public-vars 1})},
+ :case-4
+ {:out
+  [{:category :god-ns,
+    :severity :warning,
+    :location {:file nil, :line nil, :fn nil, :ns "a.core"},
+    :message "a.core: 3 public vars (max: 0)",
+    :metric {:name "public-vars", :value 3, :threshold 0}}
+   {:category :god-ns,
+    :severity :warning,
+    :location {:file nil, :line nil, :fn nil, :ns "c.big"},
+    :message "c.big: 4 public vars (max: 0)",
+    :metric {:name "public-vars", :value 4, :threshold 0}}],
+  :in
+  ([{:ns "a.core", :var-count 0}
+    {:ns "b.util", :var-count 0}
+    {:ns "a.core", :var-count 3}
+    {:ns "c.big", :var-count 4}]
+   {:max-public-vars 0})},
+ :case-5
+ {:out
+  [{:category :god-ns,
+    :severity :warning,
+    :location {:file nil, :line nil, :fn nil, :ns "c.big"},
+    :message "c.big: 9 public vars (max: 3)",
+    :metric {:name "public-vars", :value 9, :threshold 3}}],
+  :in
+  ([{:ns "c.big", :var-count 9} {:ns "b.util", :var-count 0}]
+   {:max-public-vars 3})},
+ :case-6
+ {:out
+  [{:category :god-ns,
+    :severity :warning,
+    :location {:file nil, :line nil, :fn nil, :ns "c.big"},
+    :message "c.big: 5 public vars (max: 1)",
+    :metric {:name "public-vars", :value 5, :threshold 1}}],
+  :in ([{:ns "c.big", :var-count 5}] {:max-public-vars 1})},
+ :case-7
+ {:out
+  [{:category :god-ns,
+    :severity :warning,
+    :location {:file nil, :line nil, :fn nil, :ns "c.big"},
+    :message "c.big: 23 public vars (max: 1)",
+    :metric {:name "public-vars", :value 23, :threshold 1}}
+   {:category :god-ns,
+    :severity :warning,
+    :location {:file nil, :line nil, :fn nil, :ns "b.util"},
+    :message "b.util: 4 public vars (max: 1)",
+    :metric {:name "public-vars", :value 4, :threshold 1}}
+   {:category :god-ns,
+    :severity :warning,
+    :location {:file nil, :line nil, :fn nil, :ns "a.core"},
+    :message "a.core: 28 public vars (max: 1)",
+    :metric {:name "public-vars", :value 28, :threshold 1}}],
+  :in
+  ([{:ns "c.big", :var-count 23}
+    {:ns "b.util", :var-count 4}
+    {:ns "a.core", :var-count 28}]
+   {:max-public-vars 1})}}

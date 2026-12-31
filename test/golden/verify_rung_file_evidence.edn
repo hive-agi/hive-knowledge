@@ -1,0 +1,6 @@
+{:ann-op {:malli [], :proof [], :typed ["f"], :typed-malli ["f"]},
+ :bare-ann {:malli [], :proof [], :typed ["f"], :typed-malli []},
+ :malli {:malli ["f"], :proof [], :typed [], :typed-malli []},
+ :mixed
+ {:malli ["g"], :proof [], :typed ["f" "g"], :typed-malli ["f"]},
+ :plain {:malli [], :proof [], :typed [], :typed-malli []}}

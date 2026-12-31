@@ -1,0 +1,127 @@
+{:case-0
+ {:out
+  {:mode :auto,
+   :outline
+   [{:qn "a/f", :callers 3, :callees 0, :implements 0, :staleness 0.0}
+    {:qn "a/f",
+     :callers 0,
+     :callees 0,
+     :implements 0,
+     :staleness 0.0}],
+   :stale? false,
+   :form-count 2,
+   :hints {:top-risky [{:qn "a/f", :callers 3}]}},
+  :in
+  ({:forms
+    [{:qn "a/f", :callers ["x" "y" "y"], :last-grounded 0}
+     {:qn "a/f", :callers [], :last-grounded 0}],
+    :mode :auto}
+   {:now-ms 600000})},
+ :case-1
+ {:out
+  {:mode :full,
+   :outline
+   [{:qn "b/h",
+     :callers 3,
+     :callees 0,
+     :implements 0,
+     :staleness 0.0}],
+   :stale? false,
+   :form-count 1,
+   :hints {:top-risky [{:qn "b/h", :callers 3}]}},
+  :in
+  ({:forms [{:qn "b/h", :callers ["x" "x" "y"], :last-grounded 0}],
+    :mode :full}
+   {:now-ms 600000})},
+ :case-2
+ {:out
+  {:mode :auto,
+   :outline
+   [{:qn "b/h", :callers 1, :callees 0, :implements 0, :staleness 0.0}
+    {:qn "b/h", :callers 3, :callees 0, :implements 0, :staleness 0.0}
+    {:qn "a/g",
+     :callers 3,
+     :callees 0,
+     :implements 0,
+     :staleness 0.0}],
+   :stale? false,
+   :form-count 3,
+   :hints
+   {:top-risky
+    [{:qn "a/g", :callers 3}
+     {:qn "b/h", :callers 3}
+     {:qn "b/h", :callers 1}]}},
+  :in
+  ({:forms
+    [{:qn "b/h", :callers ["x"], :last-grounded 1}
+     {:qn "b/h", :callers ["y" "x" "x"], :last-grounded 0}
+     {:qn "a/g", :callers ["x" "y" "y"], :last-grounded 0}],
+    :mode :auto}
+   {:now-ms 600000})},
+ :case-3
+ {:out
+  {:mode :auto,
+   :outline
+   [{:qn "a/g",
+     :callers 2,
+     :callees 0,
+     :implements 0,
+     :staleness 0.0}],
+   :stale? false,
+   :form-count 1,
+   :hints {:top-risky [{:qn "a/g", :callers 2}]}},
+  :in
+  ({:forms [{:qn "a/g", :callers ["x" "x"], :last-grounded 1}],
+    :mode :auto}
+   {:now-ms 600000})},
+ :case-4
+ {:out
+  {:mode :full,
+   :outline
+   [{:qn "a/g", :callers 2, :callees 0, :implements 0, :staleness 0.0}
+    {:qn "a/g", :callers 1, :callees 0, :implements 0, :staleness 0.0}
+    {:qn "a/f",
+     :callers 3,
+     :callees 0,
+     :implements 0,
+     :staleness 0.0}],
+   :stale? false,
+   :form-count 3,
+   :hints
+   {:top-risky
+    [{:qn "a/f", :callers 3}
+     {:qn "a/g", :callers 2}
+     {:qn "a/g", :callers 1}]}},
+  :in
+  ({:forms
+    [{:qn "a/g", :callers ["y" "x"], :last-grounded 1}
+     {:qn "a/g", :callers ["y"], :last-grounded 2}
+     {:qn "a/f", :callers ["y" "y" "y"], :last-grounded 1}],
+    :mode :full}
+   {:now-ms 600000})},
+ :case-5
+ {:out {:mode :auto, :outline [], :stale? false, :form-count 0},
+  :in ({:forms [], :mode :auto} {:now-ms 600000})},
+ :case-6
+ {:out {:mode :auto, :outline [], :stale? false, :form-count 0},
+  :in ({:forms [], :mode :auto} {:now-ms 600000})},
+ :case-7
+ {:out
+  {:mode :auto,
+   :outline
+   [{:qn "a/g", :callers 2, :callees 0, :implements 0, :staleness 0.0}
+    {:qn "a/g",
+     :callers 2,
+     :callees 0,
+     :implements 0,
+     :staleness 0.0}],
+   :stale? false,
+   :form-count 2,
+   :hints
+   {:top-risky [{:qn "a/g", :callers 2} {:qn "a/g", :callers 2}]}},
+  :in
+  ({:forms
+    [{:qn "a/g", :callers ["y" "y"], :last-grounded 13}
+     {:qn "a/g", :callers ["y" "x"], :last-grounded 24}],
+    :mode :auto}
+   {:now-ms 600000})}}

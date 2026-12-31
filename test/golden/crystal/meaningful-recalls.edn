@@ -1,0 +1,26 @@
+{:case-0 {:out (), :in []},
+ :case-1
+ {:out ({:context :behavioral-failure}),
+  :in [{:context :behavioral-failure}]},
+ :case-2
+ {:out ({:context :cross-project}),
+  :in [{:context :cross-project} {:context :wrap-structural}]},
+ :case-3
+ {:out ({:context :explicit-reference}),
+  :in [{:context :catchup-structural} {:context :explicit-reference}]},
+ :case-4 {:out (), :in [{:context :catchup-structural}]},
+ :case-5
+ {:out ({:context :behavioral-failure} {:context :cross-session}),
+  :in [{:context :behavioral-failure} {:context :cross-session}]},
+ :case-6
+ {:out
+  ({:context :explicit-reference}
+   {:context :behavioral-success}
+   {:context :user-feedback}),
+  :in
+  [{:context :explicit-reference}
+   {:context :behavioral-success}
+   {:context :user-feedback}]},
+ :case-7
+ {:out ({:context :user-feedback} {:context :cross-session}),
+  :in [{:context :user-feedback} {:context :cross-session}]}}

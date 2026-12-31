@@ -1,0 +1,8 @@
+{:case-0 {:out :logic, :in nil},
+ :case-1 {:out :logic, :in {:tags ["x"]}},
+ :case-2 {:out :spread, :in {:kind :spread}},
+ :case-3 {:out :logic, :in {:tags ["x" "x" "x"]}},
+ :case-4 {:out :logic, :in nil},
+ :case-5 {:out :logic, :in nil},
+ :case-6 {:out :logic, :in nil},
+ :case-7 {:out :logic, :in nil}}

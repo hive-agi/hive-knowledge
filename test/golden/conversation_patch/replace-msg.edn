@@ -1,0 +1,56 @@
+{:case-0
+ {:out
+  {:adt/variant :conv-patch/replace-msg,
+   :adt/type :ConvPatch,
+   :msg-id "",
+   :new-content ""},
+  :in ("" "")},
+ :case-1
+ {:out
+  {:adt/variant :conv-patch/replace-msg,
+   :adt/type :ConvPatch,
+   :msg-id "6",
+   :new-content "Z"},
+  :in ("6" "Z")},
+ :case-2
+ {:out
+  {:adt/variant :conv-patch/replace-msg,
+   :adt/type :ConvPatch,
+   :msg-id "",
+   :new-content "T"},
+  :in ("" "T")},
+ :case-3
+ {:out
+  {:adt/variant :conv-patch/replace-msg,
+   :adt/type :ConvPatch,
+   :msg-id "4",
+   :new-content "wm"},
+  :in ("4" "wm")},
+ :case-4
+ {:out
+  {:adt/variant :conv-patch/replace-msg,
+   :adt/type :ConvPatch,
+   :msg-id "24b7",
+   :new-content "9g"},
+  :in ("24b7" "9g")},
+ :case-5
+ {:out
+  {:adt/variant :conv-patch/replace-msg,
+   :adt/type :ConvPatch,
+   :msg-id "Uo",
+   :new-content "J3"},
+  :in ("Uo" "J3")},
+ :case-6
+ {:out
+  {:adt/variant :conv-patch/replace-msg,
+   :adt/type :ConvPatch,
+   :msg-id "8",
+   :new-content "5"},
+  :in ("8" "5")},
+ :case-7
+ {:out
+  {:adt/variant :conv-patch/replace-msg,
+   :adt/type :ConvPatch,
+   :msg-id "z5b",
+   :new-content "Zu"},
+  :in ("z5b" "Zu")}}

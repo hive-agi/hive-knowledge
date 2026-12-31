@@ -1,0 +1,2 @@
+{:triangle {:seed-repeat true :default-stable true :connected true :quality-floor true :draw-controls-choice true :valid true}
+ :bridged {:seed-repeat true :default-stable true :connected true :quality-floor true :draw-controls-choice true :valid true}}

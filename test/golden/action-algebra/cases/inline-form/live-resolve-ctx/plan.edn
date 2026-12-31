@@ -1,0 +1,9 @@
+;; LIVE resolve-ctx inline — resolve-ctx drives the carto inline composite
+;; (AAMCP-F2b) over before/ source-as-data: it rewrites the one caller `area`
+;; to splice `square`'s body at the call site, then deletes the now-unused
+;; `square` def. The pre-state of both touched forms is harvested so the
+;; snapshot inverse stays byte-exact. Pins the live inline boundary end to end.
+{:action  {:adt/type    :Action
+           :adt/variant :action/inline-form
+           :qn          "shop.calc/square"}
+ :resolve true}

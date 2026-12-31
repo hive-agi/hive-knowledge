@@ -1,0 +1,9 @@
+{:zachary
+ {:nodes 34,
+  :edges 78,
+  :q-deterministic 0.418803,
+  :q-refined 0.41979,
+  :communities-deterministic 4,
+  :communities-refined 4,
+  :refined-at-least-deterministic true,
+  :refined-strictly-better true}}

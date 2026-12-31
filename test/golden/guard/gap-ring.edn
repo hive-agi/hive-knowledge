@@ -1,0 +1,15 @@
+{:empty
+ {:size 1,
+  :first
+  {:kind :evaluation-failed,
+   :rule-id :rule/a,
+   :tool "Bash",
+   :ex-message "bad",
+   :at 1},
+  :last
+  {:kind :evaluation-failed,
+   :rule-id :rule/a,
+   :tool "Bash",
+   :ex-message "bad",
+   :at 1}},
+ :overfull {:size 128, :first {:at 1}, :last {:at 128}}}

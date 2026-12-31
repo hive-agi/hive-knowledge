@@ -1,0 +1,86 @@
+{:case-0
+ {:out
+  {:ok true,
+   :s {:t 0, :ok 0, :f 0, :w 0},
+   :r [{:id "", :ok false} {:id "", :ok false}],
+   :E ["" ""]},
+  :in
+  {:success true,
+   :summary {:total 0, :success 0, :failed 0, :waves 0},
+   :waves
+   {"wave_2" [{:id "", :success false} {:id "", :success false}]},
+   :errors ["" ""]}},
+ :case-1
+ {:out
+  {:ok true,
+   :s {:t -1, :ok 0, :f -1, :w -1},
+   :r [{:id "", :ok false, :e "0"}],
+   :E []},
+  :in
+  {:success true,
+   :summary {:total -1, :success 0, :failed -1, :waves -1},
+   :waves
+   {"wave_10" [{:id "", :success false, :error "0"}], "wave_2" []},
+   :dry_run false,
+   :plan {},
+   :errors []}},
+ :case-2
+ {:out {:ok false, :s {:t -2, :ok 0, :f -1, :w -2}, :E []},
+  :in
+  {:success false,
+   :summary {:total -2, :success 0, :failed -1, :waves -2},
+   :waves {},
+   :dry_run true,
+   :errors []}},
+ :case-3
+ {:out
+  {:ok false,
+   :s {:t 0, :ok -4, :f 0, :w -1},
+   :r [{:id "v", :ok true, :d -2}]},
+  :in
+  {:success false,
+   :summary {:total 0, :success -4, :failed 0, :waves -1},
+   :waves {"wave_1" [{:id "v", :success true, :result -2}]}}},
+ :case-4
+ {:out {:ok false, :s {:t 2, :ok 0, :f 0, :w -4}, :r []},
+  :in
+  {:success false,
+   :summary {:total 2, :success 0, :failed 0, :waves -4},
+   :waves {},
+   :dry_run false}},
+ :case-5
+ {:out
+  {:ok false,
+   :s {:t -14, :ok -8, :f 0, :w -2},
+   :dr true,
+   :p {},
+   :E ["" "qM"]},
+  :in
+  {:success false,
+   :summary {:total -14, :success -8, :failed 0, :waves -2},
+   :waves {"wave_1" []},
+   :dry_run true,
+   :plan {},
+   :errors ["" "qM"]}},
+ :case-6
+ {:out
+  {:ok false, :s {:t 0, :ok -22, :f -2, :w -2}, :r [], :E ["1RQxWx"]},
+  :in
+  {:success false,
+   :summary {:total 0, :success -22, :failed -2, :waves -2},
+   :waves {"wave_10" [], "wave_1" []},
+   :plan {},
+   :errors ["1RQxWx"]}},
+ :case-7
+ {:out {:ok true, :s {:t -1, :ok -13, :f -4, :w -1}, :E ["I1OK"]},
+  :in
+  {:success true,
+   :summary {:total -1, :success -13, :failed -4, :waves -1},
+   :waves
+   {"wave_2"
+    [{:id "15Q", :success true}
+     {:id "r", :success true, :error ""}
+     {:id "571B6", :success false, :result -1, :error "kL46oR"}],
+    "wave_10" [{:id "C89793", :success false}]},
+   :dry_run true,
+   :errors ["I1OK"]}}}

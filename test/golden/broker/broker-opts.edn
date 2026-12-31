@@ -1,0 +1,36 @@
+{:defaults
+ {:gate-opts
+  {:capacity 4096, :unit :mib, :timeout-ms 30000, :name "broker-gate"},
+  :sentinel-opts
+  {:name "broker-heap",
+   :interval-ms 1000,
+   :watermarks {:low-mark 0.7, :high-mark 0.85, :critical-mark 0.95}},
+  :policy-opts
+  {:high-timeout-multiplier 2.0, :critical-retry-after-ms 1000}},
+ :slow-retry
+ {:gate-opts
+  {:capacity 4096, :unit :mib, :timeout-ms 30000, :name "broker-gate"},
+  :sentinel-opts
+  {:name "broker-heap",
+   :interval-ms 1000,
+   :watermarks {:low-mark 0.7, :high-mark 0.85, :critical-mark 0.95}},
+  :policy-opts
+  {:high-timeout-multiplier 4.0, :critical-retry-after-ms 9000}},
+ :small-budget
+ {:gate-opts
+  {:capacity 64, :unit :mib, :timeout-ms 500, :name "broker-gate"},
+  :sentinel-opts
+  {:name "broker-heap",
+   :interval-ms 1000,
+   :watermarks {:low-mark 0.7, :high-mark 0.85, :critical-mark 0.95}},
+  :policy-opts
+  {:high-timeout-multiplier 2.0, :critical-retry-after-ms 1000}},
+ :tight-heap
+ {:gate-opts
+  {:capacity 4096, :unit :mib, :timeout-ms 30000, :name "broker-gate"},
+  :sentinel-opts
+  {:name "broker-heap",
+   :interval-ms 50,
+   :watermarks {:low-mark 0.5, :high-mark 0.6, :critical-mark 0.7}},
+  :policy-opts
+  {:high-timeout-multiplier 2.0, :critical-retry-after-ms 1000}}}
