@@ -2,6 +2,15 @@
 
 # hive-knowledge
 
+<!-- hive-badges -->
+
+[![Clojars Project](https://img.shields.io/clojars/v/io.github.hive-agi/hive-knowledge.svg)](https://clojars.org/io.github.hive-agi/hive-knowledge)
+[![cljdoc](https://cljdoc.org/badge/io.github.hive-agi/hive-knowledge)](https://cljdoc.org/d/io.github.hive-agi/hive-knowledge/CURRENT)
+[![CI](https://github.com/hive-agi/hive-knowledge/actions/workflows/staging-gate.yml/badge.svg)](https://github.com/hive-agi/hive-knowledge/actions/workflows/staging-gate.yml)
+[![License: MIT + No Capture License 1.1](https://img.shields.io/badge/License-MITNC--1.1-blue.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
+<!-- /hive-badges -->
+
 The knowledge layer of [hive-mcp](https://github.com/hive-agi/hive-mcp): it
 finds patterns across memory entries, decides which memory to show and when, and
 runs the guard that judges the tool calls of agents. It is an addon: hive-mcp
